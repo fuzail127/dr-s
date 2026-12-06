@@ -165,7 +165,7 @@ input::placeholder, textarea::placeholder { color: var(--text-3); }
 
 /* the packet: the case on the left, the recommendation and the decision pinned on the right */
 .packet { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; margin-top: 24px; }
-.decide { position: sticky; top: 88px; }
+.decide { position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; overscroll-behavior: contain; }
 .rec-action { font-size: 20px; line-height: 28px; }
 .rec .sev, .reasons .sev { white-space: normal; align-items: flex-start; }
 .rec .sev::before { margin-top: 6px; }

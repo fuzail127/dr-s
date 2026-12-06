@@ -20,7 +20,7 @@
 
 <h2>{{ t.my_messages }}</h2>
 {% for msg in messages %}
-  <div class="msg"><p>{{ msg.text }}</p><p class="meta" dir="ltr">{{ msg.ref }} · {{ msg.at[:16].replace('T', ' ') }} UTC</p></div>
+  <div class="msg"><p dir="auto">{{ msg.text }}</p><p class="meta" dir="ltr">{{ msg.ref }} · {{ msg.at[:16].replace('T', ' ') }} UTC</p></div>
 {% else %}
   <p class="muted">{{ t.no_messages }}</p>
 {% endfor %}
