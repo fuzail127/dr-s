@@ -1,25 +1,27 @@
-{% extends "base.html" %}
+{% extends "phone.html" %}
+{% import "_label.html" as lb %}
 {% block title %}{{ p.name_en }}{% endblock %}
-{% block main %}
-<main class="narrow" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}" lang="{{ lang }}">
-{% include "_lang.html" %}
-<h1>{{ p.name_ar if lang == 'ar' else p.name_en }}</h1>
-<h2>{{ t.my_medicines }}</h2>
+{% block screen %}
+<p class="kicker"><bdi>{{ p.name_ar if lang == 'ar' else p.name_en }}</bdi></p>
+<h1 class="title">{{ t.my_medicines }}</h1>
 {% for m in p.active_meds() %}
-  <a class="card" href="/patient/{{ p.id }}/med/{{ m.id }}?lang={{ lang }}" style="display:block;text-decoration:none;color:inherit">
-    <span class="pill"></span><strong>{{ drug(m).name(lang) }}</strong> <span class="muted">{{ m.dose }}</span>
-    <div class="small muted">{{ drug(m).name('en' if lang == 'ar' else 'ar') }} · {{ t.ask_about }}</div>
-  </a>
+  {{ lb.label(drug(m), m.dose, lang, href='/patient/' ~ p.id ~ '/med/' ~ m.id ~ '?lang=' ~ lang) }}
 {% endfor %}
 {% for name in p.unrecognised_meds %}
-  <div class="card"><span class="pill off"></span>{{ name }} <div class="small muted">{{ t.not_covered }}</div></div>
+  <div class="med off">
+    {{ lb.glyph('tablet') }}
+    <span class="med-names">
+      <bdi class="med-name" dir="ltr" lang="en">{{ name }}</bdi>
+      <span class="med-alt">{{ t.not_covered }}</span>
+    </span>
+    <span></span>
+  </div>
 {% endfor %}
 
 <h2>{{ t.my_messages }}</h2>
 {% for msg in messages %}
-  <div class="card"><div>{{ msg.text }}</div><div class="small muted" dir="ltr">{{ msg.ref }} · {{ msg.at[:16].replace('T', ' ') }} UTC</div></div>
+  <div class="msg"><p>{{ msg.text }}</p><p class="meta" dir="ltr">{{ msg.ref }} · {{ msg.at[:16].replace('T', ' ') }} UTC</p></div>
 {% else %}
   <p class="muted">{{ t.no_messages }}</p>
 {% endfor %}
-</main>
 {% endblock %}

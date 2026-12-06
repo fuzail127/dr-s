@@ -1,83 +1,143 @@
 {% extends "base.html" %}
 {% block title %}{{ pkt.id }}{% endblock %}
-{% macro sev(s) %}<span class="badge sev-{{ s }}">{{ s }}</span>{% endmacro %}
-{% block body %}
-{% set rec = pkt.recommendation %}
-<p><a href="/inbox">Back to the inbox</a></p>
-<h1>{{ pkt.patient.name_en }}, {{ pkt.patient.age }}{{ pkt.patient.sex }} · {{ pkt.medication.name_en }} {{ pkt.medication.dose }}</h1>
-<p class="muted">{{ pkt.id }} · {{ pkt.request.type.replace('_', ' ') }} · patient language {{ 'Arabic' if pkt.patient.language == 'ar' else 'English' }} · data as of {{ pkt.as_of }}</p>
+{% from "_bits.html" import words, dose, drug_pair, sev %}
 
-<div class="card"><h2 style="margin-top:0">Patient's issue</h2>
-  <div class="pre">{{ pkt.issue_summary }}</div>
-</div>
+{% block main %}
+{% set rec = pkt.recommendation %}{% set chart = lab_chart(pkt) %}
+<div class="shell">
+  {% with base = '/inbox' %}{% include "_rail.html" %}{% endwith %}
+  <main class="content">
+    <a class="back" href="/inbox">{{ icon('arrow-left') }}Inbox</a>
+    <h1 class="title">{{ pkt.patient.name_en }} <span class="secondary">{{ pkt.patient.age }}{{ pkt.patient.sex }}</span></h1>
+    <p style="margin-top:4px;font-size:15px">{{ drug_pair(pkt.medication) }}</p>
+    <p class="meta" style="margin-top:8px">{{ pkt.id }} · {{ words(pkt.request.type) }} · patient language {{ 'Arabic' if pkt.patient.language == 'ar' else 'English' }} · data as of {{ pkt.as_of }}</p>
 
-<div class="card" style="border-color:var(--accent)">
-  <h2 style="margin-top:0">AI recommendation: {{ rec.action.replace('_', ' ') }}</h2>
-  {% if rec.follow_ups %}<p>Plus: {% for f in rec.follow_ups %}{{ follow_up(f) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
-  <p>{% if rec.has_critical %}<span class="badge sev-critical">critical check: approving needs a written acknowledgement</span>
-     {% elif rec.one_click_approve %}<span class="badge sev-ok">every check clear: one-click approval</span>
-     {% else %}<span class="badge sev-major">review the checks before approving</span>{% endif %}</p>
-  <ul>{% for r in rec.rationale %}<li>{{ r }}</li>{% endfor %}</ul>
-  {% if rec.unsigned_rules %}<p class="small muted">Rules not yet signed off by a clinician: {{ rec.unsigned_rules|join(', ') }}</p>{% endif %}
-</div>
+    <div class="packet">
+      <div>
+        <section class="card">
+          <h2 class="card-title">Patient's issue</h2>
+          <p class="pre">{{ pkt.issue_summary }}</p>
+        </section>
 
-<div class="cols">
-  <div>
-    <h2>Current medicines (reconciled)</h2>
-    <table>
-      {% for m in pkt.current_meds %}
-      <tr><td><strong>{{ m.name_en }}</strong> {{ m.dose }}<br>
-        <span class="small muted">{{ 'on record' if m.on_record else 'NOT on record' }} · {{ 'taking' if m.patient_taking else 'NOT taking' }}{% if m.last_dispensed %} · last dispensed {{ m.last_dispensed }}{% endif %}</span>
-        {% for x in m.discrepancies %}<br>{{ sev(x.severity) }} <span class="small">{{ x.message }}</span>{% endfor %}</td></tr>
-      {% endfor %}
-    </table>
-  </div>
-  <div>
-    <h2>Relevant labs</h2>
-    <table>
-      <tr><th>Test</th><th>Latest</th><th>Trend</th></tr>
-      {% for lab in pkt.relevant_labs %}
-      <tr><td>{{ lab.name }}</td>
-        {% if lab.latest %}<td><strong>{{ '%g'|format(lab.latest.value) }}</strong> {{ lab.latest.unit }}<br><span class="small muted">{{ lab.latest.date }} ({{ lab.latest.days_ago }} days ago)</span></td>
-          <td>{{ lab.trend }}<br><span class="small muted">{% for h in lab.history %}{{ '%g'|format(h.value) }}{% if not loop.last %} ← {% endif %}{% endfor %}</span></td>
-        {% else %}<td colspan="2">{{ sev('major') }} no result on record</td>{% endif %}</tr>
-      {% else %}<tr><td colspan="3" class="muted">No monitoring labs for this medicine.</td></tr>
-      {% endfor %}
-    </table>
-  </div>
-</div>
+        {% if chart %}{% set lab = chart.lab %}
+        <section class="card chart">
+          <div class="eyebrow">{{ lab.name }}, last {{ lab.history|length }} results</div>
+          <div class="figure"><strong>{{ '%g'|format(lab.latest.value) }}</strong><span class="secondary">{{ lab.latest.unit }}</span>
+            <span class="small muted">{{ lab.trend }} · last result {{ lab.latest.date }}, {{ lab.latest.days_ago }} days ago</span></div>
+          <svg viewBox="0 0 {{ chart.w }} {{ chart.h }}" role="img" aria-label="{{ lab.name }} over time: {% for pt in chart.points %}{{ pt.value }} in {{ pt.date }}{% if not loop.last %}, {% endif %}{% endfor %}">
+            {% for b in chart.bands %}
+              <rect class="band-{{ b.severity }}" x="{{ chart.left }}" y="{{ b.y }}" width="{{ chart.right - chart.left }}" height="{{ b.h }}"/>
+              <line class="edge edge-{{ b.severity }}" x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ b.edge }}" y2="{{ b.edge }}"/>
+              <text class="band-label {{ b.severity }}" x="{{ chart.right - 4 }}" y="{{ b.edge + 14 if b.label.startswith('below') else b.edge - 6 }}" text-anchor="end">{{ b.severity }} {{ b.label }}</text>
+            {% endfor %}
+            {% for g in chart.grid %}
+              <line class="gridline" x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ g.y }}" y2="{{ g.y }}"/>
+              <text class="axis" x="{{ chart.left - 10 }}" y="{{ g.y + 4 }}" text-anchor="end">{{ g.label }}</text>
+            {% endfor %}
+            {% if chart.as_of %}
+              <line class="asof" x1="{{ chart.as_of.x }}" x2="{{ chart.as_of.x }}" y1="{{ chart.top }}" y2="{{ chart.bottom }}"/>
+              <text class="axis" x="{{ chart.as_of.x }}" y="{{ chart.h - 6 }}" text-anchor="end">today, {{ chart.as_of.label }}</text>
+            {% endif %}
+            <polyline class="trend" points="{{ chart.line }}"/>
+            {% for pt in chart.points %}
+              <circle class="pt {{ pt.zone or '' }}" cx="{{ pt.x }}" cy="{{ pt.y }}" r="4"/>
+              <text class="val" x="{{ pt.x }}" y="{{ pt.y - 12 }}" text-anchor="{{ 'start' if loop.first else 'middle' }}">{{ pt.value }}</text>
+              <text class="axis" x="{{ pt.x }}" y="{{ chart.h - 6 }}" text-anchor="{{ 'start' if loop.first else 'middle' }}">{{ pt.date }}</text>
+            {% endfor %}
+          </svg>
+        </section>
+        {% endif %}
 
-<h2>Checks</h2>
-<table>
-  {% for c in pkt.checks %}
-  <tr><td style="width:90px">{{ sev(c.severity) }}</td><td>{{ c.message }}</td>
-      <td class="small muted">{{ c.id }}{% if not c.signed_off %} · not signed off{% endif %}</td></tr>
-  {% endfor %}
-</table>
+        <section class="card">
+          <h2 class="card-title">Relevant labs</h2>
+          {% if pkt.relevant_labs %}
+          <table class="list" style="box-shadow:none">
+            <thead><tr><th>Test</th><th>Latest</th><th>Date</th><th>Earlier</th></tr></thead>
+            <tbody>
+            {% for lab in pkt.relevant_labs %}
+            <tr><td>{{ lab.name }}</td>
+              {% if lab.latest %}
+                <td><span class="mono">{{ '%g'|format(lab.latest.value) }}</span> <span class="small muted">{{ lab.latest.unit }}</span></td>
+                <td><span class="mono small">{{ lab.latest.date }}</span> <span class="small muted">{{ lab.latest.days_ago }} days ago</span></td>
+                <td><span class="small secondary">{{ lab.trend }}</span>{% if lab.history|length > 1 %} <span class="mono small muted">{% for h in lab.history[1:] %}{{ '%g'|format(h.value) }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</td>
+              {% else %}<td colspan="3">{{ sev('major') }} <span class="small">No result on record</span></td>{% endif %}</tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          {% else %}<p class="muted">No monitoring labs for this medicine</p>{% endif %}
+        </section>
 
-<h2>Decision</h2>
-{% if pkt.status == 'pending' %}
-  {% if error %}<div class="error">{{ error }}</div>{% endif %}
-  <form method="post" class="card">
-    <label>Physician<br><input type="text" name="physician" value="{{ form.physician if form and form.physician else physician }}" style="max-width:280px"></label>
-    {% if rec.has_critical %}
-    <p><label><strong>Acknowledge the critical check</strong> (required to approve; kept in the audit log)<br>
-      <textarea name="critical_ack" placeholder="e.g. Aware of the interaction; INR ordered, patient told to stop ibuprofen">{{ form.critical_ack if form else '' }}</textarea></label></p>
-    {% endif %}
-    <p><label>Note to the patient (required for modify and reject; sent with the reply)<br>
-      <textarea name="note">{{ form.note if form else '' }}</textarea></label></p>
-    <div class="row">
-      <button class="primary" name="action" value="approve">{{ 'Approve (one click)' if rec.one_click_approve else 'Approve the recommendation' }}</button>
-      {% for a in actions if a != 'approve' %}<button name="action" value="{{ a }}">{{ a.replace('_', ' ')|capitalize }}</button>{% endfor %}
+        <section class="card">
+          <h2 class="card-title">Current medicines <span class="small muted" style="font-weight:400">reconciled with what the patient says</span></h2>
+          <ul class="meds">
+            {% for m in pkt.current_meds %}
+            <li>
+              {{ drug_pair(m, strong=True) }}
+              <div class="small muted">{{ 'On record' if m.on_record else 'Not on record' }} · {{ 'taking' if m.patient_taking else 'not taking' }}{% if m.last_dispensed %} · last dispensed <span class="mono">{{ m.last_dispensed }}</span>{% endif %}</div>
+              {% if m.discrepancies %}<div class="flags">{% for x in m.discrepancies %}<div>{{ sev(x.severity) }} <span class="small">{{ x.message }}</span></div>{% endfor %}</div>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Checks <span class="meta">{{ pkt.checks|length }}</span></h2>
+          <table class="list" style="box-shadow:none">
+            <tbody>
+            {% for c in pkt.checks %}
+            <tr><td class="tight">{{ sev(c.severity) }}</td><td>{{ c.message }}</td>
+                <td class="tight end"><span class="meta">{{ c.id }}{% if not c.signed_off %} · not signed off{% endif %}</span></td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <div class="decide">
+        <section class="card rec">
+          <div class="eyebrow">AI recommendation</div>
+          <h2 class="rec-action">{{ words(rec.action)|capitalize }}</h2>
+          {% if rec.follow_ups %}<p class="secondary" style="margin-top:4px">Plus {% for f in rec.follow_ups %}{{ follow_up(f) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+          <p style="margin-top:12px">{% if rec.has_critical %}<span class="sev sev-critical">Critical check: approving needs a written acknowledgement</span>
+             {% elif rec.one_click_approve %}<span class="sev sev-ok">{{ icon('check') }}Every check clear: one-click approval</span>
+             {% else %}<span class="sev sev-major">Review the checks before approving</span>{% endif %}</p>
+          {% set problems = pkt.checks|rejectattr('severity', 'equalto', 'ok')|list %}
+          <ul class="reasons">{% for c in problems %}<li>{{ sev(c.severity) }} <span>{{ c.message }}</span></li>
+            {% else %}<li>{{ sev('ok') }} <span>All {{ pkt.checks|length }} checks passed</span></li>{% endfor %}</ul>
+          {% if rec.unsigned_rules %}<p class="meta" style="margin-top:12px">Not yet signed off by a clinician: {{ rec.unsigned_rules|join(', ') }}</p>{% endif %}
+        </section>
+
+        {% if pkt.status == 'pending' %}
+        <form method="post" class="card stack">
+          <h2 class="card-title" style="margin-bottom:0">Your decision</h2>
+          {% if error %}<div class="notice notice-crit">{{ icon('alert', 18) }}<span>{{ error }}</span></div>{% endif %}
+          <label class="field"><span>Physician</span>
+            <input type="text" name="physician" value="{{ form.physician if form and form.physician else physician }}"></label>
+          {% if rec.has_critical %}
+          <label class="field ack"><span>Acknowledge the critical check (required to approve, kept in the audit log)</span>
+            <textarea name="critical_ack" placeholder="For example: aware of the interaction, INR ordered, patient told to stop ibuprofen">{{ form.critical_ack if form else '' }}</textarea></label>
+          {% endif %}
+          <label class="field"><span>Note to the patient (required to modify or reject, sent with the reply)</span>
+            <textarea name="note">{{ form.note if form else '' }}</textarea></label>
+          <div class="actions">
+            <button class="btn btn-primary" name="action" value="approve">{{ icon('check') }}{{ 'Approve, one click' if rec.one_click_approve else 'Approve the recommendation' }}</button>
+            {% for a in actions if a != 'approve' %}<button class="btn btn-s" name="action" value="{{ a }}">{{ words(a)|capitalize }}</button>{% endfor %}
+          </div>
+        </form>
+        {% else %}
+        <section class="card stack">
+          <div>
+            <div class="eyebrow">Decision</div>
+            <h2 class="rec-action">{{ words(pkt.decision.action)|capitalize }}</h2>
+            <p class="small secondary">{{ pkt.decision.physician }} · <span class="mono">{{ pkt.decision.at[:16].replace('T', ' ') }} UTC</span>{% if pkt.decision.action != 'approve' %} · AI recommended {{ words(rec.action) }}{% endif %}</p>
+          </div>
+          {% if pkt.decision.critical_ack %}<div><div class="eyebrow">Critical acknowledgement</div><p>{{ pkt.decision.critical_ack }}</p></div>{% endif %}
+          {% if pkt.decision.note %}<div><div class="eyebrow">Note</div><p>{{ pkt.decision.note }}</p></div>{% endif %}
+          {% if reply %}<div><div class="eyebrow">Sent to the patient</div><p class="msg" dir="auto" style="margin:0">{{ reply }}</p></div>{% endif %}
+        </section>
+        {% endif %}
+      </div>
     </div>
-  </form>
-{% else %}
-  <div class="card">
-    <p><strong>{{ pkt.decision.action.replace('_', ' ')|capitalize }}</strong> by {{ pkt.decision.physician }} at {{ pkt.decision.at[:16].replace('T', ' ') }} UTC
-       (AI recommended {{ rec.action.replace('_', ' ') }})</p>
-    {% if pkt.decision.critical_ack %}<p class="small">Critical acknowledgement: {{ pkt.decision.critical_ack }}</p>{% endif %}
-    {% if pkt.decision.note %}<p class="small">Note: {{ pkt.decision.note }}</p>{% endif %}
-    {% if reply %}<p>Sent to the patient: <span dir="auto"><strong>{{ reply }}</strong></span></p>{% endif %}
-  </div>
-{% endif %}
+  </main>
+</div>
 {% endblock %}

@@ -62,7 +62,7 @@ questions:
 ui:
   my_medicines:  {en: "My medicines", ar: "أدويتي"}
   my_messages:   {en: "Messages from your care team", ar: "رسائل فريقك الطبي"}
-  no_messages:   {en: "No messages yet.", ar: "لا توجد رسائل بعد."}
+  no_messages:   {en: "No messages yet", ar: "لا توجد رسائل بعد"}
   ask_about:     {en: "Ask about this medicine", ar: "اسأل عن هذا الدواء"}
   not_covered:   {en: "Ask your care team about this one", ar: "اسأل فريقك الطبي عن هذا الدواء"}
   what_help:     {en: "What do you need help with?", ar: "بماذا تحتاج المساعدة؟"}

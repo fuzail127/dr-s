@@ -1,70 +1,92 @@
 {% extends "base.html" %}
 {% block title %}Inbox{% endblock %}
-{% macro sev(s) %}<span class="badge sev-{{ s }}">{{ s }}</span>{% endmacro %}
-{% block body %}
-<h1>Physician inbox</h1>
-<p class="muted">Urgent alerts first, then packets waiting for a decision. Supply problems and general questions go to their own queues.</p>
-
-<h2>Urgent alerts ({{ alerts|length }})</h2>
-{% if alerts %}
-<table>
-  <tr><th>When</th><th>Patient</th><th>Medicine</th><th>Red flags</th><th>Patient wrote</th><th></th></tr>
-  {% for a in alerts %}
-  <tr style="background:var(--crit-bg)">
-    <td class="small">{{ a.created_at[11:16] }} UTC<br>{{ a.id }}</td>
-    <td>{{ a.patient_name }}</td><td>{{ a.medication }}</td>
-    <td>{% for f in a.red_flags %}<strong>{{ f.label }}</strong> <span class="small muted">{{ f.rule_id }}{% if not f.signed_off %} · not signed off{% endif %}</span><br>{% endfor %}</td>
-    <td dir="auto">{{ a.message or '(tapped a symptom)' }}</td>
-    <td><form method="post" action="/inbox/close/{{ a.id }}"><input type="hidden" name="note" value="patient contacted"><button>Mark handled</button></form></td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}<p class="muted">None open.</p>{% endif %}
-
-<h2>Waiting for your decision ({{ pending|length }})</h2>
-{% if pending %}
-<table>
-  <tr><th>Packet</th><th>Patient</th><th>Request</th><th>AI recommendation</th><th></th></tr>
-  {% for p in pending %}{% set rec = p.recommendation %}
+{% from "_bits.html" import words, drug_pair %}
+{% macro ticket_table(rows, staff) %}
+<table class="list">
+  <thead><tr><th>Patient</th><th>Request</th><th>Patient wrote</th><th class="tight">Ticket</th><th></th></tr></thead>
+  <tbody>
+  {% for tk in rows %}
   <tr>
-    <td><a href="/inbox/packet/{{ p.id }}">{{ p.id }}</a><br><span class="small muted">{{ p.created_at[11:16] }} UTC</span></td>
-    <td>{{ p.patient.name_en }}<br><span class="small muted">{{ p.patient.age }}{{ p.patient.sex }}</span></td>
-    <td>{{ p.request.type.replace('_', ' ') }}: {{ p.medication.name_en }} {{ p.medication.dose }}</td>
-    <td>{{ rec.action.replace('_', ' ') }}
-      {% if rec.has_critical %}<br><span class="badge sev-critical">critical: needs acknowledgement</span>
-      {% elif rec.one_click_approve %}<br><span class="badge sev-ok">all checks clear: one-click</span>
-      {% else %}<br><span class="badge sev-major">review the checks</span>{% endif %}</td>
-    <td><a class="button primary" href="/inbox/packet/{{ p.id }}">Open</a></td>
+    <td>{{ tk.patient_name }}</td>
+    <td>{{ words(tk.request_type)|capitalize }}: {{ tk.medication }}
+      {% if tk.answers %}<div class="answers">{% for k, v in tk.answers.items() %}<span class="small muted">{{ words(k)|capitalize }}: {{ words(v|string) }}</span>{% endfor %}</div>{% endif %}</td>
+    <td>{% if tk.message %}<bdi>{{ tk.message }}</bdi>{% else %}<span class="muted">Nothing typed</span>{% endif %}</td>
+    <td class="tight"><span class="meta">{{ tk.id }}</span></td>
+    <td class="tight end"><form method="post" action="/inbox/close/{{ tk.id }}"><input type="hidden" name="staff" value="{{ staff }}"><button class="btn btn-s">{{ icon('check') }}Done</button></form></td>
   </tr>
   {% endfor %}
+  </tbody>
 </table>
-{% else %}<p class="muted">Nothing waiting.</p>{% endif %}
+{% endmacro %}
 
-<h2>Pharmacy and care-team queues ({{ tickets|length }})</h2>
-{% if tickets %}
-<table>
-  <tr><th>Ticket</th><th>Queue</th><th>Patient</th><th>Request</th><th>Patient wrote</th><th></th></tr>
-  {% for tk in tickets %}
-  <tr>
-    <td class="small">{{ tk.id }}</td><td><strong>{{ tk.queue.replace('_', ' ') }}</strong></td><td>{{ tk.patient_name }}</td>
-    <td>{{ tk.request_type.replace('_', ' ') }}: {{ tk.medication }}
-      {% for k, v in tk.answers.items() %}<br><span class="small muted">{{ k.replace('_', ' ') }}: {{ v }}</span>{% endfor %}</td>
-    <td dir="auto">{{ tk.message }}</td>
-    <td><form method="post" action="/inbox/close/{{ tk.id }}"><input type="hidden" name="staff" value="Pharmacy (demo)"><button>Done</button></form></td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}<p class="muted">Empty. The doctor never sees these.</p>{% endif %}
+{% block main %}
+<div class="shell">
+  {% with base = '' %}{% include "_rail.html" %}{% endwith %}
+  <main class="content">
+    <h1 class="title">Inbox</h1>
+    <p class="lede">Urgent alerts first, then packets waiting for your decision. Supply problems and general questions go to their own queues</p>
 
-{% if decided %}
-<h2>Recently decided</h2>
-<table>
-  <tr><th>Packet</th><th>Patient</th><th>Medicine</th><th>AI recommended</th><th>Physician decided</th></tr>
-  {% for p in decided %}
-  <tr><td><a href="/inbox/packet/{{ p.id }}">{{ p.id }}</a></td><td>{{ p.patient.name_en }}</td><td>{{ p.medication.name_en }}</td>
-      <td>{{ p.recommendation.action.replace('_', ' ') }}</td>
-      <td><strong>{{ p.decision.action.replace('_', ' ') }}</strong> <span class="small muted">{{ p.decision.physician }}</span></td></tr>
-  {% endfor %}
-</table>
-{% endif %}
+    <h2 class="section" id="urgent" style="margin-top:32px">Urgent <span class="meta">{{ q.alerts|length }}</span></h2>
+    {% if q.alerts %}
+    <table class="list">
+      <thead><tr><th>Patient</th><th>Red flags</th><th>Patient wrote</th><th class="tight">Received</th><th></th></tr></thead>
+      <tbody>
+      {% for a in q.alerts %}
+      <tr class="alert-row">
+        <td>{{ a.patient_name }}<div class="small muted">{{ a.medication }}</div></td>
+        <td>{% for f in a.red_flags %}<div><span class="sev sev-critical">{{ f.label }}</span> <span class="meta">{{ f.rule_id }}{% if not f.signed_off %} · not signed off{% endif %}</span></div>{% endfor %}</td>
+        <td>{% if a.message %}<bdi>{{ a.message }}</bdi>{% else %}<span class="muted">Tapped a symptom</span>{% endif %}</td>
+        <td class="tight"><span class="meta">{{ a.created_at[11:16] }} UTC<br>{{ a.id }}</span></td>
+        <td class="tight end"><form method="post" action="/inbox/close/{{ a.id }}"><input type="hidden" name="note" value="patient contacted"><button class="btn btn-s">{{ icon('check') }}Mark handled</button></form></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="empty">None open</p>{% endif %}
+
+    <h2 class="section" id="waiting">Waiting for your decision <span class="meta">{{ q.pending|length }}</span></h2>
+    {% if q.pending %}
+    <table class="list">
+      <thead><tr><th>Patient</th><th>Request</th><th>AI recommendation</th><th class="tight">Received</th><th></th></tr></thead>
+      <tbody>
+      {% for p in q.pending %}{% set rec = p.recommendation %}
+      <tr>
+        <td><a href="/inbox/packet/{{ p.id }}">{{ p.patient.name_en }}</a><div class="meta">{{ p.patient.age }} {{ p.patient.sex }}</div></td>
+        <td>{{ words(p.request.type)|capitalize }}<div>{{ drug_pair(p.medication) }}</div></td>
+        <td>{{ words(rec.action)|capitalize }}
+          <div>{% if rec.has_critical %}<span class="sev sev-critical">Critical: needs acknowledgement</span>
+               {% elif rec.one_click_approve %}<span class="sev sev-ok">{{ icon('check') }}All checks clear</span>
+               {% else %}<span class="sev sev-major">Review the checks</span>{% endif %}</div></td>
+        <td class="tight"><span class="meta">{{ p.created_at[11:16] }} UTC<br>{{ p.id }}</span></td>
+        <td class="tight end"><a class="btn btn-s{{ ' btn-primary' if loop.first }}" href="/inbox/packet/{{ p.id }}">Open</a></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="empty">Nothing waiting</p>{% endif %}
+
+    <h2 class="section" id="pharmacy">Pharmacy <span class="meta">{{ q.pharmacy|length }}</span></h2>
+    {% if q.pharmacy %}{{ ticket_table(q.pharmacy, 'Pharmacy (demo)') }}
+    {% else %}<p class="empty">Empty. Supply problems land here, not with the doctor</p>{% endif %}
+
+    <h2 class="section" id="care-team">Care team <span class="meta">{{ q.care_team|length }}</span></h2>
+    {% if q.care_team %}{{ ticket_table(q.care_team, 'Care team (demo)') }}
+    {% else %}<p class="empty">Empty. General questions land here</p>{% endif %}
+
+    <h2 class="section" id="decided">Recently decided <span class="meta">{{ q.decided|length }}</span></h2>
+    {% if q.decided %}
+    <table class="list">
+      <thead><tr><th>Patient</th><th>Medicine</th><th>AI recommended</th><th>Physician decided</th><th class="tight">Packet</th></tr></thead>
+      <tbody>
+      {% for p in q.decided %}
+      <tr><td>{{ p.patient.name_en }}</td><td>{{ drug_pair(p.medication) }}</td>
+          <td class="secondary">{{ words(p.recommendation.action)|capitalize }}</td>
+          <td>{{ words(p.decision.action)|capitalize }} <span class="small muted">{{ p.decision.physician }}</span></td>
+          <td class="tight"><a class="mono small" href="/inbox/packet/{{ p.id }}">{{ p.id }}</a></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="empty">No decisions yet</p>{% endif %}
+  </main>
+</div>
 {% endblock %}

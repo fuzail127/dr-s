@@ -10,6 +10,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.datastructures import FormData
 
@@ -17,8 +18,10 @@ from .. import data, pipeline, rules
 from ..models import LANGUAGES, PHYSICIAN_ACTIONS, SEVERITY_ORDER, PatientRequest
 from ..rules import RuleError
 from ..store import Store
+from . import view
 
-TEMPLATES = Jinja2Templates(directory=Path(__file__).parent / "templates")
+HERE = Path(__file__).parent
+TEMPLATES = Jinja2Templates(directory=HERE / "templates")
 DEMO_PHYSICIAN = "Dr. Demo"
 
 
@@ -28,7 +31,8 @@ def _follow_up(code: str) -> str:
     return f"order {rules.lab_name(arg)}" if kind == "order_labs" else kind.replace("_", " ")
 
 
-TEMPLATES.env.globals["follow_up"] = _follow_up
+TEMPLATES.env.globals.update(follow_up=_follow_up, icon=view.icon, strength=view.strength,
+                             dosage_form=view.dosage_form, lab_chart=view.lab_chart)
 
 
 def _answers(request_type: str, form: FormData) -> dict:
@@ -53,6 +57,7 @@ def _packet_order(p: dict) -> tuple:
 def create_app(store: Store | None = None) -> FastAPI:
     app = FastAPI(title="Dr S (synthetic demo)", docs_url=None, redoc_url=None, openapi_url=None)
     st = store or Store()
+    app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 
     def page(request: Request, name: str, status: int = 200, **ctx) -> HTMLResponse:
         return TEMPLATES.TemplateResponse(request, name, ctx, status_code=status)
@@ -121,19 +126,26 @@ def create_app(store: Store | None = None) -> FastAPI:
         return page(request, "sent.html", out=out, med=ctx["p"].med(med_id), **ctx)
 
     # ---- physician side ------------------------------------------------------------------
+    def queues() -> dict:
+        """Everything the inbox rail counts: open alerts, pending packets, open tickets per queue, decided."""
+        packets = st.list("packets")
+        tickets = [t for t in st.list("tickets") if t["status"] == "open"]
+        return {"alerts": [a for a in st.list("alerts") if a["status"] == "open"],
+                "pending": sorted((p for p in packets if p["status"] == "pending"), key=_packet_order),
+                "decided": sorted((p for p in packets if p["status"] != "pending"),
+                                  key=lambda p: p["decision"]["at"], reverse=True)[:10],
+                "pharmacy": [t for t in tickets if t["queue"] == "pharmacy"],
+                "care_team": [t for t in tickets if t["queue"] != "pharmacy"]}
+
     @app.get("/inbox")
     def inbox(request: Request):
-        packets = st.list("packets")
-        pending = sorted((p for p in packets if p["status"] == "pending"), key=_packet_order)
-        decided = sorted((p for p in packets if p["status"] != "pending"), key=lambda p: p["decision"]["at"], reverse=True)
-        return page(request, "inbox.html", alerts=[a for a in st.list("alerts") if a["status"] == "open"],
-                    pending=pending, decided=decided[:10], tickets=[t for t in st.list("tickets") if t["status"] == "open"])
+        return page(request, "inbox.html", q=queues())
 
     def packet_page(request: Request, packet_id: str, status: int = 200, **extra) -> HTMLResponse:
         pkt = st.get("packets", packet_id)
         reply = next((m["text"] for m in reversed(st.outbox(pkt["patient"]["id"])) if m["ref"] == packet_id), None)
         return page(request, "packet.html", status, pkt=pkt, actions=PHYSICIAN_ACTIONS, reply=reply,
-                    severity_order=SEVERITY_ORDER, physician=DEMO_PHYSICIAN, **extra)
+                    severity_order=SEVERITY_ORDER, physician=DEMO_PHYSICIAN, q=queues(), **extra)
 
     @app.get("/inbox/packet/{packet_id}")
     def show_packet(request: Request, packet_id: str):

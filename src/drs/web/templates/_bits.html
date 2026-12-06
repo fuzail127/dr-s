@@ -1,0 +1,13 @@
+{# Small pieces the physician pages share. #}
+{% macro words(s) %}{{ s.replace('_', ' ') }}{% endmacro %}
+
+{# The strength in mono, the instructions in the text face: "10 mg" once daily #}
+{% macro dose(text) %}{% set s = strength(text) %}{% if s[0] %}<span class="mono">{{ s[0] }}</span>{% endif %}{% if s[1] %} <span>{{ s[1] }}</span>{% endif %}{% endmacro %}
+
+{# The signature: every drug name as an English and Arabic pair, like a Saudi medicine carton #}
+{% macro drug_pair(m, strong=False) -%}
+<span class="pair"><span>{% if strong %}<strong>{{ m.name_en }}</strong>{% else %}{{ m.name_en }}{% endif %} {{ dose(m.dose) }}</span>
+{%- if m.name_ar and m.name_ar != m.name_en %}<span lang="ar" dir="rtl">{{ m.name_ar }}</span>{% endif %}</span>
+{%- endmacro %}
+
+{% macro sev(s) %}{% if s == 'ok' %}<span class="sev sev-ok">{{ icon('check') }}ok</span>{% else %}<span class="sev sev-{{ s }}">{{ s }}</span>{% endif %}{% endmacro %}

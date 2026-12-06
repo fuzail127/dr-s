@@ -1,0 +1,31 @@
+{# The patient app: a phone on the desk for the demo, the whole screen on a real phone. #}
+{% extends "base.html" %}
+{% block lang %}{{ lang }}{% endblock %}
+{% block dir %}{{ 'rtl' if lang == 'ar' else 'ltr' }}{% endblock %}
+{% block main %}
+<div class="stage" dir="ltr">
+  <div class="phone" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}" lang="{{ lang }}">
+    <div class="screen">
+      <div class="appbar">
+        <span class="brand">
+          {{ icon('mark', 18) }}
+          <span dir="ltr">Dr S</span>
+        </span>
+        {% block lang_toggle %}
+        <nav class="seg" aria-label="Language">
+          <a href="?lang=en{{ toggle_extra }}" lang="en" {% if lang == 'en' %}aria-current="true"{% endif %}>English</a>
+          <a href="?lang=ar{{ toggle_extra }}" lang="ar" {% if lang == 'ar' %}aria-current="true"{% endif %}>العربية</a>
+        </nav>
+        {% endblock %}
+      </div>
+      <main class="screen-body">{% block screen %}{% endblock %}</main>
+    </div>
+  </div>
+  <aside class="aside" dir="ltr" lang="en">
+    <h2>What the patient sees</h2>
+    <p>Demo only: in the real app the patient is signed in and sees only their own record</p>
+    <p><a href="/patient">Choose another patient</a></p>
+    {% block backstage %}{% endblock %}
+  </aside>
+</div>
+{% endblock %}

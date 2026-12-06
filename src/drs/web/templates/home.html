@@ -1,30 +1,41 @@
 {% extends "base.html" %}
-{% block title %}Home{% endblock %}
+{% block title %}Demo{% endblock %}
 {% block body %}
-<h1>Dr S: medication refill co-pilot</h1>
-<p class="muted">The AI recommends, the physician decides. Every patient here is synthetic.</p>
-<div class="grid">
-  <a class="card" href="/patient" style="text-decoration:none;color:inherit">
-    <h2 style="margin-top:0">Patient app</h2>
-    <p class="muted">Pick a patient, tap a medicine, say what's wrong (Arabic or English).</p></a>
-  <a class="card" href="/inbox" style="text-decoration:none;color:inherit">
-    <h2 style="margin-top:0">Physician inbox</h2>
-    <p class="muted">Urgent alerts first, then ready-to-sign packets, then the pharmacy and care-team queues.</p></a>
+<div class="hero">
+  <div>
+    <h1 class="display">Medication requests, checked before they reach the doctor</h1>
+    <p class="sub">Patients ask about a medicine in Arabic or English. Dr S screens for emergencies, runs the refill checks and hands the physician a packet to sign. The physician decides.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/patient">{{ icon('smartphone') }}Open the patient app</a>
+      <a class="btn" href="/inbox">{{ icon('inbox') }}Open the physician inbox</a>
+    </div>
+    <ol class="flow">
+      <li><span class="meta">01</span><strong>The patient taps a medicine</strong><span>Says what's wrong, answers two or three questions and ticks any symptom they have right now</span></li>
+      <li><span class="meta">02</span><strong>Dr S checks it</strong><span>Red flags go straight to 997 and the care team. Supply problems go to the pharmacy. The rest get labs, interactions and a review date checked by rules, not by the model</span></li>
+      <li><span class="meta">03</span><strong>The physician decides</strong><span>One packet per request, with the recommendation pinned beside the decision. The reply goes back in the patient's language</span></li>
+    </ol>
+  </div>
+
+  <div>
+    <div class="card" style="padding:0">
+      <div style="padding:20px 20px 12px">
+        <h2 class="card-title" style="margin-bottom:4px">Scripted requests</h2>
+        <p class="small secondary">Each one sends that scenario's request exactly as the patient wrote it. Suggested order: S1, S2, S5, S4, then S3 typed live in the patient app.</p>
+      </div>
+      <table class="list" style="border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line)">
+        <tbody>
+        {% for sid, sc in scenarios %}
+        <tr><td class="tight"><span class="meta">{{ sid }}</span></td><td>{{ sc.title.rstrip('.') }}</td>
+            <td class="tight end"><form method="post" action="/demo/{{ sid }}"><button class="btn btn-s">Send{{ icon('send') }}</button></form></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <form method="post" action="/reset" class="row" style="margin-top:16px">
+      <button class="btn btn-s">{{ icon('rotate') }}Start over</button>
+      <span class="small muted">Clears the inbox and messages. The old state is moved aside in <code>var/</code>, and the audit log keeps everything</span>
+    </form>
+    <p class="small muted" style="margin-top:12px">Every patient here is synthetic</p>
+  </div>
 </div>
-
-<h2>Scripted demo requests</h2>
-<p class="muted small">Each button sends that scenario's request, exactly as the patient wrote it. Suggested order: S1, S2, S5, S4, then S3 live from the patient app.</p>
-<table>
-  <tr><th>Scenario</th><th>What it shows</th><th></th></tr>
-  {% for sid, sc in scenarios %}
-  <tr><td><strong>{{ sid }}</strong></td><td>{{ sc.title }}</td>
-      <td><form method="post" action="/demo/{{ sid }}"><button>Send request</button></form></td></tr>
-  {% endfor %}
-</table>
-
-<h2>Start over</h2>
-<form method="post" action="/reset" class="row">
-  <button>Clear the inbox and messages</button>
-  <span class="muted small">The current state is moved aside in <code>var/</code>, not deleted. The audit log keeps everything.</span>
-</form>
 {% endblock %}

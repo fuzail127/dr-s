@@ -1,58 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="{% block lang %}en{% endblock %}" dir="{% block dir %}ltr{% endblock %}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Dr S{% endblock %} · Dr S</title>
-<style>
-  :root { --ink:#1d2433; --muted:#5b6475; --line:#dde1e8; --bg:#f6f7f9; --card:#fff; --accent:#1f5f8b;
-          --crit:#b42318; --crit-bg:#fdecea; --major:#b54708; --major-bg:#fef3e6; --minor:#8a6d00; --minor-bg:#fdf8e1;
-          --ok:#2f6f4f; --ok-bg:#eaf5ef; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.5 "Segoe UI", system-ui, -apple-system, "Noto Sans Arabic", Tahoma, sans-serif;
-         color:var(--ink); background:var(--bg); }
-  header { display:flex; gap:24px; align-items:center; padding:12px 24px; background:var(--card); border-bottom:1px solid var(--line); }
-  header .brand { font-weight:700; font-size:18px; color:var(--ink); text-decoration:none; }
-  header nav a { margin-right:16px; color:var(--accent); text-decoration:none; }
-  header .tag { margin-left:auto; font-size:13px; color:var(--muted); }
-  main { max-width:1100px; margin:24px auto; padding:0 24px; }
-  main.narrow { max-width:640px; }
-  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:28px 0 10px; }
-  a { color:var(--accent); }
-  .muted { color:var(--muted); } .small { font-size:13px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:12px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px; }
-  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); }
-  th, td { text-align:start; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-size:13px; color:var(--muted); font-weight:600; background:#fafbfc; }
-  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; white-space:nowrap; }
-  .sev-critical { color:var(--crit); background:var(--crit-bg); } .sev-major { color:var(--major); background:var(--major-bg); }
-  .sev-minor { color:var(--minor); background:var(--minor-bg); } .sev-ok { color:var(--ok); background:var(--ok-bg); }
-  .alert-box { border:2px solid var(--crit); background:var(--crit-bg); color:var(--crit); border-radius:8px; padding:20px; }
-  .alert-box strong { font-size:20px; display:block; margin-bottom:8px; }
-  button, .button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:var(--card);
-                    color:var(--ink); cursor:pointer; text-decoration:none; display:inline-block; }
-  button.primary, .button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-  button.danger, .button.danger { background:var(--crit); border-color:var(--crit); color:#fff; }
-  input[type=text], input[type=number], textarea { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; width:100%; }
-  textarea { min-height:70px; }
-  fieldset { border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin:0 0 14px; background:var(--card); }
-  legend { font-weight:600; padding:0 6px; }
-  label.choice { display:block; padding:4px 0; }
-  .pill { width:14px; height:14px; border-radius:50%; display:inline-block; background:var(--accent); vertical-align:middle; margin-inline-end:8px; }
-  .pill.off { background:#b8bfcc; }
-  .error { border:1px solid var(--crit); background:var(--crit-bg); color:var(--crit); padding:10px 14px; border-radius:6px; margin:12px 0; }
-  .pre { white-space:pre-line; }
-  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:800px) { .cols { grid-template-columns:1fr; } }
-</style>
+<link rel="preload" href="/static/fonts/plex-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="/">Dr S</a>
-  <nav><a href="/patient">Patient app</a><a href="/inbox">Physician inbox</a></nav>
-  <span class="tag">Prototype · synthetic patients only</span>
+{% set here = request.url.path %}
+<header class="topbar" dir="ltr" lang="en">
+  <a class="brand" href="/">
+    {{ icon('mark', 20) }}
+    Dr S
+  </a>
+  <nav class="topnav">
+    <a href="/patient" {% if here.startswith('/patient') %}aria-current="page"{% endif %}>{{ icon('smartphone') }}Patient app</a>
+    <a href="/inbox" {% if here.startswith('/inbox') %}aria-current="page"{% endif %}>{{ icon('inbox') }}Physician inbox</a>
+  </nav>
+  <span class="meta">Prototype · synthetic patients only</span>
 </header>
-{% block main %}<main>{% block body %}{% endblock %}</main>{% endblock %}
+{% block main %}<main class="page">{% block body %}{% endblock %}</main>{% endblock %}
 </body>
 </html>

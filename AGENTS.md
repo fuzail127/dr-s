@@ -17,7 +17,8 @@ rules/            clinical content as YAML. Change data, not code. The clinical 
                   rules marked signed_off: false are placeholders.
 scenarios/        demo patients S1–S5: patient + scripted request + expected outcome (tests read these)
 src/drs/          pure engine: red_flags, checks, reconcile, routing, recommend
-                  → packet → pipeline → mcp_server, cli and web/ (FastAPI + Jinja templates)
+                  → packet → pipeline → mcp_server, cli and web/ (FastAPI + Jinja templates,
+                  static/app.css; design rules in STATUS D-23)
 tests/safety/     must pass 100%: red flags, interactions, missing data. Run first.
 tests/workflow/   scenario end-to-end tests and the physician decision flow
 evals/            clinical lead's message set (scored with `drs eval`)

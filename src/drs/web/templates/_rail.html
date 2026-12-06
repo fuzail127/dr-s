@@ -1,0 +1,9 @@
+{# The physician app's side rail: each queue with its count. `base` is '' on the inbox, '/inbox' elsewhere. #}
+<nav class="rail" aria-label="Queues">
+  <p class="rail-label">Queues</p>
+  <a href="{{ base }}#urgent">{{ icon('alert') }}Urgent<span class="count{{ ' hot' if q.alerts }}">{{ q.alerts|length }}</span></a>
+  <a href="{{ base }}#waiting">{{ icon('clock') }}Waiting<span class="count">{{ q.pending|length }}</span></a>
+  <a href="{{ base }}#pharmacy">{{ icon('pill') }}Pharmacy<span class="count">{{ q.pharmacy|length }}</span></a>
+  <a href="{{ base }}#care-team">{{ icon('users') }}Care team<span class="count">{{ q.care_team|length }}</span></a>
+  <a href="{{ base }}#decided">{{ icon('check-circle') }}Decided<span class="count">{{ q.decided|length }}</span></a>
+</nav>

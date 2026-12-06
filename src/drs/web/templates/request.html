@@ -1,61 +1,75 @@
-{% extends "base.html" %}
+{% extends "phone.html" %}
+{% import "_label.html" as lb %}
+{% set toggle_extra = '&type=' ~ rtype if rtype else '' %}
 {% block title %}{{ drug(med).name_en }}{% endblock %}
-{% block main %}
-<main class="narrow" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}" lang="{{ lang }}">
-{% include "_lang.html" %}
-<p><a href="/patient/{{ p.id }}?lang={{ lang }}">{{ t.back }}</a></p>
-<h1><span class="pill"></span>{{ drug(med).name(lang) }} <span class="muted">{{ med.dose }}</span></h1>
+{% block screen %}
+<a class="back" href="/patient/{{ p.id }}?lang={{ lang }}">{{ icon('arrow-left') }}{{ t.back }}</a>
+{{ lb.label(drug(med), med.dose, lang) }}
 
 {% if not rtype %}
   <h2>{{ t.what_help }}</h2>
+  <div class="choices">
   {% for key, label in chat.request_types.items() %}
-    <a class="card" href="?type={{ key }}&lang={{ lang }}" style="display:block;text-decoration:none;color:inherit"><strong>{{ label[lang] }}</strong></a>
+    <a class="choice" href="?type={{ key }}&lang={{ lang }}">{{ label[lang] }}{{ icon('chevron') }}</a>
   {% endfor %}
+  </div>
 {% else %}
   <form method="post" action="/patient/{{ p.id }}/med/{{ med.id }}">
     <input type="hidden" name="type" value="{{ rtype }}"><input type="hidden" name="lang" value="{{ lang }}">
-    <p><strong>{{ chat.request_types[rtype][lang] }}</strong> · <a href="?lang={{ lang }}">{{ t.change_type }}</a></p>
+    <h2 class="visually-hidden">{{ t.what_help }}</h2>
+    <div class="picked" style="margin-top:16px"><span>{{ chat.request_types[rtype][lang] }}</span><a href="?lang={{ lang }}">{{ t.change_type }}</a></div>
 
-    <fieldset><legend>{{ t.symptoms_now }}</legend>
+    <fieldset class="q"><legend>{{ icon('alert') }}<span>{{ t.symptoms_now }}</span></legend>
+      <div class="choices">
       {% for sid, label in chat.symptoms.items() %}
-        <label class="choice"><input type="checkbox" name="symptoms" value="{{ sid }}"> {{ label[lang] }}</label>
+        <label class="choice"><input type="checkbox" name="symptoms" value="{{ sid }}">{{ label[lang] }}</label>
       {% endfor %}
+      </div>
     </fieldset>
 
     {% for q in chat.questions[rtype] or [] %}
-    <fieldset><legend>{{ q[lang] }}</legend>
+    <fieldset class="q"><legend>{{ q[lang] }}</legend>
       {% if q.type == 'number' %}
-        <input type="number" name="a_{{ q.id }}" min="0" max="365" style="max-width:120px">
+        <input type="number" name="a_{{ q.id }}" min="0" max="365" inputmode="numeric" style="max-width:120px">
       {% elif q.type == 'yesno' %}
-        <label class="choice"><input type="radio" name="a_{{ q.id }}" value="yes"> {{ t.answer_yes }}</label>
-        <label class="choice"><input type="radio" name="a_{{ q.id }}" value="no"> {{ t.answer_no }}</label>
+        <div class="yn">
+          <label><input type="radio" name="a_{{ q.id }}" value="yes">{{ t.answer_yes }}</label>
+          <label><input type="radio" name="a_{{ q.id }}" value="no">{{ t.answer_no }}</label>
+        </div>
       {% else %}
+        <div class="choices">
         {% for key, opt in q.options.items() %}
-          <label class="choice"><input type="radio" name="a_{{ q.id }}" value="{{ key }}"> {{ opt[lang] }}</label>
+          <label class="choice"><input type="radio" name="a_{{ q.id }}" value="{{ key }}">{{ opt[lang] }}</label>
         {% endfor %}
+        </div>
       {% endif %}
     </fieldset>
     {% endfor %}
 
-    <fieldset><legend>{{ t.tell_more }}</legend>
+    <fieldset class="q"><legend>{{ t.tell_more }}</legend>
       <textarea name="message" dir="auto"></textarea>
     </fieldset>
 
     {% if rtype in ('ran_out', 'side_effect') %}
-    <fieldset><legend>{{ t.other_meds }}</legend>
+    <fieldset class="q"><legend>{{ t.other_meds }}</legend>
+      <div class="choices">
       {% for d in others %}
-        <label class="choice"><input type="checkbox" name="other_meds" value="{{ d.id }}"> {{ d.name(lang) }}{% if d.brands %} <span class="muted small">({{ d.brands|join(', ') }})</span>{% endif %}</label>
+        <label class="choice"><input type="checkbox" name="other_meds" value="{{ d.id }}">
+          <span>{{ d.name(lang) }}{% if d.brands %} <bdi class="muted" dir="ltr">{{ d.brands|join(', ') }}</bdi>{% endif %}</span></label>
       {% endfor %}
+      </div>
     </fieldset>
-    <fieldset><legend>{{ t.not_taking }}</legend>
+    <fieldset class="q"><legend>{{ t.not_taking }}</legend>
+      <div class="choices">
       {% for m in p.active_meds() %}
-        <label class="choice"><input type="checkbox" name="not_taking" value="{{ m.id }}"> {{ drug(m).name(lang) }} {{ m.dose }}</label>
+        <label class="choice"><input type="checkbox" name="not_taking" value="{{ m.id }}">
+          <span>{{ drug(m).name(lang) }} <bdi class="muted" dir="ltr">{{ m.dose }}</bdi></span></label>
       {% endfor %}
+      </div>
     </fieldset>
     {% endif %}
 
-    <button class="primary">{{ t.send }}</button>
+    <button class="btn btn-primary btn-l">{{ t.send }}{{ icon('send') }}</button>
   </form>
 {% endif %}
-</main>
 {% endblock %}

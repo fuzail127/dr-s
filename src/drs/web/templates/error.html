@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Problem{% endblock %}
 {% block body %}
-<h1>That didn't work</h1>
-<div class="error">{{ message }}</div>
-<p><a href="javascript:history.back()">Go back</a> · <a href="/">Home</a></p>
+<div style="max-width:640px">
+  <h1 class="title">That didn't work</h1>
+  <div class="notice notice-crit" style="margin-top:16px">{{ icon('alert', 18) }}<span>{{ message }}</span></div>
+  <p class="row" style="margin-top:24px"><a class="back" style="margin:0" href="javascript:history.back()">{{ icon('arrow-left') }}Go back</a><a href="/">Home</a></p>
+</div>
 {% endblock %}
