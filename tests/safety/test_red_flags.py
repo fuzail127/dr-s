@@ -69,3 +69,10 @@ def test_class_scoped_rule_looks_at_whole_active_list():
 def test_negation_still_escalates():
     # Documented behaviour: keyword screens over-trigger on purpose. A safe failure.
     assert screen(make_patient("amlodipine"), "no chest pain at all")
+
+
+def test_unrecognised_medicine_widens_the_screen_to_every_rule():
+    p = make_patient("metformin")
+    assert screen(p, "my stool is black") == []  # the GI-bleed rule is scoped to anticoagulants
+    p.unrecognised_meds = ["apixaban"]  # its class is unknown, so it could be one
+    assert [h.rule_id for h in screen(p, "my stool is black")] == ["RF-GI-BLEED"]

@@ -46,7 +46,11 @@ def _threshold_hit(value: float, thresholds: list[dict]) -> dict | None:
 def lab_checks(patient: Patient, med: Medication) -> list[Check]:
     d = rules.drug(med.drug)
     out = []
-    for r in rules.rules_for_drug(rules.monitoring()["rules"], d):
+    applicable = rules.rules_for_drug(rules.monitoring()["rules"], d)
+    if not applicable and d.drug_class not in rules.policy().get("no_routine_labs", []):
+        return [Check("MONITORING", "major", f"No lab monitoring rule for {d.name_en} ({d.drug_class}) in "
+                      "rules/monitoring.yaml: the physician decides which labs it needs")]
+    for r in applicable:
         name, src, ok = rules.lab_name(r["test"]), r["source"], bool(r["signed_off"])
         history = patient.labs_for(r["test"])
         if not history:  # missing data fails closed (never passes silently)
@@ -84,7 +88,9 @@ def prescription_check(patient: Patient, med: Medication) -> Check:
     if med.status != "active":
         return Check("RX", "critical", f"Medication is not active on record (status: {med.status})",
                      action="hold_and_book_visit")
-    if med.prescription_expires and med.prescription_expires < patient.as_of:
+    if med.prescription_expires is None:  # e.g. imported records: never report an unknown as valid
+        return Check("RX", "minor", "No prescription expiry or refill count on record: approving issues a new prescription")
+    if med.prescription_expires < patient.as_of:
         return Check("RX", "major", f"Prescription expired on {med.prescription_expires}: approving renews it")
     if med.refills_remaining == 0:
         return Check("RX", "minor", "No refills left: approving issues a new prescription")

@@ -20,6 +20,7 @@ class Drug:
     drug_class: str
     otc: bool = False
     brands: tuple[str, ...] = ()
+    match: tuple[str, ...] = ()  # extra names the FHIR importer recognises in product names
 
     def name(self, lang: str) -> str:
         return self.name_ar if lang == "ar" else self.name_en
@@ -34,7 +35,7 @@ class Medication:
     prescription_expires: date | None = None
     refills_remaining: int | None = None
     last_review: date | None = None
-    dispenses: list[date] = field(default_factory=list)
+    dispenses: list[date] | None = field(default_factory=list)  # None: no dispensing record connected
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,10 @@ class Patient:
     as_of: date  # the demo clock: every age and "days ago" is measured from this date
     medications: list[Medication]
     labs: list[Lab]
+    # Active medicines on record that rules/drugs.yaml doesn't know (from an import). Never ignored:
+    # reconciliation flags each one and the red-flag screen widens to every rule (fails closed).
+    unrecognised_meds: list[str] = field(default_factory=list)
+    source: str = "scenario"
 
     def age(self) -> int:
         b, t = self.birth_date, self.as_of

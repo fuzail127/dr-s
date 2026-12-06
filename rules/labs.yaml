@@ -1,11 +1,15 @@
-# Lab display names, units and LOINC codes (the Synthea importer maps from these later).
-# Units are SI, as used in KSA. Synthea outputs US units (mg/dL), so the importer must
-# convert. Check the LOINC codes against generated Synthea data before relying on them.
+# Lab display names, SI units and LOINC codes. The FHIR importer (src/drs/fhir_import.py)
+# keeps only these tests, matched by LOINC; all codes were checked against Synthea's module
+# source on 2026-12-06. Units are SI, as used in KSA.
+# convert: source unit (UCUM, as sent in FHIR) -> factor to multiply by to get the SI unit.
+# A result in a unit not listed here is skipped, so the engine reports the test as missing
+# (fails closed) rather than reading, say, mg/dL as µmol/L.
+# Source for the factors: standard SI conversion (creatinine 88.4; LDL cholesterol 0.02586).
 tests:
-  potassium:  {name: "Potassium (K+)", unit: mmol/L,          loinc: ["6298-4", "2823-3"]}
-  creatinine: {name: Creatinine,       unit: µmol/L,          loinc: ["38483-4", "2160-0"]}
-  egfr:       {name: eGFR,             unit: mL/min/1.73m²,   loinc: ["33914-3"]}
-  hba1c:      {name: HbA1c,            unit: "%",             loinc: ["4548-4"]}
-  ldl:        {name: LDL cholesterol,  unit: mmol/L,          loinc: ["18262-6"]}
-  alt:        {name: ALT (liver),      unit: U/L,             loinc: ["1742-6"]}
-  inr:        {name: INR,              unit: "",              loinc: ["6301-6"]}
+  potassium:  {name: "Potassium (K+)", unit: mmol/L,        loinc: ["6298-4", "2823-3"], convert: {mmol/L: 1, meq/L: 1}}
+  creatinine: {name: Creatinine,       unit: µmol/L,        loinc: ["38483-4", "2160-0"], convert: {mg/dL: 88.4, umol/L: 1, µmol/L: 1}}
+  egfr:       {name: eGFR,             unit: mL/min/1.73m², loinc: ["33914-3"],         convert: {mL/min: 1, "mL/min/{1.73_m2}": 1, mL/min/1.73m2: 1}}
+  hba1c:      {name: HbA1c,            unit: "%",           loinc: ["4548-4"],          convert: {"%": 1}}
+  ldl:        {name: LDL cholesterol,  unit: mmol/L,        loinc: ["18262-6"],         convert: {mg/dL: 0.02586, mmol/L: 1}}
+  alt:        {name: ALT (liver),      unit: U/L,           loinc: ["1742-6"],          convert: {U/L: 1}}
+  inr:        {name: INR,              unit: "",            loinc: ["6301-6"],          convert: {"{INR}": 1, "{ratio}": 1, "": 1}}

@@ -42,11 +42,21 @@ def tool(fn):
 
 
 @tool
-def list_patients() -> list[dict]:
-    """Synthetic demo patients and the scenario each one belongs to."""
-    return [{"patient_id": sc["patient"]["id"], "name_en": sc["patient"]["name_en"], "name_ar": sc["patient"]["name_ar"],
-             "language": sc["patient"]["language"], "scenario": sid, "title": sc["title"]}
-            for sid, sc in sorted(data.scenarios().items())]
+def list_patients(query: str = "", limit: int = 25) -> list[dict]:
+    """Synthetic patients: the demo scenarios first, then any imported from Synthea. query filters by
+    id or name; limit caps the list (an import can hold thousands of patients)."""
+    titles = {sc["patient"]["id"]: (sid, sc["title"]) for sid, sc in data.scenarios().items()}
+    out = []
+    for p in data.patients().values():
+        if query and query.lower() not in f"{p.id} {p.name_en} {p.name_ar}".lower():
+            continue
+        sid, title = titles.get(p.id, (None, None))
+        out.append({"patient_id": p.id, "name_en": p.name_en, "name_ar": p.name_ar, "language": p.language,
+                    "source": p.source, "scenario": sid, "title": title, "active_meds": len(p.active_meds()),
+                    "meds_outside_rule_set": len(p.unrecognised_meds)})
+        if len(out) >= limit:
+            break
+    return out
 
 
 @tool

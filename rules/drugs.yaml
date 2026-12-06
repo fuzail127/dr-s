@@ -1,6 +1,10 @@
 # Drug catalogue: what the patient sees on their medication cards (FR-1.1), and the
 # drug class every other rule file refers to.
 # The clinical lead checks the Arabic names and adds locally used brands.
+# match: extra names the FHIR importer recognises in product names (it always tries name_en).
+# Only add a drug to a class the rules already cover: it inherits that class's interaction,
+# monitoring and red-flag rules. A drug from any other class stays unrecognised on import,
+# and the packet flags it (fails closed) until the clinical lead adds rules for its class.
 drugs:
   lisinopril:        {name_en: Lisinopril,        name_ar: ليسينوبريل,        class: ace_inhibitor, brands: [Zestril]}
   ramipril:          {name_en: Ramipril,          name_ar: راميبريل,          class: ace_inhibitor}
@@ -11,7 +15,22 @@ drugs:
   metformin:         {name_en: Metformin,         name_ar: ميتفورمين,         class: biguanide, brands: [Glucophage]}
   gliclazide:        {name_en: Gliclazide,        name_ar: جليكلازايد,        class: sulfonylurea}
   insulin_glargine:  {name_en: Insulin glargine,  name_ar: إنسولين جلارجين,   class: insulin}
+  insulin_lispro:    {name_en: Insulin lispro,    name_ar: إنسولين ليسبرو,    class: insulin, brands: [Humalog]}
+  insulin_human:     {name_en: Human insulin,     name_ar: إنسولين بشري,      class: insulin, brands: [Humulin],
+                      match: ["insulin isophane, human", "insulin, regular, human"]}
   atorvastatin:      {name_en: Atorvastatin,      name_ar: أتورفاستاتين,      class: statin, brands: [Lipitor]}
   warfarin:          {name_en: Warfarin,          name_ar: وارفارين,          class: anticoagulant}
   ibuprofen:         {name_en: Ibuprofen,         name_ar: إيبوبروفين,        class: nsaid, otc: true, brands: [Brufen, Advil]}
   paracetamol:       {name_en: Paracetamol,       name_ar: باراسيتامول,       class: analgesic, otc: true, brands: [Panadol]}
+  # Added 2026-12-06 for the Synthea import: same classes as above, so the same rules apply.
+  enalapril:         {name_en: Enalapril,         name_ar: إنالابريل,         class: ace_inhibitor}
+  benazepril:        {name_en: Benazepril,        name_ar: بينازيبريل,        class: ace_inhibitor}
+  quinapril:         {name_en: Quinapril,         name_ar: كينابريل,          class: ace_inhibitor}
+  valsartan:         {name_en: Valsartan,         name_ar: فالسارتان,         class: arb, brands: [Diovan]}
+  irbesartan:        {name_en: Irbesartan,        name_ar: إربيسارتان,        class: arb}
+  telmisartan:       {name_en: Telmisartan,       name_ar: تيلميسارتان,       class: arb, brands: [Micardis]}
+  simvastatin:       {name_en: Simvastatin,       name_ar: سيمفاستاتين,       class: statin}
+  rosuvastatin:      {name_en: Rosuvastatin,      name_ar: روسوفاستاتين,      class: statin, brands: [Crestor]}
+  pravastatin:       {name_en: Pravastatin,       name_ar: برافاستاتين,       class: statin}
+  lovastatin:        {name_en: Lovastatin,        name_ar: لوفاستاتين,        class: statin}
+  naproxen:          {name_en: Naproxen,          name_ar: نابروكسين,         class: nsaid, otc: true, brands: [Aleve]}

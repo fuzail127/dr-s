@@ -17,7 +17,9 @@ def reconcile(patient: Patient, reported_other_meds: list[str] = (), reported_no
         if not taking:
             issues.append(("major", f"Patient reports NOT taking {d.name_en} (active on record)"))
         last = max(m.dispenses) if m.dispenses else None
-        if last is None:
+        if m.dispenses is None:
+            issues.append(("minor", f"No dispensing record connected for {d.name_en}"))
+        elif last is None:
             issues.append(("minor", f"{d.name_en} has never been dispensed"))
         elif (patient.as_of - last).days > gap:
             issues.append(("minor", f"{d.name_en} last dispensed {last} ({(patient.as_of - last).days} days ago)"))
@@ -29,6 +31,11 @@ def reconcile(patient: Patient, reported_other_meds: list[str] = (), reported_no
         kind = " (over the counter)" if d.otc else ""
         items.append(_item(d, None, "dose unknown", False, True, None,
                            [("major", f"Not on record: patient reports taking {d.name_en}{kind}")]))
+    for name in patient.unrecognised_meds:  # fails closed: an unknown medicine is never silently dropped
+        items.append({"medication_id": None, "drug": None, "name_en": name, "name_ar": name, "dose": "(dose on record)",
+                      "on_record": True, "patient_taking": True, "last_dispensed": None, "severity": "major",
+                      "discrepancies": [{"severity": "major", "message": f"{name} is outside Dr S's rule set: its "
+                                         "interactions, monitoring and drug-specific red flags were NOT checked"}]})
     return items
 
 
@@ -43,7 +50,7 @@ def _item(d, med_id, dose, on_record, taking, last, issues) -> dict:
 
 
 def taking_drug_ids(items: list[dict]) -> list[str]:
-    return [i["drug"] for i in items if i["patient_taking"]]
+    return [i["drug"] for i in items if i["patient_taking"] and i["drug"]]
 
 
 def discrepancy_checks(items: list[dict]) -> list[Check]:

@@ -12,6 +12,9 @@
 policy:
   review_interval_days: 365   # a medication review older than this is flagged
   dispense_gap_days: 45       # no dispense for this long on a monthly drug is flagged (reconciliation)
+  # Classes that need no routine labs for a refill. A drug with no rule below whose class is not
+  # listed here gets a major "no monitoring rule" check (fails closed). PLACEHOLDER: clinical lead.
+  no_routine_labs: [calcium_channel_blocker, analgesic, nsaid]
 
 rules:
   - id: MON-ACEI-K
@@ -25,6 +28,23 @@ rules:
 
   - id: MON-ACEI-CREAT
     drug_class: ace_inhibitor
+    test: creatinine
+    max_age_days: 365
+    thresholds: []
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: MON-ARB-K               # added 2026-12-06: mirrors MON-ACEI-K (ARBs also raise potassium)
+    drug_class: arb
+    test: potassium
+    max_age_days: 365
+    thresholds:
+      - {above: 5.5, severity: critical, action: hold_and_book_visit, note: "potassium above 5.5 (hyperkalaemia risk)"}
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: MON-ARB-CREAT
+    drug_class: arb
     test: creatinine
     max_age_days: 365
     thresholds: []

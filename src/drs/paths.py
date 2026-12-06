@@ -7,6 +7,11 @@ RULES_DIR = ROOT / "rules"
 SCENARIOS_DIR = ROOT / "scenarios"
 
 
+def patients_dir() -> Path:
+    """Imported synthetic patients (drs import). Override the data folder with DRS_DATA_DIR."""
+    return Path(os.environ.get("DRS_DATA_DIR", ROOT / "data")) / "patients"
+
+
 def var_dir() -> Path:
     """Runtime state (packets, alerts, audit log). Override with DRS_VAR_DIR."""
     d = Path(os.environ.get("DRS_VAR_DIR", ROOT / "var"))

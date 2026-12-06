@@ -34,6 +34,8 @@ uv run pytest                  # everything
 uv run drs demo all            # run S1–S5 end to end in the terminal
 uv run drs eval evals/messages.yaml
 uv run drs-mcp                 # MCP server (stdio), for Claude Desktop and other clients
+uv run drs import <dir>        # Synthea FHIR R4 bundles -> data/patients/ (synthetic only)
+uv run drs try <patient> [med] # list a patient's medicines, or send a request and print the packet
 ```
 
 ## Rules

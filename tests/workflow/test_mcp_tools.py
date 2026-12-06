@@ -33,3 +33,8 @@ def test_validation_errors_reach_the_model_with_a_reason():
         mcp_server.record_decision(out["packet_id"], "reject", "Dr T")
     with pytest.raises(ToolError, match="Unknown patient"):
         mcp_server.list_medications("P999")
+
+
+def test_list_patients_filters_and_caps():
+    assert [p["patient_id"] for p in mcp_server.list_patients(query="huda")] == ["P005"]
+    assert len(mcp_server.list_patients(limit=2)) == 2
