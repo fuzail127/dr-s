@@ -1,0 +1,32 @@
+# Secrets: never commit. Put an .env.example with empty values instead.
+.env
+.env.*
+!.env.example
+
+# Generated synthetic data is rebuilt from a fixed seed, so it isn't committed.
+# Hand-authored demo scenarios live in scenarios/ and ARE committed.
+data/
+output/
+
+# graphify: commit graph.json, graph.html and GRAPH_REPORT.md; ignore the
+# machine-specific and cache files.
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/.needs_update
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+.next/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
