@@ -128,6 +128,12 @@ def record_decision(packet_id: str, action: str, physician: str, note: str = "",
     return pipeline.record_decision(packet_id, action, physician, _store, note=note, critical_ack=critical_ack)
 
 
+@tool
+def close_item(item_id: str, staff: str, note: str = "") -> dict:
+    """CARE TEAM / PHARMACY. Mark an urgent alert (ALERT-…) handled or a queue ticket (TKT-…) done."""
+    return pipeline.close_item(item_id, staff, _store, note=note)
+
+
 def main() -> None:
     mcp.run()
 

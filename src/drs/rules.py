@@ -115,6 +115,26 @@ def labs_meta() -> dict:
     return _load("labs")["tests"]
 
 
+@functools.lru_cache
+def patient_chat() -> dict:
+    """Request types, tappable symptoms, follow-up questions and chat text (rules/patient_chat.yaml)."""
+    data = _load("patient_chat")
+    known = {s for r in red_flags() for s in r["symptoms"]}
+    unknown = set(data["symptoms"]) - known
+    if unknown:
+        raise RuleError(f"patient_chat.yaml symptoms {sorted(unknown)} match no rule in red_flags.yaml")
+    return data
+
+
+def answer_routes_to_physician(request_type: str, answers: dict) -> bool:
+    """True when a structured answer says the physician must act (e.g. "no prescription")."""
+    for q in patient_chat()["questions"].get(request_type) or []:
+        option = q.get("options", {}).get(str(answers.get(q["id"])), {})
+        if option.get("routes_to") == "physician":
+            return True
+    return False
+
+
 def lab_name(test: str) -> str:
     return labs_meta().get(test, {}).get("name", test)
 

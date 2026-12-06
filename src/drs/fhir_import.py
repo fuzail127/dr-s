@@ -83,13 +83,16 @@ def _medications(requests: list[dict], by_url: dict, review: date | None) -> tup
             unrecognised.add("unnamed medicine")
             continue
         parts = map_product(display, aliases)
+        strengths: dict[str, list[str]] = {}  # premixed insulin 70/30 is two ingredients of one drug
         for drug_id, ingredient, strength in parts:
             if drug_id is None:
                 unrecognised.add(ingredient or display.lower())
-                continue
-            authored = (r.get("authoredOn") or "")[:10]
+            else:
+                strengths.setdefault(drug_id, []).append(strength or "dose not stated")
+        authored = (r.get("authoredOn") or "")[:10]
+        for drug_id, s in strengths.items():
             if drug_id not in found or authored > found[drug_id]["prescribed"]:
-                dose = (strength or "dose not stated") + (" (combination product)" if len(parts) > 1 else "")
+                dose = " / ".join(s) + (" (combination product)" if len(parts) > len(s) else "")
                 found[drug_id] = {"drug": drug_id, "dose": dose, "prescribed": authored, "product": display}
     meds = []
     for i, m in enumerate(sorted(found.values(), key=lambda m: m["drug"]), start=1):

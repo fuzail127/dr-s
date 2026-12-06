@@ -44,3 +44,8 @@ def test_scenarios_are_synthetic_and_use_known_drugs():
         assert sc["synthetic"] is True
         for m in sc["medications"]:
             rules.drug(m["drug"])
+
+
+def test_every_red_flag_symptom_can_be_tapped_in_the_chat():
+    from drs import rules
+    assert set(rules.patient_chat()["symptoms"]) == {s for r in rules.red_flags() for s in r["symptoms"]}

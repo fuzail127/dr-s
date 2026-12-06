@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Patients{% endblock %}
+{% block body %}
+<h1>Choose a patient</h1>
+<p class="muted">Demo only: in the real app the patient is signed in and sees only their own record.</p>
+<form method="get" class="row" style="margin:12px 0">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search by name or id" style="max-width:320px">
+  <button>Search</button>
+  <span class="muted small">{{ total }} patient{{ '' if total == 1 else 's' }}{% if total > patients|length %}, showing {{ patients|length }}{% endif %}</span>
+</form>
+<table>
+  <tr><th>Patient</th><th>Age</th><th>Language</th><th>Source</th><th>Medicines</th></tr>
+  {% for p in patients %}
+  <tr>
+    <td><a href="/patient/{{ p.id }}">{{ p.name_en }}</a>{% if p.name_ar != p.name_en %} · <span dir="rtl">{{ p.name_ar }}</span>{% endif %}<br><span class="muted small">{{ p.id }}</span></td>
+    <td>{{ p.age() }}{{ p.sex }}</td>
+    <td>{{ 'Arabic' if p.language == 'ar' else 'English' }}</td>
+    <td>{% if p.id in titles %}<strong>Scenario</strong> <span class="muted small">{{ titles[p.id] }}</span>{% else %}Synthea{% endif %}</td>
+    <td>{{ p.active_meds()|length }}{% if p.unrecognised_meds %} <span class="muted small">+ {{ p.unrecognised_meds|length }} outside the rule set</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

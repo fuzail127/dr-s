@@ -62,6 +62,15 @@ class Store:
     def outbox(self, patient_id: str | None = None) -> list[dict]:
         return [m for m in self._read()["outbox"] if patient_id in (None, m["patient_id"])]
 
+    def archive(self) -> Path | None:
+        """Start a fresh demo: move the current state aside (kept, never deleted)."""
+        if not self.path.exists():
+            return None
+        dest = self.path.with_name(f"state-{datetime.now():%Y%m%d-%H%M%S}.json")
+        os.replace(self.path, dest)
+        self.audit("demo_reset", archived_to=dest.name)
+        return dest
+
     def audit(self, event: str, **details) -> None:
         with self.audit_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"at": _now(), "event": event, **details}, ensure_ascii=False, default=str) + "\n")

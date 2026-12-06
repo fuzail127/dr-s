@@ -16,7 +16,8 @@ def _isolated_store(store, monkeypatch):
 def test_expected_tools_registered():
     names = {t.name for t in asyncio.run(mcp_server.mcp.list_tools())}
     assert names == {"list_patients", "list_medications", "screen_red_flags", "get_relevant_labs",
-                     "reconcile_medications", "submit_request", "list_inbox", "get_packet", "record_decision"}
+                     "reconcile_medications", "submit_request", "list_inbox", "get_packet", "record_decision",
+                     "close_item"}
 
 
 def test_physician_flow_through_tools():

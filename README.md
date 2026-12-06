@@ -29,6 +29,7 @@ You need [uv](https://docs.astral.sh/uv/), which installs Python for you.
 
 ```
 uv sync                        # install
+uv run drs-web                 # the web UI: patient app + physician inbox at http://localhost:8000
 uv run drs demo all            # run S1–S5 end to end in the terminal (fresh state each run)
 uv run pytest                  # all tests; `uv run pytest tests/safety -x` is the 100% safety gate
 uv run drs eval evals/messages.template.yaml   # score the red-flag screen on a message set
@@ -163,6 +164,9 @@ Priority key: **P0** = needed for the demo · **P1** = should have · **P2** = s
 | `submit_request(...)` | The full flow: screen, then route, then checks, then a packet or a queue ticket. Returns what the patient sees. | yes |
 | `list_inbox()` / `get_packet(packet_id)` | Physician view: urgent alerts first, then packets (as data plus text), then the queues | yes |
 | `record_decision(packet_id, action, physician, note, critical_ack)` | The physician decides. This writes the audit log and sends the reply in the patient's language. | yes (template replies) |
+| `close_item(item_id, staff, note)` | The care team marks an urgent alert handled, or the pharmacy closes a queue ticket | yes |
+
+**Web UI** (`uv run drs-web`, code in `src/drs/web/`): server-rendered pages (FastAPI and Jinja, no JavaScript build) that call the same pipeline as the MCP tools and share `var/state.json` with the MCP server, so a request made in Claude Desktop shows up in the web inbox. The patient app takes the request type, the tappable red-flag symptoms, the follow-up questions and free text, all from `rules/patient_chat.yaml`, and renders right to left in Arabic. The home page has buttons that send each scenario's scripted request, and a reset that moves the old state aside.
 
 **What the language model does:** the conversation in Arabic and English; turning free-text answers into structured fields; the 2-line summary; the rationale text, which must cite the rule a tool returned; translating replies.
 **What it never does:** decide that there is *no* red flag; pick doses; invent lab values; write rules.
@@ -191,7 +195,7 @@ You may have heard that "agents matter less now and MCP matters more". That's ha
   - **Labs:** the LOINC codes in `rules/labs.yaml`, all of which Synthea emits, converted from US units (creatinine and LDL in mg/dL) to SI. A unit the file doesn't list is skipped, so the test reads as missing (fails closed).
   - **Review date:** the latest "Medication reconciliation" procedure from Synthea's `med_rec` module.
   - **Not in Synthea, so left unknown:** dispensing records, prescription expiry and refill counts. The packet says so (D-20).
-  - **To generate patients:** Java 17+ and `synthea-with-dependencies.jar` from Synthea's GitHub releases, e.g. `java -jar synthea-with-dependencies.jar -p 200 -s 42` (a fixed seed for NFR-7). Use the [Keep Patients Module](https://github.com/synthetichealth/synthea/wiki/Keep-Patients-Module) to keep only patients on our target drugs.
+  - **To generate patients:** Java 17+ and `synthea-with-dependencies.jar` from Synthea's GitHub releases. The current data came from `java -jar synthea-with-dependencies.jar -p 120 -s 42 -cs 42 -a 45-85 -r 20261206 -e 20261206 --exporter.years_of_history=5`, which gave 143 patients and imported 88 with `uv run drs import <synthea>/output/fhir --as-of 2026-12-06`. Fixed seeds make it repeatable (NFR-7). The raw output (about 480 MB) stays outside the repo.
 - **Honesty rule.** It's fine to edit or author data so a scenario shows the behaviour we want. **Demo scenarios show behaviour; they aren't evidence that it works.** Any number we quote, such as red-flag recall, must come from a separate **eval set** of 30–50 patient messages, written by the clinical lead *before* we tune anything and never edited to pass. Judges scoring Trusted AI will ask about this.
 - **No free APIs to lean on.**
   - NLM retired its free drug-interaction API and its pill-image services. We curate a **small interaction table** for the demo drugs (for example warfarin + NSAIDs, or an ACE inhibitor + a potassium supplement or spironolactone).
@@ -229,12 +233,11 @@ The full folder map and commands are in [AGENTS.md](AGENTS.md). In short:
 
 - `rules/`: the clinical content, as YAML the clinical lead can edit.
 - `scenarios/`: demo patients S1–S5.
-- `src/drs/`: the engine, the MCP server, the command-line tool and the Synthea importer.
+- `src/drs/`: the engine, the MCP server, the command-line tool, the Synthea importer and the web UI (`src/drs/web/`).
 - `tests/`: the safety gate and the workflows (`tests/fixtures/` holds a hand-written Synthea-shaped bundle).
 - `evals/`: the clinical lead's message set.
 - `docs/`: the pitch and IP notes.
 
-A thin web UI (`app/`) comes next (STATUS.md §5).
 
 ## 9. Glossary
 

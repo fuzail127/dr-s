@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name_en }}{% endblock %}
+{% block main %}
+<main class="narrow" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}" lang="{{ lang }}">
+{% include "_lang.html" %}
+<h1>{{ p.name_ar if lang == 'ar' else p.name_en }}</h1>
+<h2>{{ t.my_medicines }}</h2>
+{% for m in p.active_meds() %}
+  <a class="card" href="/patient/{{ p.id }}/med/{{ m.id }}?lang={{ lang }}" style="display:block;text-decoration:none;color:inherit">
+    <span class="pill"></span><strong>{{ drug(m).name(lang) }}</strong> <span class="muted">{{ m.dose }}</span>
+    <div class="small muted">{{ drug(m).name('en' if lang == 'ar' else 'ar') }} · {{ t.ask_about }}</div>
+  </a>
+{% endfor %}
+{% for name in p.unrecognised_meds %}
+  <div class="card"><span class="pill off"></span>{{ name }} <div class="small muted">{{ t.not_covered }}</div></div>
+{% endfor %}
+
+<h2>{{ t.my_messages }}</h2>
+{% for msg in messages %}
+  <div class="card"><div>{{ msg.text }}</div><div class="small muted" dir="ltr">{{ msg.ref }} · {{ msg.at[:16].replace('T', ' ') }} UTC</div></div>
+{% else %}
+  <p class="muted">{{ t.no_messages }}</p>
+{% endfor %}
+</main>
+{% endblock %}

@@ -1,0 +1,172 @@
+"""Thin web UI, function first: the patient chat (FR-1) and the physician inbox (FR-2).
+
+Every action calls the same pipeline as the MCP server, and both use var/state.json, so a request
+made through Claude Desktop shows up in this inbox too. Local demo only: no login, synthetic data.
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.templating import Jinja2Templates
+from starlette.datastructures import FormData
+
+from .. import data, pipeline, rules
+from ..models import LANGUAGES, PHYSICIAN_ACTIONS, SEVERITY_ORDER, PatientRequest
+from ..rules import RuleError
+from ..store import Store
+
+TEMPLATES = Jinja2Templates(directory=Path(__file__).parent / "templates")
+DEMO_PHYSICIAN = "Dr. Demo"
+
+
+def _follow_up(code: str) -> str:
+    """'order_labs:inr' -> 'order INR'; 'book_review' -> 'book review'."""
+    kind, _, arg = code.partition(":")
+    return f"order {rules.lab_name(arg)}" if kind == "order_labs" else kind.replace("_", " ")
+
+
+TEMPLATES.env.globals["follow_up"] = _follow_up
+
+
+def _answers(request_type: str, form: FormData) -> dict:
+    """Structured answers from the form, typed as rules/patient_chat.yaml says. Blank means unanswered."""
+    out = {}
+    for q in rules.patient_chat()["questions"].get(request_type) or []:
+        value = str(form.get(f"a_{q['id']}", "")).strip()
+        if q["type"] == "number" and value.isdigit():
+            out[q["id"]] = int(value)
+        elif q["type"] == "yesno" and value in ("yes", "no"):
+            out[q["id"]] = value == "yes"
+        elif q["type"] == "choice" and value in q.get("options", {}):
+            out[q["id"]] = value
+    return out
+
+
+def _packet_order(p: dict) -> tuple:
+    rec = p["recommendation"]
+    return (not rec["has_critical"], rec["one_click_approve"], p["created_at"])
+
+
+def create_app(store: Store | None = None) -> FastAPI:
+    app = FastAPI(title="Dr S (synthetic demo)", docs_url=None, redoc_url=None, openapi_url=None)
+    st = store or Store()
+
+    def page(request: Request, name: str, status: int = 200, **ctx) -> HTMLResponse:
+        return TEMPLATES.TemplateResponse(request, name, ctx, status_code=status)
+
+    def chat_ctx(patient_id: str, lang: str | None) -> dict:
+        p = data.get_patient(patient_id)
+        lang = lang if lang in LANGUAGES else p.language
+        chat = rules.patient_chat()
+        return {"p": p, "lang": lang, "chat": chat, "t": {k: v[lang] for k, v in chat["ui"].items()},
+                "drug": lambda m: rules.drug(m.drug)}
+
+    @app.exception_handler(KeyError)
+    async def not_found(request: Request, exc: KeyError):
+        return page(request, "error.html", 404, message=exc.args[0] if exc.args else "Not found")
+
+    @app.exception_handler(ValueError)
+    async def bad_request(request: Request, exc: ValueError):
+        return page(request, "error.html", 400, message=str(exc))
+
+    @app.get("/")
+    def home(request: Request):
+        return page(request, "home.html", scenarios=sorted(data.scenarios().items()))
+
+    @app.post("/demo/{scenario_id}")
+    def play_scenario(scenario_id: str):
+        out = pipeline.submit_request(data.scenario_request(scenario_id), st)
+        target = f"/inbox/packet/{out['packet_id']}" if out["route"] == "physician" else "/inbox"
+        return RedirectResponse(target, status_code=303)
+
+    @app.post("/reset")
+    def reset():
+        st.archive()
+        return RedirectResponse("/", status_code=303)
+
+    # ---- patient side --------------------------------------------------------------------
+    @app.get("/patient")
+    def patient_list(request: Request, q: str = ""):
+        titles = {sc["patient"]["id"]: sc["title"] for sc in data.scenarios().values()}
+        found = [p for p in data.patients().values() if q.lower() in f"{p.id} {p.name_en} {p.name_ar}".lower()]
+        return page(request, "patients.html", q=q, patients=found[:40], total=len(found), titles=titles)
+
+    @app.get("/patient/{patient_id}")
+    def patient_home(request: Request, patient_id: str, lang: str | None = None):
+        ctx = chat_ctx(patient_id, lang)
+        messages = list(reversed(st.outbox(patient_id)))
+        return page(request, "patient.html", messages=messages, **ctx)
+
+    @app.get("/patient/{patient_id}/med/{med_id}")
+    def request_form(request: Request, patient_id: str, med_id: str, lang: str | None = None, type: str = ""):
+        ctx = chat_ctx(patient_id, lang)
+        med = ctx["p"].med(med_id)
+        others = [d for d in rules.drugs().values() if d.otc and d.id not in {m.drug for m in ctx["p"].active_meds()}]
+        rtype = type if type in ctx["chat"]["request_types"] else ""
+        return page(request, "request.html", med=med, rtype=rtype, others=others, **ctx)
+
+    @app.post("/patient/{patient_id}/med/{med_id}")
+    async def send_request(request: Request, patient_id: str, med_id: str):
+        form = await request.form()
+        ctx = chat_ctx(patient_id, str(form.get("lang", "")))
+        rtype = str(form.get("type", ""))
+        req = PatientRequest(patient_id=patient_id, medication_id=med_id, type=rtype, language=ctx["lang"],
+                             message=str(form.get("message", "")).strip(), symptoms=form.getlist("symptoms"),
+                             answers=_answers(rtype, form), reported_other_meds=form.getlist("other_meds"),
+                             reported_not_taking=form.getlist("not_taking"))
+        out = pipeline.submit_request(req, st)
+        return page(request, "sent.html", out=out, med=ctx["p"].med(med_id), **ctx)
+
+    # ---- physician side ------------------------------------------------------------------
+    @app.get("/inbox")
+    def inbox(request: Request):
+        packets = st.list("packets")
+        pending = sorted((p for p in packets if p["status"] == "pending"), key=_packet_order)
+        decided = sorted((p for p in packets if p["status"] != "pending"), key=lambda p: p["decision"]["at"], reverse=True)
+        return page(request, "inbox.html", alerts=[a for a in st.list("alerts") if a["status"] == "open"],
+                    pending=pending, decided=decided[:10], tickets=[t for t in st.list("tickets") if t["status"] == "open"])
+
+    def packet_page(request: Request, packet_id: str, status: int = 200, **extra) -> HTMLResponse:
+        pkt = st.get("packets", packet_id)
+        reply = next((m["text"] for m in reversed(st.outbox(pkt["patient"]["id"])) if m["ref"] == packet_id), None)
+        return page(request, "packet.html", status, pkt=pkt, actions=PHYSICIAN_ACTIONS, reply=reply,
+                    severity_order=SEVERITY_ORDER, physician=DEMO_PHYSICIAN, **extra)
+
+    @app.get("/inbox/packet/{packet_id}")
+    def show_packet(request: Request, packet_id: str):
+        return packet_page(request, packet_id)
+
+    @app.post("/inbox/packet/{packet_id}")
+    async def decide(request: Request, packet_id: str):
+        form = await request.form()
+        fields = {k: str(form.get(k, "")) for k in ("action", "physician", "note", "critical_ack")}
+        try:
+            pipeline.record_decision(packet_id, fields["action"], fields["physician"] or DEMO_PHYSICIAN, st,
+                                     note=fields["note"], critical_ack=fields["critical_ack"])
+        except ValueError as exc:  # missing note or acknowledgement: show it, keep what was typed
+            return packet_page(request, packet_id, 400, error=str(exc), form=fields)
+        return RedirectResponse(f"/inbox/packet/{packet_id}", status_code=303)
+
+    @app.post("/inbox/close/{item_id}")
+    async def close(request: Request, item_id: str):
+        form = await request.form()
+        try:
+            pipeline.close_item(item_id, str(form.get("staff", "")) or DEMO_PHYSICIAN, st, note=str(form.get("note", "")))
+        except ValueError as exc:
+            return page(request, "error.html", 400, message=str(exc))
+        return RedirectResponse("/inbox", status_code=303)
+
+    rules.patient_chat()  # fail at startup, not mid-demo, if the chat file doesn't match the rules
+    return app
+
+
+def main() -> None:
+    import uvicorn
+    try:
+        app = create_app()
+    except RuleError as exc:
+        raise SystemExit(f"Rule files are inconsistent: {exc}") from exc
+    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("DRS_PORT", "8000")))

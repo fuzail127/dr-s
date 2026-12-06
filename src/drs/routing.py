@@ -1,6 +1,7 @@
 """FR-1.6: decide where a request goes. Emergencies first; supply problems go to the pharmacy, not the doctor."""
 from __future__ import annotations
 
+from . import rules
 from .models import Medication, Patient, PatientRequest, RedFlagHit
 
 
@@ -19,7 +20,9 @@ def route(patient: Patient, request: PatientRequest, red_flag_hits: list[RedFlag
     if red_flag_hits:
         return "emergency"
     if request.type == "not_received":
-        return "physician" if prescribing_problem(patient, patient.med(request.medication_id)) else "pharmacy"
+        needs_doctor = (prescribing_problem(patient, patient.med(request.medication_id))
+                        or rules.answer_routes_to_physician(request.type, request.answers))
+        return "physician" if needs_doctor else "pharmacy"
     if request.type == "question":
         return "care_team"
     return "physician"

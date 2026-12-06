@@ -1,0 +1,79 @@
+# Patient chat content: the request types, the red-flag symptoms a patient can tap (FR-1.4),
+# the follow-up questions for each request type (FR-1.3), and the chat's on-screen text.
+# Answers reach the physician as facts in the packet. An option with `routes_to: physician`
+# sends a "didn't receive" request to the physician instead of the pharmacy.
+# PLACEHOLDER wording: the clinical lead reviews the questions and every Arabic string (O-10).
+signed_off: false
+
+request_types:
+  ran_out:      {en: "I've run out, or I'm about to", ar: "نفد الدواء أو قارب على النفاد"}
+  side_effect:  {en: "I think I have a side effect", ar: "أعتقد أن لدي عرضاً جانبياً"}
+  not_received: {en: "I didn't receive my medicine", ar: "لم أستلم دوائي"}
+  question:     {en: "I have a question", ar: "لدي سؤال"}
+
+# ids match `symptoms` in rules/red_flags.yaml: tapping one escalates even with no text.
+symptoms:
+  facial_swelling:        {en: "Swelling of the lips, tongue or face", ar: "تورم في الشفتين أو اللسان أو الوجه"}
+  difficulty_breathing:   {en: "Difficulty breathing", ar: "صعوبة في التنفس"}
+  chest_pain:             {en: "Chest pain", ar: "ألم في الصدر"}
+  black_stools:           {en: "Black or bloody stools", ar: "براز أسود أو فيه دم"}
+  vomiting_blood:         {en: "Vomiting blood", ar: "استفراغ دم"}
+  severe_hypoglycaemia:   {en: "Very low sugar: confused, shaking or fainting", ar: "هبوط شديد في السكر: تشوش أو رجفة أو إغماء"}
+  muscle_pain_dark_urine: {en: "Muscle pain with dark urine", ar: "ألم في العضلات مع بول داكن"}
+  suicidal_thoughts:      {en: "Thoughts of harming myself", ar: "أفكار بإيذاء نفسي"}
+
+# type: number | yesno | choice. Ids match the answers used in scenarios/*.yaml.
+questions:
+  ran_out:
+    - {id: doses_left, type: number, en: "How many days of medicine do you have left?", ar: "كم يوماً بقي لديك من الدواء؟"}
+    - {id: still_taking, type: yesno, en: "Are you still taking it every day?", ar: "هل ما زلت تتناوله يومياً؟"}
+    - {id: missed_doses, type: number, en: "How many doses did you miss in the last week?", ar: "كم جرعة فاتتك في الأسبوع الماضي؟"}
+  side_effect:
+    - id: started
+      type: choice
+      en: "When did it start?"
+      ar: "متى بدأ؟"
+      options:
+        today:     {en: "Today", ar: "اليوم"}
+        this_week: {en: "This week", ar: "هذا الأسبوع"}
+        longer:    {en: "Longer ago", ar: "منذ مدة أطول"}
+    - id: severity
+      type: choice
+      en: "How bad is it?"
+      ar: "ما مدى شدته؟"
+      options:
+        mild:     {en: "Mild", ar: "خفيف"}
+        moderate: {en: "Moderate", ar: "متوسط"}
+        severe:   {en: "Severe", ar: "شديد"}
+    - {id: still_taking, type: yesno, en: "Are you still taking the medicine?", ar: "هل ما زلت تتناول الدواء؟"}
+  not_received:
+    - {id: days_without, type: number, en: "How many days have you been without it?", ar: "كم يوماً وأنت بدونه؟"}
+    - id: pharmacy_said
+      type: choice
+      en: "What did the pharmacy or Wasfaty say?"
+      ar: "ماذا قالت الصيدلية أو تطبيق وصفتي؟"
+      options:
+        out_of_stock:    {en: "It's out of stock", ar: "الدواء غير متوفر"}
+        no_prescription: {en: "There's no prescription for it", ar: "لا توجد وصفة له", routes_to: physician}
+        not_sure:        {en: "Not sure", ar: "لست متأكداً"}
+  question: []
+
+# On-screen text of the patient chat (not clinical, but reviewed with the rest of the Arabic).
+ui:
+  my_medicines:  {en: "My medicines", ar: "أدويتي"}
+  my_messages:   {en: "Messages from your care team", ar: "رسائل فريقك الطبي"}
+  no_messages:   {en: "No messages yet.", ar: "لا توجد رسائل بعد."}
+  ask_about:     {en: "Ask about this medicine", ar: "اسأل عن هذا الدواء"}
+  not_covered:   {en: "Ask your care team about this one", ar: "اسأل فريقك الطبي عن هذا الدواء"}
+  what_help:     {en: "What do you need help with?", ar: "بماذا تحتاج المساعدة؟"}
+  symptoms_now:  {en: "First: do you have any of these right now?", ar: "أولاً: هل لديك أي من هذه الأعراض الآن؟"}
+  tell_more:     {en: "Tell us more (optional)", ar: "أخبرنا بالمزيد (اختياري)"}
+  other_meds:    {en: "Are you also taking any of these? (including without a prescription)", ar: "هل تتناول أياً من هذه أيضاً؟ (بما فيها بدون وصفة)"}
+  not_taking:    {en: "Have you stopped taking any of your medicines?", ar: "هل توقفت عن تناول أي من أدويتك؟"}
+  send:          {en: "Send", ar: "إرسال"}
+  back:          {en: "Back to my medicines", ar: "العودة إلى أدويتي"}
+  change_type:   {en: "Change", ar: "تغيير"}
+  answer_yes:    {en: "Yes", ar: "نعم"}
+  answer_no:     {en: "No", ar: "لا"}
+  call_997:      {en: "Call 997 now", ar: "اتصل بـ 997 الآن"}
+  reference:     {en: "Reference", ar: "رقم المرجع"}

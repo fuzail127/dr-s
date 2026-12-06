@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "drs-web", "runtimeExecutable": "uv", "runtimeArgs": ["run", "drs-web"], "port": 8000 }
+  ]
+}

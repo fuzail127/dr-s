@@ -94,6 +94,22 @@ def _reply(pkt: dict, action: str, physician: str, note: str) -> tuple[str, str]
     return key, rules.message(key, lang, drug=drug, physician=physician, tests=tests, note=note)
 
 
+def close_item(item_id: str, staff: str, store: Store, note: str = "") -> dict:
+    """Mark an urgent alert handled, or a pharmacy or care-team ticket done. Audited."""
+    kind = {"ALERT": "alerts", "TKT": "tickets"}.get(item_id.split("-", 1)[0])
+    if kind is None:
+        raise ValueError(f"{item_id!r} is not an alert or a ticket")
+    if not staff.strip():
+        raise ValueError("Closing needs the name of the person who handled it")
+    item = store.get(kind, item_id)
+    if item["status"] != "open":
+        raise ValueError(f"{item_id} is already closed")
+    item.update(status="closed", closed_by=staff, close_note=note, closed_at=_now())
+    store.put(kind, item_id, item)
+    store.audit("item_closed", item_id=item_id, staff=staff, note=note)
+    return {"item_id": item_id, "status": "closed"}
+
+
 def inbox(store: Store) -> dict:
     """The physician's view: urgent alerts first (FR-2.6), then pending packets, then the queues."""
     return {

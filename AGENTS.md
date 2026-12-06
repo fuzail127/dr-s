@@ -17,7 +17,7 @@ rules/            clinical content as YAML. Change data, not code. The clinical 
                   rules marked signed_off: false are placeholders.
 scenarios/        demo patients S1–S5: patient + scripted request + expected outcome (tests read these)
 src/drs/          pure engine: red_flags, checks, reconcile, routing, recommend
-                  → packet → pipeline → mcp_server and cli
+                  → packet → pipeline → mcp_server, cli and web/ (FastAPI + Jinja templates)
 tests/safety/     must pass 100%: red flags, interactions, missing data. Run first.
 tests/workflow/   scenario end-to-end tests and the physician decision flow
 evals/            clinical lead's message set (scored with `drs eval`)
@@ -34,6 +34,7 @@ uv run pytest                  # everything
 uv run drs demo all            # run S1–S5 end to end in the terminal
 uv run drs eval evals/messages.yaml
 uv run drs-mcp                 # MCP server (stdio), for Claude Desktop and other clients
+uv run drs-web                 # web UI at http://localhost:8000 (shares var/state.json with drs-mcp)
 uv run drs import <dir>        # Synthea FHIR R4 bundles -> data/patients/ (synthetic only)
 uv run drs try <patient> [med] # list a patient's medicines, or send a request and print the packet
 ```

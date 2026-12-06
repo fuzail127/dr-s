@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Sent{% endblock %}
+{% block main %}
+<main class="narrow" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}" lang="{{ lang }}">
+{% if out.route == 'emergency' %}
+  <div class="alert-box">
+    <strong>{{ out.patient_message }}</strong>
+    <p><a class="button danger" href="tel:997">{{ t.call_997 }}</a></p>
+  </div>
+{% else %}
+  <div class="card"><p style="font-size:17px;margin:0">{{ out.patient_message }}</p></div>
+{% endif %}
+<p class="small muted" dir="ltr">{{ t.reference }}: {{ out.packet_id or out.ticket_id or out.alert_id }}</p>
+<p><a href="/patient/{{ p.id }}?lang={{ lang }}">{{ t.back }}</a></p>
+
+<details class="small muted" dir="ltr" style="margin-top:32px"><summary>Behind the scenes (not shown to patients)</summary>
+  <p>Route: <strong>{{ out.route }}</strong>
+  {% if out.red_flags %} · red flags: {% for f in out.red_flags %}{{ f.rule_id }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+  {% if out.packet_id %} · <a href="/inbox/packet/{{ out.packet_id }}">open the physician's packet</a>{% else %} · <a href="/inbox">open the inbox</a>{% endif %}</p>
+</details>
+</main>
+{% endblock %}

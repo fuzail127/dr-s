@@ -1,17 +1,17 @@
 # Graph Report - dr-s  (2026-12-06)
 
 ## Corpus Check
-- 46 files · ~21,580 words
+- 51 files · ~26,460 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .lock 1)
 
 ## Summary
-- 911 nodes · 1469 edges · 64 communities (61 shown, 3 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 134 edges (avg confidence: 0.91)
+- 1101 nodes · 1736 edges · 91 communities (88 shown, 3 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 140 edges (avg confidence: 0.9)
 - Token cost: 14,000 input · 17,000 output
 
 ## Graph Freshness
-- Built from commit: `6824b5c6`
+- Built from commit: `6ab878ad`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,10 +21,10 @@
 - Scenario S2 Labs Overdue
 - Red-Flag Screen & Test Fixtures
 - Scenario S3 Red Flag
-- CLI Demo & Eval
+- Store
 - Scenario S4 Supply Problem
 - Bilingual Patient Messages
-- Rule Loading & Patient Replies
+- rules.py
 - Lab Definitions (LOINC)
 - MCP Server Tools
 - Refill Checks Engine
@@ -38,14 +38,14 @@
 - Patient Chat & Routing (spec)
 - Reconciliation Drugs (spec)
 - Red-Flag Rules
-- Interaction Tests
+- symptoms
 - Red-Flag Safety (spec)
 - Trusted AI & Evidence
 - Side-Effect Rules
 - fhir_import.py
 - Pitch: why a hospital needs Dr S
 - Synthetic Data & Privacy
-- Rule Integrity Tests
+- cli.py
 - Eval Template
 - Reconciliation & Readmissions
 - Drug Catalogue
@@ -79,29 +79,55 @@
 - pravastatin
 - quinapril
 - simvastatin
+- data.py
+- options
+- options
+- questions
+- patient_chat.yaml
+- not_received
+- side_effect
+- ui
+- answer_no
+- answer_yes
+- ask_about
+- back
+- call_997
+- change_type
+- my_medicines
+- no_messages
+- not_covered
+- not_taking
+- this_week
+- today
+- other_meds
+- reference
+- send
+- symptoms_now
+- tell_more
+- what_help
 
 ## God Nodes (most connected - your core abstractions)
 1. `Patient` - 30 edges
 2. `drugs` - 27 edges
-3. `Store` - 23 edges
-4. `PatientRequest` - 22 edges
-5. `submit_request()` - 22 edges
-6. `drug()` - 21 edges
-7. `make_patient()` - 21 edges
-8. `Medication` - 20 edges
-9. `drs MCP Server (deterministic tools)` - 19 edges
-10. `screen()` - 17 edges
+3. `Store` - 27 edges
+4. `PatientRequest` - 25 edges
+5. `submit_request()` - 24 edges
+6. `create_app()` - 23 edges
+7. `drug()` - 21 edges
+8. `make_patient()` - 21 edges
+9. `Medication` - 20 edges
+10. `drs MCP Server (deterministic tools)` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `test_unknown_drug_fails_loudly()` --uses--> `RuleError`  [INFERRED]
+  tests/safety/test_missing_data.py → src/drs/rules.py
+- `store()` --uses--> `Store`  [INFERRED]
+  tests/conftest.py → src/drs/store.py
 - `make_patient()` --uses--> `Medication`  [INFERRED]
   tests/conftest.py → src/drs/models.py
 - `make_patient()` --uses--> `Patient`  [INFERRED]
   tests/conftest.py → src/drs/models.py
 - `_submit()` --uses--> `PatientRequest`  [INFERRED]
-  tests/safety/test_missing_data.py → src/drs/models.py
-- `test_unknown_medication_fails_loudly()` --uses--> `PatientRequest`  [INFERRED]
-  tests/safety/test_missing_data.py → src/drs/models.py
-- `test_unknown_request_type_rejected()` --uses--> `PatientRequest`  [INFERRED]
   tests/safety/test_missing_data.py → src/drs/models.py
 
 ## Import Cycles
@@ -112,7 +138,7 @@
 - **Proposed Demo Drug Set (O-3)** — status_o_3, readme_ace_inhibitor, readme_metformin, readme_atorvastatin, readme_warfarin, readme_insulin_sulfonylurea [EXTRACTED 1.00]
 - **Safety and Human-in-the-Loop Guardrails** — readme_ai_recommends_physician_decides, readme_nfr_1, readme_nfr_2, readme_fr_2_2, readme_fr_2_5, readme_llm_role_boundaries, status_d_1, status_d_5 [INFERRED 0.85]
 
-## Communities (64 total, 3 thin omitted)
+## Communities (91 total, 3 thin omitted)
 
 ### Community 0 - "Scenario S5 Reconciliation"
 Cohesion: 0.04
@@ -127,16 +153,16 @@ Cohesion: 0.05
 Nodes (42): doses_left, missed_doses, still_taking, as_of, demo_decision, action, physician, expected (+34 more)
 
 ### Community 3 - "Red-Flag Screen & Test Fixtures"
-Cohesion: 0.07
-Nodes (30): Lab, make_patient(), store(), _submit(), test_drug_with_no_monitoring_rule_fails_closed(), test_expired_prescription_sends_not_received_to_physician(), test_low_egfr_holds_metformin(), test_medicine_outside_the_rule_set_blocks_one_click() (+22 more)
+Cohesion: 0.05
+Nodes (32): screen(), make_patient(), store(), _submit(), test_drug_with_no_monitoring_rule_fails_closed(), test_expired_prescription_sends_not_received_to_physician(), test_low_egfr_holds_metformin(), test_medicine_outside_the_rule_set_blocks_one_click() (+24 more)
 
 ### Community 4 - "Scenario S3 Red Flag"
 Cohesion: 0.05
 Nodes (38): severity, started, still_taking, as_of, expected, red_flag, red_flag_rule, route (+30 more)
 
-### Community 5 - "CLI Demo & Eval"
-Cohesion: 0.08
-Nodes (21): _demo(), _import(), main(), _show(), _try(), _d(), imported(), _med() (+13 more)
+### Community 5 - "Store"
+Cohesion: 0.09
+Nodes (12): var_dir(), close_item(), record_decision(), _now(), Store, client(), test_arabic_refill_reaches_the_physician_and_the_reply_comes_back_in_arabic(), test_critical_packet_refuses_approval_without_acknowledgement() (+4 more)
 
 ### Community 6 - "Scenario S4 Supply Problem"
 Cohesion: 0.06
@@ -146,25 +172,25 @@ Nodes (35): days_without, as_of, expected, red_flag, route, id, labs, date (+27 
 Cohesion: 0.06
 Nodes (34): ar, en, ar, en, ar, en, ar, en (+26 more)
 
-### Community 8 - "Rule Loading & Patient Replies"
-Cohesion: 0.21
-Nodes (17): Drug, _reply(), _check_action(), drugs(), interactions(), lab_name(), labs_meta(), _load() (+9 more)
+### Community 8 - "rules.py"
+Cohesion: 0.07
+Nodes (38): Drug, _reply(), answer_routes_to_physician(), _check_action(), drugs(), interactions(), lab_name(), labs_meta() (+30 more)
 
 ### Community 9 - "Lab Definitions (LOINC)"
 Cohesion: 0.04
-Nodes (47): convert, loinc, name, unit, {INR}, meq/L, mg/dL, mL/min (+39 more)
+Nodes (48): convert, loinc, name, unit, {INR}, [iU]/L, meq/L, mg/dL (+40 more)
 
 ### Community 10 - "MCP Server Tools"
-Cohesion: 0.12
-Nodes (10): get_patient(), get_packet(), get_relevant_labs(), list_inbox(), list_medications(), reconcile_medications(), record_decision(), screen_red_flags() (+2 more)
+Cohesion: 0.11
+Nodes (10): close_item(), get_packet(), get_relevant_labs(), list_inbox(), list_medications(), reconcile_medications(), record_decision(), screen_red_flags() (+2 more)
 
 ### Community 11 - "Refill Checks Engine"
-Cohesion: 0.19
-Nodes (10): lab_checks(), prescription_check(), relevant_labs(), review_check(), run_refill_checks(), side_effect_checks(), _threshold_hit(), _trend() (+2 more)
+Cohesion: 0.13
+Nodes (21): duplication_checks(), interaction_checks(), lab_checks(), prescription_check(), relevant_labs(), review_check(), run_refill_checks(), side_effect_checks() (+13 more)
 
 ### Community 12 - "Data Models"
-Cohesion: 0.13
-Nodes (10): _eval(), Medication, Patient, PatientRequest, RedFlagHit, build_packet(), issue_summary(), screen() (+2 more)
+Cohesion: 0.18
+Nodes (7): Patient, PatientRequest, RedFlagHit, build_packet(), issue_summary(), prescribing_problem(), route()
 
 ### Community 13 - "Physician Packet (spec)"
 Cohesion: 0.17
@@ -183,8 +209,8 @@ Cohesion: 0.11
 Nodes (18): policy, dispense_gap_days, no_routine_labs, review_interval_days, rules, drug, drug_class, id (+10 more)
 
 ### Community 17 - "Pipeline & Recommendation"
-Cohesion: 0.29
-Nodes (8): Check, submit_request(), _line(), recommend(), discrepancy_checks(), _item(), reconcile(), taking_drug_ids()
+Cohesion: 0.18
+Nodes (7): submit_request(), _line(), recommend(), discrepancy_checks(), _item(), reconcile(), taking_drug_ids()
 
 ### Community 18 - "Project Status & Delivery"
 Cohesion: 0.22
@@ -202,9 +228,9 @@ Nodes (11): Statin (atorvastatin), FR-1.1 Medication Picker from Patient's Own L
 Cohesion: 0.18
 Nodes (10): rules, applies_to, id, label, message, patterns, signed_off, source (+2 more)
 
-### Community 22 - "Interaction Tests"
-Cohesion: 0.23
-Nodes (8): duplication_checks(), interaction_checks(), _example(), test_ace_inhibitor_plus_arb_is_dual_raas_blockade(), test_every_interaction_detected_both_directions(), test_no_interaction_is_reported_honestly(), test_same_class_twice_is_a_duplicate(), test_warfarin_plus_ibuprofen_is_critical()
+### Community 22 - "symptoms"
+Cohesion: 0.08
+Nodes (25): ar, en, ar, en, ar, en, ar, en (+17 more)
 
 ### Community 23 - "Red-Flag Safety (spec)"
 Cohesion: 0.31
@@ -230,6 +256,10 @@ Nodes (8): Demo order (about 5 minutes), Never say, Objections and answers, Pitc
 Cohesion: 0.33
 Nodes (8): Data Layer, Hand-Authored Demo Scenarios (scenarios/), NFR-5 Privacy (synthetic data only), NFR-7 Reproducibility (fixed Synthea seed), PDPL (Saudi Personal Data Protection Law), Synthea (MITRE synthetic patient generator), .gitignore (secrets, generated data, graphify cache), R-2 Synthea Is US-Centric
 
+### Community 29 - "cli.py"
+Cohesion: 0.17
+Nodes (8): _demo(), _eval(), _import(), main(), _show(), _try(), render(), inbox()
+
 ### Community 30 - "Eval Template"
 Cohesion: 0.33
 Nodes (5): messages, drugs, id, message, red_flag
@@ -247,8 +277,8 @@ Cohesion: 0.33
 Nodes (6): ibuprofen, brands, class, name_ar, name_en, otc
 
 ### Community 34 - "Paracetamol Entry"
-Cohesion: 0.33
-Nodes (6): paracetamol, brands, class, name_ar, name_en, otc
+Cohesion: 0.29
+Nodes (7): paracetamol, brands, class, match, name_ar, name_en, otc
 
 ### Community 35 - "Repo & Team Setup"
 Cohesion: 0.40
@@ -287,16 +317,16 @@ Cohesion: 0.50
 Nodes (4): potassium_chloride, class, name_ar, name_en
 
 ### Community 44 - "Ramipril Entry"
-Cohesion: 0.33
-Nodes (5): drugs, ramipril, class, name_ar, name_en
+Cohesion: 0.50
+Nodes (4): ramipril, class, name_ar, name_en
 
 ### Community 45 - "Spironolactone Entry"
 Cohesion: 0.50
 Nodes (4): spironolactone, class, name_ar, name_en
 
 ### Community 46 - "Warfarin Entry"
-Cohesion: 0.50
-Nodes (4): warfarin, class, name_ar, name_en
+Cohesion: 0.33
+Nodes (5): drugs, warfarin, class, name_ar, name_en
 
 ### Community 48 - "IP notes: can we stop a hospital copying this?"
 Cohesion: 0.25
@@ -358,25 +388,129 @@ Nodes (4): quinapril, class, name_ar, name_en
 Cohesion: 0.50
 Nodes (4): simvastatin, class, name_ar, name_en
 
+### Community 64 - "data.py"
+Cohesion: 0.21
+Nodes (12): _d(), get_patient(), imported(), _med(), _patient(), patients(), scenario_request(), scenarios() (+4 more)
+
+### Community 65 - "options"
+Cohesion: 0.15
+Nodes (13): ar, en, ar, en, ar, en, longer, mild (+5 more)
+
+### Community 66 - "options"
+Cohesion: 0.18
+Nodes (11): ar, en, routes_to, options, ar, en, no_prescription, not_sure (+3 more)
+
+### Community 67 - "questions"
+Cohesion: 0.29
+Nodes (8): questions, question, ran_out, ar, en, id, type, ran_out
+
+### Community 68 - "patient_chat.yaml"
+Cohesion: 0.33
+Nodes (5): ar, en, request_types, question, signed_off
+
+### Community 69 - "not_received"
+Cohesion: 0.40
+Nodes (6): ar, en, id, type, not_received, not_received
+
+### Community 70 - "side_effect"
+Cohesion: 0.40
+Nodes (6): side_effect, side_effect, ar, en, id, type
+
+### Community 71 - "ui"
+Cohesion: 0.50
+Nodes (4): ar, en, ui, my_messages
+
+### Community 72 - "answer_no"
+Cohesion: 0.67
+Nodes (3): ar, en, answer_no
+
+### Community 73 - "answer_yes"
+Cohesion: 0.67
+Nodes (3): ar, en, answer_yes
+
+### Community 74 - "ask_about"
+Cohesion: 0.67
+Nodes (3): ar, en, ask_about
+
+### Community 75 - "back"
+Cohesion: 0.67
+Nodes (3): ar, en, back
+
+### Community 76 - "call_997"
+Cohesion: 0.67
+Nodes (3): ar, en, call_997
+
+### Community 77 - "change_type"
+Cohesion: 0.67
+Nodes (3): ar, en, change_type
+
+### Community 78 - "my_medicines"
+Cohesion: 0.67
+Nodes (3): ar, en, my_medicines
+
+### Community 79 - "no_messages"
+Cohesion: 0.67
+Nodes (3): ar, en, no_messages
+
+### Community 80 - "not_covered"
+Cohesion: 0.67
+Nodes (3): ar, en, not_covered
+
+### Community 81 - "not_taking"
+Cohesion: 0.67
+Nodes (3): ar, en, not_taking
+
+### Community 82 - "this_week"
+Cohesion: 0.67
+Nodes (3): this_week, ar, en
+
+### Community 83 - "today"
+Cohesion: 0.67
+Nodes (3): today, ar, en
+
+### Community 84 - "other_meds"
+Cohesion: 0.67
+Nodes (3): ar, en, other_meds
+
+### Community 85 - "reference"
+Cohesion: 0.67
+Nodes (3): ar, en, reference
+
+### Community 86 - "send"
+Cohesion: 0.67
+Nodes (3): ar, en, send
+
+### Community 87 - "symptoms_now"
+Cohesion: 0.67
+Nodes (3): ar, en, symptoms_now
+
+### Community 88 - "tell_more"
+Cohesion: 0.67
+Nodes (3): ar, en, tell_more
+
+### Community 89 - "what_help"
+Cohesion: 0.67
+Nodes (3): what_help, ar, en
+
 ## Knowledge Gaps
 - **10 isolated node(s):** `drs`, `NFR-3 Explainability`, `O-7 Physician Packet Language`, `K+ / Creatinine`, `FR-1.2 Four Request Types` (+5 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 497 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 597 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `drugs` connect `Ramipril Entry` to `Drug Catalogue`, `Ibuprofen Entry`, `Paracetamol Entry`, `Amlodipine Entry`, `Atorvastatin Entry`, `Lisinopril Entry`, `Metformin Entry`, `Gliclazide Entry`, `Losartan Entry`, `Potassium Chloride Entry`, `Spironolactone Entry`, `Warfarin Entry`, `insulin_human`, `naproxen`, `insulin_lispro`, `rosuvastatin`, `telmisartan`, `valsartan`, `benazepril`, `enalapril`, `irbesartan`, `lovastatin`, `pravastatin`, `quinapril`, `simvastatin`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
-- **Are the 15 inferred relationships involving `Patient` (e.g. with `lab_checks()` and `prescription_check()`) actually correct?**
-  _`Patient` has 15 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `Store` connect `Store` to `Red-Flag Screen & Test Fixtures`, `rules.py`, `MCP Server Tools`, `Pipeline & Recommendation`, `cli.py`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
+- **Are the 12 inferred relationships involving `Patient` (e.g. with `lab_checks()` and `prescription_check()`) actually correct?**
+  _`Patient` has 12 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `drs`, `NFR-3 Explainability`, `O-7 Physician Packet Language` to the rest of the system?**
   _10 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Scenario S5 Reconciliation` be split into smaller, more focused modules?**
   _Cohesion score 0.0425531914893617 - nodes in this community are weakly interconnected._
-- **Why does `Store` connect `CLI Demo & Eval` to `Pipeline & Recommendation`, `MCP Server Tools`, `Red-Flag Screen & Test Fixtures`, `Data Models`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
-- **Are the 4 inferred relationships involving `Store` (e.g. with `inbox()` and `record_decision()`) actually correct?**
-  _`Store` has 4 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `drugs` connect `Warfarin Entry` to `Drug Catalogue`, `Ibuprofen Entry`, `Paracetamol Entry`, `Amlodipine Entry`, `Atorvastatin Entry`, `Lisinopril Entry`, `Metformin Entry`, `Gliclazide Entry`, `Losartan Entry`, `Potassium Chloride Entry`, `Ramipril Entry`, `Spironolactone Entry`, `insulin_human`, `naproxen`, `insulin_lispro`, `rosuvastatin`, `telmisartan`, `valsartan`, `benazepril`, `enalapril`, `irbesartan`, `lovastatin`, `pravastatin`, `quinapril`, `simvastatin`?**
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+- **Are the 5 inferred relationships involving `Store` (e.g. with `close_item()` and `inbox()`) actually correct?**
+  _`Store` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Scenario S1 Happy Path` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
