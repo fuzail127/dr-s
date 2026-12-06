@@ -1,0 +1,17 @@
+# Render blueprint: a temporary hosted copy of the web demo while the domain is decided (STATUS D-24).
+# Synthetic data only. Behind one shared password (DRS_DEMO_PASSWORD, set in Render, never committed).
+# Free plan: sleeps after about 15 idle minutes and takes about a minute to wake on the next visit.
+# Before a demo, switch the plan to Starter (about $7 a month, always on) in the Render dashboard.
+# Demo state lives inside the container, so a redeploy or restart starts the inbox empty.
+services:
+  - type: web
+    name: dr-s
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /healthz
+    envVars:
+      - key: DRS_DEMO_PASSWORD
+        sync: false

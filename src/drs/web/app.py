@@ -19,6 +19,7 @@ from ..models import LANGUAGES, PHYSICIAN_ACTIONS, SEVERITY_ORDER, PatientReques
 from ..rules import RuleError
 from ..store import Store
 from . import view
+from .access import PasswordGate
 
 HERE = Path(__file__).parent
 TEMPLATES = Jinja2Templates(directory=HERE / "templates")
@@ -58,6 +59,8 @@ def create_app(store: Store | None = None) -> FastAPI:
     app = FastAPI(title="Dr S (synthetic demo)", docs_url=None, redoc_url=None, openapi_url=None)
     st = store or Store()
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+    if password := os.environ.get("DRS_DEMO_PASSWORD"):  # hosted copy: one shared password
+        app.add_middleware(PasswordGate, password=password)
 
     def page(request: Request, name: str, status: int = 200, **ctx) -> HTMLResponse:
         return TEMPLATES.TemplateResponse(request, name, ctx, status_code=status)
@@ -76,6 +79,10 @@ def create_app(store: Store | None = None) -> FastAPI:
     @app.exception_handler(ValueError)
     async def bad_request(request: Request, exc: ValueError):
         return page(request, "error.html", 400, message=str(exc))
+
+    @app.get("/healthz")
+    def healthz() -> dict:
+        return {"ok": True}
 
     @app.get("/")
     def home(request: Request):
@@ -181,4 +188,7 @@ def main() -> None:
         app = create_app()
     except RuleError as exc:
         raise SystemExit(f"Rule files are inconsistent: {exc}") from exc
-    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("DRS_PORT", "8000")))
+    host = os.environ.get("DRS_HOST", "127.0.0.1")  # a host sets 0.0.0.0; PORT is the usual hosting variable
+    if host not in ("127.0.0.1", "localhost") and not os.environ.get("DRS_DEMO_PASSWORD"):
+        print("Warning: serving beyond this machine with no DRS_DEMO_PASSWORD: anyone with the link can use it")
+    uvicorn.run(app, host=host, port=int(os.environ.get("DRS_PORT") or os.environ.get("PORT") or "8000"))

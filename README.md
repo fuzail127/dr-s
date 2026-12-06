@@ -30,6 +30,7 @@ You need [uv](https://docs.astral.sh/uv/), which installs Python for you.
 ```
 uv sync                        # install
 uv run drs-web                 # the web UI: patient app + physician inbox at http://localhost:8000
+docker build -t dr-s . && docker run -p 8000:8000 -e DRS_DEMO_PASSWORD=... dr-s   # the hosted copy (STATUS D-24)
 uv run drs demo all            # run S1–S5 end to end in the terminal (fresh state each run)
 uv run pytest                  # all tests; `uv run pytest tests/safety -x` is the 100% safety gate
 uv run drs eval evals/messages.template.yaml   # score the red-flag screen on a message set

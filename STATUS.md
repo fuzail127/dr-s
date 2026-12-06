@@ -8,7 +8,7 @@
 | **Phase** | **1: Working prototype.** The web UI (patient app and physician inbox), the MCP server, the terminal demo and the Synthea import all work end to end. The web UI has its stage design (D-23). |
 | **Deadline** | **2026-12-10** (4 days from 2026-12-06). Still to confirm: time, timezone, rubric and demo format (O-1) |
 | **Demo readiness** | 5 of 5 scenarios run end to end in the web UI (`uv run drs-web`), the terminal and MCP. Checked in a browser on 2026-12-06: S3 typed live in Arabic, S5 refused without an acknowledgement, then approved with one. |
-| **Tests** | 92 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
+| **Tests** | 93 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
 | **Repo** | Private GitHub repo `fuzail127/dr-s`, branch `main` |
 
 ## 1. At a glance
@@ -93,6 +93,7 @@ Status values: **agreed** (both leads OK'd it) · **proposed** (waiting on the o
 | D-21 | Web UI: FastAPI with server-rendered Jinja pages, no JavaScript build. It calls the same pipeline as MCP and shares `var/state.json` | done, 2026-12-06 | Fastest to build and test in four days; one engine for every screen (D-3); a Claude Desktop request appears in the web inbox |
 | D-22 | A "didn't receive" request goes to the physician when the patient says the pharmacy found **no prescription** (`routes_to: physician` in `rules/patient_chat.yaml`) | proposed | Imported patients have no prescription data, so the patient's answer is the only signal. The clinical lead confirms |
 | D-23 | Web UI design (unslop pass): the hospital-pharmacy counter. One pharmacy-green accent; colour only for problems (red critical, amber major, ochre minor; passed checks grey). Medicine-box labels with drawn tablet and pen glyphs and every drug name as an Arabic and English pair. One lab trend chart per packet with the monitoring rule's thresholds as bands. Patient pages in a phone frame on desktop. IBM Plex Sans, Sans Arabic and Mono bundled so the demo runs offline | done, 2026-12-06 | Look like a clinical tool, not a template; Arabic first-class. O-8 answered for now with drawn generic glyphs, no licensed pill images |
+| D-24 | Temporary hosting while the domain is chosen: Render (free plan, Frankfurt), built from `Dockerfile` via `render.yaml`, auto-deploys from `main`, behind one shared password (`DRS_DEMO_PASSWORD`, set in Render only). GitHub Pages can't run the server and needs a paid plan for a private repo. Switch to Starter (about $7 a month, always on) for demo days; attach the domain later in Render | proposed, 2026-12-06 (config in the repo; the engineering lead creates the Render account) | Cheapest way to a shareable link; the password keeps it closer to a private demo while O-9 is open. Hosted state is temporary: every deploy starts the inbox empty. Only the five scenario patients are online (Synthea `data/` is not committed) |
 | D-20 | What Synthea doesn't have stays unknown, never invented: no dispensing record ("not connected", minor), no prescription expiry or refills (minor, never "valid"), review date only from Synthea's medication-reconciliation procedures | done, 2026-12-06 | Honesty rule (README §6) |
 
 ## 4. Open questions and blockers
@@ -154,6 +155,11 @@ Deadline 2026-12-10. Suggested days:
   - commit `graphify-out/` (the cache is ignored).
 
 ## 8. Changelog
+
+- **2026-12-06 (6)**:
+  - Hosting setup (D-24): `Dockerfile`, `render.yaml`, an optional shared password (`src/drs/web/access.py`, off unless `DRS_DEMO_PASSWORD` is set), `/healthz`, and `DRS_HOST`/`PORT` support in `drs-web`.
+  - Checked over HTTP with the hosted settings: no password or a wrong one gets 401, the right one 200, `/healthz` open. The Docker image itself is first built by Render.
+  - 93 tests; safety gate 54 of 54.
 
 - **2026-12-06 (5)**:
   - Web UI redesigned with the unslop process (D-23): a demo console home page; the patient app in a phone frame with medicine-box labels; a physician inbox with a side rail per queue; the packet with the recommendation and decision pinned beside it and an eGFR or INR trend chart drawn against the rule thresholds.

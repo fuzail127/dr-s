@@ -76,3 +76,13 @@ def test_reset_keeps_the_old_state(client, store):
     client.post("/reset")
     assert store.list("packets") == []
     assert list(store.path.parent.glob("state-*.json"))
+
+
+def test_hosted_copy_needs_the_shared_password(store, monkeypatch):
+    monkeypatch.setenv("DRS_DEMO_PASSWORD", "s3cret")
+    hosted = TestClient(create_app(store))
+    assert hosted.get("/").status_code == 401
+    assert hosted.get("/inbox", auth=("anyone", "wrong")).status_code == 401
+    assert hosted.get("/inbox", auth=("anyone", "s3cret")).status_code == 200
+    assert hosted.get("/static/app.css").status_code == 401
+    assert hosted.get("/healthz").status_code == 200  # the host's health check stays open
