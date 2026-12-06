@@ -1,0 +1,26 @@
+# SYNTHETIC: a hand-authored demo patient. Not a real person.
+id: S4
+title: Supply problem. Wasfaty says the prescription is ready, but the pharmacy has no stock.
+synthetic: true
+as_of: 2026-12-06
+patient:
+  id: P004
+  name_en: Abdullah Al-Shehri
+  name_ar: عبدالله الشهري
+  sex: M
+  birth_date: 1958-11-30
+  city: Abha
+  language: ar
+medications:
+  - {id: M1, drug: atorvastatin, dose: 40 mg at night, prescription_expires: 2027-05-01, refills_remaining: 4, last_review: 2026-05-01, dispenses: [2026-09-05, 2026-10-05]}
+labs:
+  - {test: ldl, value: 2.1, unit: mmol/L, date: 2026-05-01}
+request:
+  medication_id: M1
+  type: not_received
+  language: ar
+  message: "تطبيق وصفتي يقول الوصفة جاهزة لكن الصيدلية ما عندها الدواء"
+  answers: {days_without: 3}
+expected:
+  route: pharmacy
+  red_flag: false

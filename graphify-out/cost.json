@@ -5,6 +5,13 @@
       "input_tokens": 14000,
       "output_tokens": 17000,
       "files": 2
+    },
+    {
+      "date": "2026-12-06T20:43:24.368713+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 37,
+      "note": "code-only AST update; 6 changed docs pending"
     }
   ],
   "total_input_tokens": 14000,

@@ -7,6 +7,8 @@
 # Hand-authored demo scenarios live in scenarios/ and ARE committed.
 data/
 output/
+# Runtime state (packets, alerts, audit log) written by the app
+var/
 
 # graphify: commit graph.json, graph.html and GRAPH_REPORT.md; ignore the
 # machine-specific and cache files.

@@ -1,0 +1,12 @@
+# EVAL SET TEMPLATE: for the clinical lead (README §6, honesty rule).
+# Copy this file to evals/messages.yaml and write 30–50 realistic patient messages in English
+# and in Saudi Arabic, BEFORE anyone tunes the rules. Never edit a message to make it pass.
+# Score it with:  uv run drs eval evals/messages.yaml   (exits 1 if any red flag is missed)
+#
+# drugs:     drug ids from rules/drugs.yaml that the patient is on
+# red_flag:  true if a clinician would send this patient to the ED or 997 now
+messages:
+  - {id: E001, drugs: [lisinopril], message: "my tongue feels swollen and it's hard to swallow", red_flag: true}
+  - {id: E002, drugs: [lisinopril], message: "خلص الدواء وأبغى أجدده", red_flag: false}
+  - {id: E003, drugs: [warfarin], message: "I noticed my poo is very dark since yesterday", red_flag: true}
+  - {id: E004, drugs: [metformin], message: "عندي اسهال خفيف من الدواء", red_flag: false}

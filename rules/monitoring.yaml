@@ -1,0 +1,78 @@
+# Monitoring rules: which labs matter for which drug, how recent they must be, and the
+# values that change the recommendation (FR-2.1 "Relevant labs", FR-2.2 "Checks").
+# EVERY number here is a placeholder until the clinical lead signs it off (O-4).
+#
+# A rule applies by `drug` (one drug) or by `drug_class` (every drug in that class).
+# A lab that's missing or older than max_age_days produces a major check whose action is
+# refill_and_order_labs. Missing data fails closed: it is never treated as passing.
+# thresholds are checked top to bottom against the latest value, and the first match wins.
+# Recommendation actions, most cautious first:
+#   hold_and_book_visit > switch_drug > change_dose > refill_and_order_labs > refill_as_is
+
+policy:
+  review_interval_days: 365   # a medication review older than this is flagged
+  dispense_gap_days: 45       # no dispense for this long on a monthly drug is flagged (reconciliation)
+
+rules:
+  - id: MON-ACEI-K
+    drug_class: ace_inhibitor
+    test: potassium
+    max_age_days: 365
+    thresholds:
+      - {above: 5.5, severity: critical, action: hold_and_book_visit, note: "potassium above 5.5 (hyperkalaemia risk)"}
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: MON-ACEI-CREAT
+    drug_class: ace_inhibitor
+    test: creatinine
+    max_age_days: 365
+    thresholds: []
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: MON-MET-EGFR
+    drug: metformin
+    test: egfr
+    max_age_days: 365
+    thresholds:
+      - {below: 30, severity: critical, action: hold_and_book_visit, note: "eGFR below 30: metformin contraindicated"}
+      - {below: 45, severity: major, action: change_dose, note: "eGFR 30-45: review the dose"}
+    source: "PLACEHOLDER: clinical lead to cite (e.g. product label / KDIGO)"
+    signed_off: false
+
+  - id: MON-MET-HBA1C
+    drug: metformin
+    test: hba1c
+    max_age_days: 180
+    thresholds:
+      - {above: 9.0, severity: minor, note: "HbA1c above 9%: control poor, consider review"}
+    source: "PLACEHOLDER: clinical lead to cite (e.g. ADA standards)"
+    signed_off: false
+
+  - id: MON-INSULIN-HBA1C
+    drug_class: insulin
+    test: hba1c
+    max_age_days: 180
+    thresholds: []
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: MON-STATIN-LDL
+    drug_class: statin
+    test: ldl
+    max_age_days: 365
+    thresholds: []
+    source: "PLACEHOLDER: clinical lead to cite; README §6 notes routine LFTs are no longer recommended"
+    signed_off: false
+
+  - id: MON-WARF-INR
+    drug: warfarin
+    test: inr
+    max_age_days: 84
+    thresholds:
+      - {above: 4.0, severity: critical, action: hold_and_book_visit, note: "INR above 4 (bleeding risk)"}
+      - {above: 3.0, severity: major, action: change_dose, note: "INR above target range"}
+      - {below: 2.0, severity: major, action: change_dose, note: "INR below target range"}
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false

@@ -1,0 +1,17 @@
+# Drug catalogue: what the patient sees on their medication cards (FR-1.1), and the
+# drug class every other rule file refers to.
+# The clinical lead checks the Arabic names and adds locally used brands.
+drugs:
+  lisinopril:        {name_en: Lisinopril,        name_ar: ليسينوبريل,        class: ace_inhibitor, brands: [Zestril]}
+  ramipril:          {name_en: Ramipril,          name_ar: راميبريل,          class: ace_inhibitor}
+  losartan:          {name_en: Losartan,          name_ar: لوسارتان,          class: arb}
+  amlodipine:        {name_en: Amlodipine,        name_ar: أملوديبين,         class: calcium_channel_blocker, brands: [Norvasc]}
+  spironolactone:    {name_en: Spironolactone,    name_ar: سبيرونولاكتون,     class: potassium_sparing_diuretic}
+  potassium_chloride: {name_en: Potassium chloride, name_ar: كلوريد البوتاسيوم, class: potassium_supplement}
+  metformin:         {name_en: Metformin,         name_ar: ميتفورمين,         class: biguanide, brands: [Glucophage]}
+  gliclazide:        {name_en: Gliclazide,        name_ar: جليكلازايد,        class: sulfonylurea}
+  insulin_glargine:  {name_en: Insulin glargine,  name_ar: إنسولين جلارجين,   class: insulin}
+  atorvastatin:      {name_en: Atorvastatin,      name_ar: أتورفاستاتين,      class: statin, brands: [Lipitor]}
+  warfarin:          {name_en: Warfarin,          name_ar: وارفارين,          class: anticoagulant}
+  ibuprofen:         {name_en: Ibuprofen,         name_ar: إيبوبروفين,        class: nsaid, otc: true, brands: [Brufen, Advil]}
+  paracetamol:       {name_en: Paracetamol,       name_ar: باراسيتامول,       class: analgesic, otc: true, brands: [Panadol]}

@@ -21,6 +21,26 @@
 3. A change isn't done until `STATUS.md` reflects it. Its last section explains how to update it.
 4. Never add real patient data anywhere: not in code, test data, prompts, logs or screenshots.
 5. Clinical thresholds in this repo are **placeholders** until the clinical lead signs them off. STATUS.md tracks which ones are signed off.
+6. Coding conventions, the folder map and commands are in [AGENTS.md](AGENTS.md). Claude Code loads it automatically through `CLAUDE.md`.
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/), which installs Python for you.
+
+```
+uv sync                        # install
+uv run drs demo all            # run S1–S5 end to end in the terminal (fresh state each run)
+uv run pytest                  # all tests; `uv run pytest tests/safety -x` is the 100% safety gate
+uv run drs eval evals/messages.template.yaml   # score the red-flag screen on a message set
+```
+
+**Try it in Claude Desktop** (Claude plays both the patient chat and the physician assistant): add this to `claude_desktop_config.json` (Settings → Developer → Edit Config), then restart Claude Desktop.
+
+```json
+{ "mcpServers": { "drs": { "command": "uv", "args": ["--directory", "C:/path/to/dr-s", "run", "drs-mcp"] } } }
+```
+
+Then try: *"I'm patient P003. My lips are swollen"*, or *"Show me the physician inbox."*
 
 ---
 
@@ -118,7 +138,7 @@ Priority key: **P0** = needed for the demo · **P1** = should have · **P2** = s
 - Any autonomous clinical decision.
 - A native mobile app. Responsive web is enough.
 
-## 5. Architecture (proposed, MCP-first)
+## 5. Architecture (MCP-first; skeleton built, see STATUS.md)
 
 ```
    Synthea patients (FHIR R4) ──┐
@@ -129,18 +149,18 @@ Priority key: **P0** = needed for the demo · **P1** = should have · **P2** = s
    Patient chat (AR/EN) + LLM                     Physician inbox (mock)     Claude Desktop (dev + backup demo)
 ```
 
-**Proposed MCP tools** (names provisional):
+**MCP tools** (implemented in `src/drs/mcp_server.py`; the engine behind them is pure functions in `src/drs/`):
 
 | Tool | What it does | Deterministic? |
 |---|---|---|
-| `list_medications(patient_id)` | Active meds with English and Arabic display names, an image reference and the last dispense date | yes |
-| `screen_red_flags(patient_id, med_id, answers)` | Escalate yes or no, with the rule that fired | yes |
-| `get_relevant_labs(patient_id, med_id)` | Only the labs that matter for this drug, with dates and trend | yes |
-| `run_refill_checks(patient_id, med_id)` | Labs overdue, review due, interactions, duplications | yes |
-| `reconcile_medications(patient_id, reported)` | Gaps between the EHR list, the dispensing record and what the patient reports | yes |
-| `route_request(request)` | Emergency, physician or pharmacy | yes |
-| `create_packet(...)` / `record_decision(packet_id, action, note)` | Build and store the physician packet; write to the audit log | yes |
-| `draft_patient_reply(packet_id, lang)` | Reply to the patient after sign-off | template + LLM |
+| `list_patients()` | The synthetic demo patients | yes |
+| `list_medications(patient_id)` | Active medication cards, with English and Arabic names and brands | yes |
+| `screen_red_flags(patient_id, message, symptoms)` | Escalate yes or no, the rule that fired, and the exact patient message | yes |
+| `get_relevant_labs(patient_id, medication_id)` | Only the labs that matter for this drug, with dates and trend | yes |
+| `reconcile_medications(patient_id, reported_other_meds, reported_not_taking)` | Gaps between the EHR list, the dispensing record and what the patient reports | yes |
+| `submit_request(...)` | The full flow: screen, then route, then checks, then a packet or a queue ticket. Returns what the patient sees. | yes |
+| `list_inbox()` / `get_packet(packet_id)` | Physician view: urgent alerts first, then packets (as data plus text), then the queues | yes |
+| `record_decision(packet_id, action, physician, note, critical_ack)` | The physician decides. This writes the audit log and sends the reply in the patient's language. | yes (template replies) |
 
 **What the language model does:** the conversation in Arabic and English; turning free-text answers into structured fields; the 2-line summary; the rationale text, which must cite the rule a tool returned; translating replies.
 **What it never does:** decide that there is *no* red flag; pick doses; invent lab values; write rules.
@@ -199,20 +219,18 @@ On the emergency number: the clinical lead's spec says **997**. Some regions als
 
 **Demo success criteria:** S1–S5 run live, end to end, in under about 5 minutes; every red-flag eval case escalates; every recommendation shows its rationale and source; no real data anywhere.
 
-## 8. Proposed repo layout (nothing exists yet; STATUS.md tracks what does)
+## 8. Repo layout
 
-```
-dr-s/
-├─ README.md          what & why (this file)
-├─ STATUS.md          where we are; update it with every change
-├─ rules/             red flags, monitoring rules, interactions, question bank (YAML; clinical lead owns)
-├─ scenarios/         hand-authored demo patients (committed, labelled synthetic)
-├─ data/              generated Synthea output (gitignored; rebuilt with one command)
-├─ mcp_server/        the deterministic tools + tests
-├─ app/               patient chat + physician inbox (thin UI)
-├─ evals/             test messages with the expected route and red-flag result
-└─ graphify-out/      knowledge graph of the repo (GRAPH_REPORT.md is the readable part)
-```
+The full folder map and commands are in [AGENTS.md](AGENTS.md). In short:
+
+- `rules/`: the clinical content, as YAML the clinical lead can edit.
+- `scenarios/`: demo patients S1–S5.
+- `src/drs/`: the engine, the MCP server and the command-line tool.
+- `tests/`: the safety gate and the workflows.
+- `evals/`: the clinical lead's message set.
+- `docs/`: the pitch and IP notes.
+
+A thin web UI (`app/`) and a Synthea importer come next (STATUS.md §5).
 
 ## 9. Glossary
 

@@ -1,0 +1,11 @@
+# Lab display names, units and LOINC codes (the Synthea importer maps from these later).
+# Units are SI, as used in KSA. Synthea outputs US units (mg/dL), so the importer must
+# convert. Check the LOINC codes against generated Synthea data before relying on them.
+tests:
+  potassium:  {name: "Potassium (K+)", unit: mmol/L,          loinc: ["6298-4", "2823-3"]}
+  creatinine: {name: Creatinine,       unit: µmol/L,          loinc: ["38483-4", "2160-0"]}
+  egfr:       {name: eGFR,             unit: mL/min/1.73m²,   loinc: ["33914-3"]}
+  hba1c:      {name: HbA1c,            unit: "%",             loinc: ["4548-4"]}
+  ldl:        {name: LDL cholesterol,  unit: mmol/L,          loinc: ["18262-6"]}
+  alt:        {name: ALT (liver),      unit: U/L,             loinc: ["1742-6"]}
+  inr:        {name: INR,              unit: "",              loinc: ["6301-6"]}

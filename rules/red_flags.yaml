@@ -1,0 +1,101 @@
+# Red flags (FR-1.4, NFR-1). These are checked FIRST, on every patient message. A hit skips
+# the refill workflow, tells the patient to go to the ED or call 997, and raises an urgent
+# alert.
+#
+# How a rule fires:
+#   - a structured symptom the patient tapped is listed in `symptoms`, OR
+#   - one of the `patterns` matches. A pattern is a list of term groups, and EVERY group
+#     must have at least one term in the message.
+# Terms are matched in English and Arabic. Arabic is normalised first (diacritics removed;
+# أ/إ/آ become ا, ة becomes ه, ى becomes ي), so write terms naturally. English terms match
+# at the start of a word, so "swell" also matches "swelling".
+#
+# applies_to: drug classes on the patient's ACTIVE list, or [any]. Use [any] wherever a
+#   missed case is worse than an extra alert.
+# Keyword matching over-triggers on purpose: negations such as "no chest pain" still fire.
+#   That is a safe failure. The language model may ADD escalations but never remove one.
+# signed_off: false means this is a placeholder until the clinical lead approves it.
+# suggested: true means engineering proposed the rule and it was not in the clinical
+#   lead's spec.
+
+rules:
+  - id: RF-ANGIOEDEMA
+    label: Swelling of the lips, tongue, face or throat (possible angioedema / allergic reaction)
+    applies_to: [any]   # the spec says "on an ACE inhibitor"; widened because any drug allergy is also an emergency
+    symptoms: [facial_swelling]
+    patterns:
+      - - [swell, swollen, puffy, تورم, متورم, منتفخ, انتفاخ, ورم]
+        - [lip, tongue, face, throat, mouth, شفه, شفت, شفاه, شفايف, لسان, وجه, حلق, فم]
+    message: emergency
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: RF-CHEST-PAIN
+    label: Chest pain
+    applies_to: [any]
+    symptoms: [chest_pain]
+    patterns:
+      - - [pain, ache, tight, pressure, ألم, الم, وجع, ضيق]
+        - [chest, صدر]
+    message: emergency
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: RF-GI-BLEED
+    label: Black stools or vomiting blood on an anticoagulant (possible GI bleed)
+    applies_to: [anticoagulant]
+    symptoms: [black_stools, vomiting_blood]
+    patterns:
+      - - [black, tarry, dark, blood, bloody, أسود, سوداء, سود, دم]
+        - [stool, poo, bowel, براز, تبرز]   # not "خروج": too common a word (also means "leaving")
+      - - [vomit, throwing up, threw up, استفراغ, استفرغ, ترجيع, تقيؤ, قيء]
+        - [blood, دم]
+    message: emergency
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: RF-SEVERE-HYPO
+    label: Severe hypoglycaemia (fainting, confusion or a seizure with low sugar)
+    applies_to: [insulin, sulfonylurea]
+    symptoms: [severe_hypoglycaemia]
+    patterns:
+      - - [faint, passed out, pass out, unconscious, seizure, collapse, confus, أغمي, إغماء, اغماء, غيبوبة, تشنج, فقدت الوعي]
+        - [sugar, glucose, hypo, سكر]
+    message: emergency
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: RF-SUICIDAL
+    label: Suicidal thoughts or self-harm
+    applies_to: [any]
+    symptoms: [suicidal_thoughts]
+    patterns:
+      - - [suicid, kill myself, end my life, want to die, self harm, self-harm, hurt myself, انتحار, انتحر, اقتل نفسي, أنهي حياتي, ابي اموت, ابغى اموت, أريد أن أموت, أذي نفسي, أؤذي نفسي]
+    message: crisis
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: RF-BREATHING
+    label: Difficulty breathing
+    applies_to: [any]
+    symptoms: [difficulty_breathing]
+    patterns:
+      - - ["can't breathe", cannot breathe, cant breathe, short of breath, trouble breathing, difficulty breathing, struggling to breathe, ضيق تنفس, ضيق في التنفس, صعوبة في التنفس, صعوبة تنفس, ما اقدر اتنفس, مو قادر اتنفس]
+    message: emergency
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+    suggested: true
+
+  - id: RF-STATIN-MUSCLE-URINE
+    label: Severe muscle pain with dark urine on a statin (possible rhabdomyolysis)
+    applies_to: [statin]
+    symptoms: [muscle_pain_dark_urine]
+    patterns:
+      - - [muscle, عضل]
+        - [pain, ache, weak, ألم, الم, وجع, ضعف]
+        - [urine, pee, بول]
+        - [dark, brown, cola, غامق, داكن, بني]
+    message: emergency
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+    suggested: true

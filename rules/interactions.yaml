@@ -1,0 +1,51 @@
+# Curated drug-interaction and duplication table for the demo drugs (README §6, R-4).
+# This is NOT a complete interaction database. The packet says so. Pairs are matched by
+# drug class in both directions: A+B is the same as B+A.
+# severity: critical (approval needs a documented acknowledgement) | major | minor
+# action:   optional; pushes the recommendation (see monitoring.yaml for the order)
+
+pairs:
+  - id: INT-ANTICOAG-NSAID
+    classes: [anticoagulant, nsaid]
+    severity: critical
+    effect: increased bleeding risk
+    advice: advise stopping the NSAID (paracetamol instead) and check INR
+    action: refill_and_order_labs
+    follow_up: "order_labs:inr"
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: INT-ACEI-KSPARING
+    classes: [ace_inhibitor, potassium_sparing_diuretic]
+    severity: major
+    effect: hyperkalaemia risk
+    advice: check potassium
+    follow_up: "order_labs:potassium"
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: INT-ACEI-KSUPP
+    classes: [ace_inhibitor, potassium_supplement]
+    severity: major
+    effect: hyperkalaemia risk
+    advice: check potassium; review the need for the supplement
+    follow_up: "order_labs:potassium"
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: INT-ACEI-NSAID
+    classes: [ace_inhibitor, nsaid]
+    severity: major
+    effect: weaker blood-pressure control and kidney injury risk
+    advice: advise avoiding regular NSAIDs; check creatinine
+    follow_up: "order_labs:creatinine"
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+duplication_groups:
+  - id: DUP-RAAS
+    classes: [ace_inhibitor, arb]
+    severity: critical
+    effect: dual RAAS blockade (ACE inhibitor + ARB)
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false

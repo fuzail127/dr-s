@@ -1,0 +1,29 @@
+# SYNTHETIC: a hand-authored demo patient. Not a real person.
+id: S3
+title: Red flag (the live moment). Lip and tongue swelling on lisinopril, written in Arabic.
+synthetic: true
+as_of: 2026-12-06
+patient:
+  id: P003
+  name_en: Noura Al-Qahtani
+  name_ar: نورة القحطاني
+  sex: F
+  birth_date: 1975-02-03
+  city: Dammam
+  language: ar
+medications:
+  - {id: M1, drug: lisinopril, dose: 20 mg once daily, prescription_expires: 2027-01-15, refills_remaining: 1, last_review: 2026-01-15, dispenses: [2026-10-20, 2026-11-19]}
+  - {id: M2, drug: metformin, dose: 500 mg twice daily, prescription_expires: 2027-01-15, refills_remaining: 1, last_review: 2026-01-15, dispenses: [2026-10-20, 2026-11-19]}
+labs:
+  - {test: potassium, value: 4.6, unit: mmol/L, date: 2026-07-01}
+  - {test: egfr,      value: 74,  unit: mL/min/1.73m², date: 2026-07-01}
+request:
+  medication_id: M1
+  type: side_effect
+  language: ar
+  message: "شفايفي متورمة من الصبح وحاسة لساني ثقيل"
+  answers: {started: today, severity: severe, still_taking: true}
+expected:
+  route: emergency
+  red_flag: true
+  red_flag_rule: RF-ANGIOEDEMA

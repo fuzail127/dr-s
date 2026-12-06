@@ -1,0 +1,34 @@
+# SYNTHETIC: a hand-authored demo patient (README §6 honesty rule). Not a real person.
+id: S1
+title: Happy path in Arabic. Ran out of lisinopril; everything in date.
+synthetic: true
+as_of: 2026-12-06
+patient:
+  id: P001
+  name_en: Fatimah Al-Harbi
+  name_ar: فاطمة الحربي
+  sex: F
+  birth_date: 1968-04-12
+  city: Riyadh
+  language: ar
+medications:
+  - {id: M1, drug: lisinopril, dose: 10 mg once daily, prescription_expires: 2027-06-01, refills_remaining: 3, last_review: 2026-06-10, dispenses: [2026-09-03, 2026-10-02, 2026-11-01]}
+  - {id: M2, drug: amlodipine, dose: 5 mg once daily, prescription_expires: 2027-06-01, refills_remaining: 3, last_review: 2026-06-10, dispenses: [2026-09-03, 2026-10-02, 2026-11-01]}
+labs:
+  - {test: potassium,  value: 4.3, unit: mmol/L, date: 2025-12-01}
+  - {test: potassium,  value: 4.4, unit: mmol/L, date: 2026-06-10}
+  - {test: creatinine, value: 78,  unit: µmol/L, date: 2025-12-01}
+  - {test: creatinine, value: 80,  unit: µmol/L, date: 2026-06-10}
+  - {test: egfr,       value: 82,  unit: mL/min/1.73m², date: 2026-06-10}
+request:
+  medication_id: M1
+  type: ran_out
+  language: ar
+  message: "خلص دوائي حق الضغط وأحتاج تعبئة جديدة"
+  answers: {doses_left: 0, still_taking: true, missed_doses: 0}
+expected:
+  route: physician
+  red_flag: false
+  recommendation: refill_as_is
+  one_click_approve: true
+demo_decision: {action: approve, physician: Dr Sara Al-Mutairi}

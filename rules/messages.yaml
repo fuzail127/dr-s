@@ -1,0 +1,36 @@
+# Patient-facing text (FR-1.4, FR-1.6, FR-3.1). DRAFT: the clinical lead reviews every
+# Arabic string (R-5). Placeholders: {drug} {physician} {tests} {note}
+messages:
+  emergency:
+    en: "This could be an emergency. Please go to the nearest emergency department now or call 997. We have alerted your care team."
+    ar: "قد تكون هذه حالة طارئة. يرجى التوجه إلى أقرب قسم طوارئ الآن أو الاتصال على 997. لقد أبلغنا فريق رعايتك."
+  crisis:
+    en: "Thank you for telling us. You don't have to go through this alone. Please call 997 or go to the nearest emergency department now, and stay with someone you trust. We have alerted your care team."
+    ar: "شكرًا لأنك أخبرتنا. لست وحدك في هذا. يرجى الاتصال على 997 أو التوجه إلى أقرب قسم طوارئ الآن، والبقاء مع شخص تثق به. لقد أبلغنا فريق رعايتك."
+  sent_to_doctor:
+    en: "We've sent your request about {drug} to your doctor. You'll get a reply here."
+    ar: "أرسلنا طلبك بخصوص {drug} إلى طبيبك. سيصلك الرد هنا."
+  routed_pharmacy:
+    en: "This looks like a supply issue, so we've passed it to the pharmacy team. They'll contact you about your {drug}."
+    ar: "يبدو أن هذه مشكلة في توفر الدواء، لذلك حوّلنا طلبك إلى فريق الصيدلية. سيتواصلون معك بخصوص {drug}."
+  routed_care_team:
+    en: "We've passed your question about {drug} to your care team. They'll reply here."
+    ar: "حوّلنا سؤالك بخصوص {drug} إلى فريق رعايتك. سيصلك الرد هنا."
+  refill_sent:
+    en: "Your refill of {drug} has been sent to your pharmacy."
+    ar: "تم إرسال إعادة صرف {drug} إلى صيدليتك."
+  refill_sent_labs:
+    en: "Your refill of {drug} has been sent. {physician} has also requested a blood test ({tests}). Please book it."
+    ar: "تم إرسال إعادة صرف {drug}. كما طلب {physician} إجراء تحليل دم ({tests}). يرجى حجز موعد التحليل."
+  labs_ordered:
+    en: "{physician} has requested a blood test ({tests}) before deciding about {drug}. Please book it."
+    ar: "طلب {physician} إجراء تحليل دم ({tests}) قبل اتخاذ القرار بخصوص {drug}. يرجى حجز موعد التحليل."
+  med_changed:
+    en: "{physician} has changed your {drug}. Here's why: {note}"
+    ar: "قام {physician} بتعديل {drug}. السبب: {note}"
+  book_visit:
+    en: "{physician} would like to see you before continuing {drug}. Please book an appointment. {note}"
+    ar: "يرغب {physician} في رؤيتك قبل الاستمرار في {drug}. يرجى حجز موعد. {note}"
+  request_declined:
+    en: "{physician} reviewed your request about {drug}: {note} Please contact the clinic if you have questions."
+    ar: "راجع {physician} طلبك بخصوص {drug}: {note} يرجى التواصل مع العيادة إذا كان لديك أي استفسار."

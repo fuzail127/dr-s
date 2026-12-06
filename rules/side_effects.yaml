@@ -1,0 +1,31 @@
+# Known, non-emergency side effects. These are used only for "side effect" requests after
+# the red-flag screen has passed. They are matched like red_flags.yaml patterns.
+# A side effect that no rule covers becomes a major check: "physician to assess".
+rules:
+  - id: SE-ACEI-COUGH
+    drug_class: ace_inhibitor
+    patterns:
+      - - [cough, كحة, كحه, سعال]
+    note: dry cough is a common ACE-inhibitor effect; an ARB is the usual alternative
+    action: switch_drug
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: SE-STATIN-MUSCLE
+    drug_class: statin
+    patterns:
+      - - [muscle, عضل]
+        - [pain, ache, sore, ألم, الم, وجع]
+    note: statin muscle symptoms; consider CK, a pause or a switch
+    action: hold_and_book_visit
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false
+
+  - id: SE-MET-GI
+    drug: metformin
+    patterns:
+      - - [diarrh, nausea, stomach, bloat, إسهال, اسهال, غثيان, معدة, بطن]
+    note: GI upset on metformin; consider slower titration or the extended-release form
+    action: change_dose
+    source: "PLACEHOLDER: clinical lead to cite"
+    signed_off: false

@@ -1,0 +1,35 @@
+# SYNTHETIC: a hand-authored demo patient. Not a real person.
+id: S5
+title: Reconciliation. On warfarin, taking ibuprofen over the counter, and stopped the statin.
+synthetic: true
+as_of: 2026-12-06
+patient:
+  id: P005
+  name_en: Huda Al-Zahrani
+  name_ar: هدى الزهراني
+  sex: F
+  birth_date: 1955-07-14
+  city: Makkah
+  language: en
+medications:
+  - {id: M1, drug: warfarin, dose: 5 mg once daily, prescription_expires: 2027-04-01, refills_remaining: 2, last_review: 2026-04-01, dispenses: [2026-09-25, 2026-10-24, 2026-11-23]}
+  - {id: M2, drug: atorvastatin, dose: 20 mg at night, prescription_expires: 2027-04-01, refills_remaining: 2, last_review: 2026-04-01, dispenses: [2026-08-20, 2026-09-19]}
+labs:
+  - {test: inr, value: 2.4, unit: "", date: 2026-10-15}
+  - {test: inr, value: 2.6, unit: "", date: 2026-11-20}
+  - {test: ldl, value: 2.9, unit: mmol/L, date: 2026-04-01}
+request:
+  medication_id: M1
+  type: ran_out
+  language: en
+  message: "Running low on warfarin. I've been taking ibuprofen for my back pain this week. I stopped the cholesterol tablets a month ago because of muscle aches."
+  answers: {doses_left: 2, still_taking: true, missed_doses: 0}
+  reported_other_meds: [ibuprofen]
+  reported_not_taking: [M2]
+expected:
+  route: physician
+  red_flag: false
+  recommendation: refill_and_order_labs
+  one_click_approve: false
+  has_critical: true
+demo_decision: {action: approve, physician: Dr Sara Al-Mutairi, critical_ack: "Spoke to patient: stop ibuprofen, use paracetamol; INR ordered."}
