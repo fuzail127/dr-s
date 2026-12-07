@@ -1,4 +1,4 @@
-# Dr S: medication refill & reconciliation co-pilot
+# Wasl: medication refill & reconciliation co-pilot
 
 > **Working name. v0.1 requirements, 2026-12-06.** This is a private prototype for a judged health-AI competition. It uses synthetic data only. It is not a medical device and not for clinical use.
 
