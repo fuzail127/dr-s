@@ -123,6 +123,29 @@
           <label class="field ack"><span>Acknowledge the critical check (required to approve, kept in the audit log)</span>
             <textarea name="critical_ack" placeholder="For example: aware of the interaction, INR ordered, patient told to stop ibuprofen">{{ form.critical_ack if form else '' }}</textarea></label>
           {% endif %}
+          {% set s = decision_cfg.supply %}{% set picked = form.supply_choice if form and form.supply_choice else s.default_days|string %}
+          <fieldset class="field">
+            <legend>Refill length{% if not issues_supply %} (used only if you modify the plan){% endif %}</legend>
+            <div class="choices inline">
+              {% for d in s.options_days %}<label class="choice"><input type="radio" name="supply_choice" value="{{ d }}"{% if picked == d|string %} checked{% endif %}>{{ d }} days</label>{% endfor %}
+              <label class="choice"><input type="radio" name="supply_choice" value="custom"{% if picked == 'custom' %} checked{% endif %}>Other
+                <input class="days" type="number" name="supply_custom" min="{{ s.min_days }}" max="{{ s.max_days }}" step="1" inputmode="numeric"
+                       aria-label="Number of days" value="{{ form.supply_custom if form else '' }}" onfocus="this.closest('label').querySelector('input[type=radio]').checked=true"> days</label>
+            </div>
+            <span class="meta">{{ s.min_days }} to {{ s.max_days }} days</span>
+          </fieldset>
+          {% set win = form.appointment_window if form and form.appointment_window else (suggested_window or decision_cfg.default_window) %}
+          <fieldset class="field book-row">
+            <legend>Appointment</legend>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="appointment_on" value="1"{% if (form and form.appointment_on) or (not form and suggested_window) %} checked{% endif %}>
+                <span>Also book an appointment{% if suggested_window %} <span class="muted">(suggested: a review or visit is due)</span>{% endif %}</span></label>
+            </div>
+            <select name="appointment_window" aria-label="When">
+              {% for k, w in decision_cfg.appointment_windows.items() %}<option value="{{ k }}"{% if k == win %} selected{% endif %}>{{ w.en|capitalize }}</option>{% endfor %}
+            </select>
+            <span class="meta">A booking task goes to the care team, and the patient is told in their language</span>
+          </fieldset>
           <label class="field"><span>Note to the patient (required to modify or reject, sent with the reply)</span>
             <textarea name="note">{{ form.note if form else '' }}</textarea></label>
           <div class="actions">
@@ -137,6 +160,8 @@
             <h2 class="rec-action">{{ words(pkt.decision.action)|capitalize }}</h2>
             <p class="small secondary">{{ pkt.decision.physician }} · <span class="mono">{{ pkt.decision.at[:16].replace('T', ' ') }} UTC</span>{% if pkt.decision.action != 'approve' %} · AI recommended {{ words(rec.action) }}{% endif %}</p>
           </div>
+          {% if pkt.decision.supply_days %}<div><div class="eyebrow">Refill length</div><p>{{ pkt.decision.supply_days }} days</p></div>{% endif %}
+          {% if pkt.decision.appointment %}<div><div class="eyebrow">Appointment</div><p>{{ decision_cfg.appointment_windows[pkt.decision.appointment].en|capitalize }} · booking task <span class="mono">{{ pkt.decision.appointment_ticket }}</span> in the care-team queue</p></div>{% endif %}
           {% if pkt.decision.critical_ack %}<div><div class="eyebrow">Critical acknowledgement</div><p>{{ pkt.decision.critical_ack }}</p></div>{% endif %}
           {% if pkt.decision.note %}<div><div class="eyebrow">Note</div><p>{{ pkt.decision.note }}</p></div>{% endif %}
           {% if reply %}<div><div class="eyebrow">Sent to the patient</div><p class="msg" dir="auto" style="margin:0">{{ reply }}</p></div>{% endif %}

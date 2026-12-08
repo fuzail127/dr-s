@@ -69,7 +69,8 @@ def _demo(sid: str, store: Store, decide: bool) -> None:
     dec = sc.get("demo_decision")
     if _show(out, store) and decide and dec:
         res = pipeline.record_decision(out["packet_id"], dec["action"], dec["physician"], store,
-                                       note=dec.get("note", ""), critical_ack=dec.get("critical_ack", ""))
+                                       note=dec.get("note", ""), critical_ack=dec.get("critical_ack", ""),
+                                       supply_days=dec.get("supply_days"), appointment=dec.get("appointment"))
         ack = f" (acknowledged: {dec['critical_ack']})" if dec.get("critical_ack") else ""
         print(f"PHYSICIAN: {dec['action']} by {dec['physician']}{ack}")
         print(f"PATIENT SEES: {res['patient_reply']}")

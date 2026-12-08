@@ -122,10 +122,15 @@ def get_packet(packet_id: str) -> dict:
 
 
 @tool
-def record_decision(packet_id: str, action: str, physician: str, note: str = "", critical_ack: str = "") -> dict:
+def record_decision(packet_id: str, action: str, physician: str, note: str = "", critical_ack: str = "",
+                    supply_days: int | None = None, appointment: str | None = None) -> dict:
     """PHYSICIAN ONLY. action: approve | modify | order_labs | book_appointment | reject.
-    Critical packets need critical_ack; modify and reject need a note (it is sent to the patient)."""
-    return pipeline.record_decision(packet_id, action, physician, _store, note=note, critical_ack=critical_ack)
+    Critical packets need critical_ack; modify and reject need a note (it is sent to the patient).
+    supply_days: how many days of medicine an approved refill covers (default and allowed range in
+    rules/decisions.yaml; only for decisions that issue medicine).
+    appointment: also book a visit, as a window id: 1_week | 2_weeks | 1_month | 3_months."""
+    return pipeline.record_decision(packet_id, action, physician, _store, note=note, critical_ack=critical_ack,
+                                    supply_days=supply_days, appointment=appointment)
 
 
 @tool

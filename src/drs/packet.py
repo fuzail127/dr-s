@@ -97,5 +97,8 @@ def render(packet_id: str, p: dict) -> str:
     lines.append("Actions: " + " · ".join(p["allowed_actions"]))
     if p.get("decision"):
         dcs = p["decision"]
-        lines.append(f"Decision: {dcs['action']} by {dcs['physician']} at {dcs['at']}")
+        extra = "".join([f", {dcs['supply_days']} days' supply" if dcs.get("supply_days") else "",
+                         f", appointment {dcs['appointment'].replace('_', ' ')} ({dcs['appointment_ticket']})"
+                         if dcs.get("appointment") else ""])
+        lines.append(f"Decision: {dcs['action']} by {dcs['physician']} at {dcs['at']}{extra}")
     return "\n".join(lines)

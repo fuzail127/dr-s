@@ -8,7 +8,7 @@
 | **Phase** | **1: Working prototype.** The web UI (patient app and physician inbox), the MCP server, the terminal demo and the Synthea import all work end to end. The web UI has its stage design (D-23). |
 | **Deadline** | **2026-12-10** (4 days from 2026-12-06). Still to confirm: time, timezone, rubric and demo format (O-1) |
 | **Demo readiness** | 5 of 5 scenarios run end to end in the web UI (`uv run drs-web`), the terminal and MCP. Checked in a browser on 2026-12-06: S3 typed live in Arabic, S5 refused without an acknowledgement, then approved with one. |
-| **Tests** | 105 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
+| **Tests** | 121 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
 | **Repo** | Private GitHub repo `fuzail127/dr-s`, branch `main` |
 
 ## 1. At a glance
@@ -20,14 +20,14 @@
 | Clinical rules (`rules/*.yaml`) | **Drafted; none signed off** | Red flags, monitoring, interactions, side effects, labs, bilingual messages |
 | Demo scenarios S1–S5 (`scenarios/`) | **Done (draft)** | Each holds a synthetic patient, the scripted request and the expected outcome. The tests read them. |
 | Engine (`src/drs/`) | **Works** | Pure functions for red flags, checks, reconciliation, routing and the recommendation; then the packet, then the pipeline |
-| Physician decision and patient reply | **Works** | Critical packets need an acknowledgement; modify and reject need a note; everything is audited; the reply comes in the patient's language |
+| Physician decision and patient reply | **Works** | Critical packets need an acknowledgement; modify and reject need a note; refill length (30/60/90 or custom) and an optional appointment in the same step (D-26); everything is audited; the reply comes in the patient's language |
 | MCP server (`drs-mcp`) | **Works** | 10 tools (`close_item` added), checked over stdio with a real MCP client. Validation errors reach the model with their reason. `list_patients` takes `query` and `limit` (imports can be large). |
 | Terminal demo (`drs demo`) | **Works** | Prints the patient's view, the packet, the decision and the reply |
 | Eval scorer (`drs eval`) | **Works** | `evals/messages.template.yaml` holds 4 examples. The real set is waiting on the clinical lead. |
 | Web UI (`drs-web`) | **Works, designed (D-23)** | Patient app (choose a medicine, the request type, red-flag symptoms first, follow-up questions, free text, other and stopped medicines; Arabic right to left) and physician inbox (alerts, packets sorted critical first, queues, decisions). Scenario buttons and a reset on the home page. No login: local demo only |
 | Free-text understanding by a language model | Not started | For now the MCP client (Claude) does the conversation |
 | Synthea import (`drs import`) | **Works** | 143 patients generated (seed 42, ages 45–85, clock 2026-12-06), 88 imported (23 deceased, 32 with no known medicine). 388 requests over every imported medicine ran with 0 errors. Java and Synthea live in `../tools/`, outside the repo |
-| Reference data (`drs refdata`, `sources/`) | **Works, all three sources loaded** | RxNorm 26/26; US labels 25/26 (gliclazide not US-marketed: "no label on file"); Saudi brands 22/26 from the SFDA Drugs List page. Benazepril, quinapril, lovastatin and pravastatin have no single-ingredient product registered in KSA (they come from US Synthea data). The SFDA page has no Arabic trade names, so `trade_ar` is empty |
+| Reference data (`drs refdata`, `sources/`) | **Works, all three sources loaded** | RxNorm 22/22; US labels 21/22 (gliclazide not US-marketed: "no label on file"); Saudi brands for all 22 drugs from the SFDA Drugs List page (four drugs with no KSA registration were removed, D-27). The SFDA page has no Arabic trade names, so `trade_ar` is empty |
 | Pitch | **Drafted, with sourced evidence** | `docs/pitch.md` (12 references, 2026-12-08) |
 | IP notes | **Drafted** | `docs/ip-notes.md` (not legal advice) |
 | Backup video | Not started | |
@@ -44,6 +44,7 @@
 | Interaction and duplication table | `rules/interactions.yaml` | no |
 | Side-effect rules | `rules/side_effects.yaml` | no |
 | Side-effect vocabulary (patient words EN/AR → label words) | `rules/symptom_terms.yaml` | no |
+| Refill lengths and appointment windows (and their Arabic) | `rules/decisions.yaml`, `rules/messages.yaml` | no |
 | Demo scenarios S1–S5 | `scenarios/` | no |
 
 ## 2. What exists (file map)
@@ -57,7 +58,7 @@
 | `src/drs/web/` | The web UI: `app.py` (routes), `view.py` (icons, the medicine-label strength, the lab chart), `templates/` and `static/` (`app.css`, bundled IBM Plex fonts with their OFL licence) |
 | `src/drs/fhir_import.py` | Synthea FHIR R4 → patient files: drugs by ingredient name, labs by LOINC (converted to SI), review date from med-rec procedures |
 | `src/drs/red_flags.py, checks.py, reconcile.py, routing.py, recommend.py` | The deterministic engine |
-| `src/drs/packet.py, store.py, pipeline.py` | The packet and its text rendering; JSON state and audit log in `var/`; the end-to-end flow |
+| `src/drs/packet.py, store.py, pipeline.py, decide.py` | The packet and its text rendering; JSON state and audit log in `var/`; the end-to-end flow; the physician decision (refill length, appointment, reply) |
 | `src/drs/mcp_server.py, cli.py` | The MCP server (`drs-mcp`) and the terminal tool (`drs`) |
 | `tests/safety/` | The 100% gate: red flags (English and Arabic), interactions in both directions, missing data |
 | `tests/workflow/`, `tests/test_rules_integrity.py` | Scenarios, the decision flow, the MCP tools, the importer, rule-file consistency |
@@ -97,6 +98,8 @@ Status values: **agreed** (both leads OK'd it) · **proposed** (waiting on the o
 | D-23 | Web UI design (unslop pass): the hospital-pharmacy counter. One pharmacy-green accent; colour only for problems (red critical, amber major, ochre minor; passed checks grey). Medicine-box labels with drawn tablet and pen glyphs and every drug name as an Arabic and English pair. One lab trend chart per packet with the monitoring rule's thresholds as bands. Patient pages in a phone frame on desktop. IBM Plex Sans, Sans Arabic and Mono bundled so the demo runs offline | done, 2026-12-06 | Look like a clinical tool, not a template; Arabic first-class. O-8 answered for now with drawn generic glyphs, no licensed pill images |
 | D-24 | Temporary hosting while the domain is chosen: Render (free plan, Frankfurt), built from `Dockerfile` via `render.yaml`, auto-deploys from `main`, behind one shared password (`DRS_DEMO_PASSWORD`, set in Render only). GitHub Pages can't run the server and needs a paid plan for a private repo. Switch to Starter (about $7 a month, always on) for demo days; attach the domain later in Render | done, 2026-12-06: live at https://dr-s.onrender.com (free plan; password shared privately, never in the repo) | Cheapest way to a shareable link; the password keeps it closer to a private demo while O-9 is open. Hosted state is temporary: every deploy starts the inbox empty. Only the five scenario patients are online (Synthea `data/` is not committed) |
 | D-25 | Reference data from public sources, chosen by the clinical lead: **RxNorm** (drug names and RxCUI), the **SFDA registered-drug list** (Saudi trade names) and **openFDA + DailyMed** labels (adverse reactions). Fetched only by `drs refdata` into committed snapshots in `sources/`; the engine reads them offline. Label evidence is a **minor, information-only** check: it never lowers a check, changes routing or clears a red flag, and "not in the label" never rules the drug out. Patient symptom words live in `rules/symptom_terms.yaml` (clinician-owned) | done (code), 2026-12-08; data not yet fetched | Recognised sources the judges can check; every packet cites the label version; offline demo; the clinician still owns the safety rules |
+| D-26 | Physician decisions carry a **refill length** (30/60/90 days or any whole number in the allowed range) and an optional **appointment** (within 1 week / 2 weeks / 1 month / 3 months) in the same step. Options live in `rules/decisions.yaml`. An appointment creates a booking task in the care-team queue; the patient gets one combined reply. Approving a "hold and book a visit" recommendation, and `book_appointment`, always book one. The appointment box is pre-ticked when the packet asks for a review | done, 2026-12-08 | The clinical lead's request: fewer clicks per patient, and the refill length is the physician's call |
+| D-27 | Removed benazepril, quinapril, lovastatin and pravastatin from `rules/drugs.yaml`: no single-ingredient product is registered in KSA. Synthea patients on them now show those medicines as "outside the rule set" (D-17, fails closed) | done, 2026-12-08 | The demo should reflect the Saudi formulary |
 | D-20 | What Synthea doesn't have stays unknown, never invented: no dispensing record ("not connected", minor), no prescription expiry or refills (minor, never "valid"), review date only from Synthea's medication-reconciliation procedures | done, 2026-12-06 | Honesty rule (README §6) |
 
 ## 4. Open questions and blockers
@@ -113,7 +116,7 @@ Status values: **agreed** (both leads OK'd it) · **proposed** (waiting on the o
 | O-8 | ~~Pill images (licensed) or generic icons?~~ Generic glyphs drawn in code for now (D-23). Revisit only if a pharmacy image licence turns up | both | FR-1.1 UI |
 | O-9 | **IP:** a founders' agreement; reading the competition's IP terms; deciding whether to seek a priority filing *before* the demo (docs/ip-notes.md) | both | the public demo |
 | O-10 | Arabic review of `rules/messages.yaml` and the Arabic red-flag terms | clinical lead | the demo |
-| O-12 | ~~Network access and SFDA data~~ (done 2026-12-08). Still open: review `rules/symptom_terms.yaml`; decide whether to drop or keep benazepril, quinapril, lovastatin and pravastatin (not registered in KSA) | clinical lead | label evidence and Saudi brands in the demo |
+| O-12 | ~~Network access and SFDA data~~ (done 2026-12-08). Still open: review `rules/symptom_terms.yaml` | clinical lead | label evidence and Saudi brands in the demo |
 | O-11 | ~~Synthea~~: done 2026-12-06. Temurin JRE 21 and the Synthea jar (checksums verified) are in `../tools/`. Still open: medicines Synthea gives often but we have no rules for (metoprolol 37 patients, nitroglycerin 36, clopidogrel 36, hydrochlorothiazide 26, aspirin 8). Clopidogrel or aspirin with warfarin is a bleeding risk worth a rule | clinical lead | wider rule coverage |
 
 ## 5. Next steps (in order)
@@ -176,6 +179,10 @@ Deadline 2026-12-10. Suggested days:
   - SFDA removed the Excel download, so `drs refdata sfda` (no file) now reads the public Drugs List page (sfda.gov.sa/en/drugs-list) with one scientific-name search per drug (`src/drs/refdata/sfda_web.py`). It reads the public page only, not the keyed web service behind it. A downloaded .xlsx/.csv still works.
   - Brand names are cut from trade names ("METFOR 850 MG TAB" -> Metfor); combinations and IV solutions are left out. Packets show the brands listed in `rules/drugs.yaml` first, then those with the most registered products.
   - 105 tests; safety gate 54 of 54.
+- **2026-12-08 (5)**:
+  - Removed four drugs not registered in KSA (D-27).
+  - Refill length and "also book an appointment" in the physician's decision (D-26): `rules/decisions.yaml`, `src/drs/decide.py` (decision code moved out of `pipeline.py`), the packet page form, MCP `record_decision(supply_days, appointment)`, three new bilingual messages. Checked in a browser.
+  - 121 tests (16 new); safety gate 54 of 54.
 
 - **2026-12-06 (6)**:
   - Hosting setup (D-24): `Dockerfile`, `render.yaml`, an optional shared password (`src/drs/web/access.py`, off unless `DRS_DEMO_PASSWORD` is set), `/healthz`, and `DRS_HOST`/`PORT` support in `drs-web`.

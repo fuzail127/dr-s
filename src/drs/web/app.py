@@ -15,6 +15,7 @@ from fastapi.templating import Jinja2Templates
 from starlette.datastructures import FormData
 
 from .. import data, pipeline, rules
+from .. import decide as decisions
 from ..models import LANGUAGES, PHYSICIAN_ACTIONS, SEVERITY_ORDER, PatientRequest
 from ..rules import RuleError
 from ..store import Store
@@ -48,6 +49,17 @@ def _answers(request_type: str, form: FormData) -> dict:
         elif q["type"] == "choice" and value in q.get("options", {}):
             out[q["id"]] = value
     return out
+
+
+def _supply_days(fields: dict) -> int | None:
+    """30 / 60 / 90 from the radio buttons, or the physician's own number. Blank means the default."""
+    raw = fields["supply_custom"] if fields["supply_choice"] == "custom" else fields["supply_choice"]
+    raw = raw.strip()
+    if not raw:
+        return None
+    if not raw.isdigit():
+        raise ValueError("Refill length must be a whole number of days")
+    return int(raw)
 
 
 def _packet_order(p: dict) -> tuple:
@@ -152,6 +164,8 @@ def create_app(store: Store | None = None) -> FastAPI:
         pkt = st.get("packets", packet_id)
         reply = next((m["text"] for m in reversed(st.outbox(pkt["patient"]["id"])) if m["ref"] == packet_id), None)
         return page(request, "packet.html", status, pkt=pkt, actions=PHYSICIAN_ACTIONS, reply=reply,
+                    decision_cfg=rules.decisions(), suggested_window=decisions.suggested_window(pkt),
+                    issues_supply=decisions.issues_supply("approve", pkt["recommendation"]["action"]),
                     severity_order=SEVERITY_ORDER, physician=DEMO_PHYSICIAN, q=queues(), **extra)
 
     @app.get("/inbox/packet/{packet_id}")
@@ -161,10 +175,14 @@ def create_app(store: Store | None = None) -> FastAPI:
     @app.post("/inbox/packet/{packet_id}")
     async def decide(request: Request, packet_id: str):
         form = await request.form()
-        fields = {k: str(form.get(k, "")) for k in ("action", "physician", "note", "critical_ack")}
+        fields = {k: str(form.get(k, "")) for k in ("action", "physician", "note", "critical_ack", "supply_choice",
+                                                    "supply_custom", "appointment_on", "appointment_window")}
         try:
             pipeline.record_decision(packet_id, fields["action"], fields["physician"] or DEMO_PHYSICIAN, st,
-                                     note=fields["note"], critical_ack=fields["critical_ack"])
+                                     note=fields["note"], critical_ack=fields["critical_ack"],
+                                     supply_days=_supply_days(fields) if decisions.issues_supply(
+                                         fields["action"], st.get("packets", packet_id)["recommendation"]["action"]) else None,
+                                     appointment=fields["appointment_window"] if fields["appointment_on"] else None)
         except ValueError as exc:  # missing note or acknowledgement: show it, keep what was typed
             return packet_page(request, packet_id, 400, error=str(exc), form=fields)
         return RedirectResponse(f"/inbox/packet/{packet_id}", status_code=303)

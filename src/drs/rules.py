@@ -126,6 +126,22 @@ def symptom_terms() -> dict:
 
 
 @functools.lru_cache
+def decisions() -> dict:
+    """rules/decisions.yaml: refill supply options and appointment windows for the physician's decision."""
+    data = _load("decisions")
+    _require({"id": "decisions", **data}, "source", "signed_off", "supply", "appointment_windows", "default_window")
+    s = data["supply"]
+    if not (s["min_days"] <= s["default_days"] <= s["max_days"]
+            and all(s["min_days"] <= d <= s["max_days"] for d in s["options_days"])):
+        raise RuleError("decisions.yaml: supply options and default must lie within min_days..max_days")
+    if data["default_window"] not in data["appointment_windows"]:
+        raise RuleError(f"decisions.yaml: default_window {data['default_window']!r} is not an appointment window")
+    for key, w in data["appointment_windows"].items():
+        _require({"id": key, **w}, "days", "en", "ar")
+    return data
+
+
+@functools.lru_cache
 def labs_meta() -> dict:
     return _load("labs")["tests"]
 

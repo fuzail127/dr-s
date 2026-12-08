@@ -114,10 +114,10 @@ code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
 .field { display: grid; gap: 8px; }
 .field > span { font-size: 13px; line-height: 20px; color: var(--text-2); }
-input[type="text"], input[type="number"], input[type="search"], textarea {
+input[type="text"], input[type="number"], input[type="search"], textarea, select {
   width: 100%; font: 400 14px/20px var(--sans); color: var(--text); background: var(--surface);
   border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 12px; transition: border-color .15s var(--ease); }
-input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 textarea { min-height: 88px; resize: vertical; }
 input::placeholder, textarea::placeholder { color: var(--text-3); }
 
@@ -177,6 +177,15 @@ input::placeholder, textarea::placeholder { color: var(--text-3); }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .actions .btn-primary { grid-column: 1 / -1; height: 40px; }
 .ack span { color: var(--crit); }
+/* Decision form: refill length chips and the "also book an appointment" row */
+fieldset.field { border: 0; padding: 0; margin: 4px 0 0; min-width: 0; }
+fieldset.field > legend { font-size: 13px; line-height: 20px; color: var(--text-2); padding: 0; margin-bottom: 8px; }
+.choices.inline { display: flex; flex-wrap: wrap; }
+.choices.inline .choice { flex: 1 1 auto; min-height: 40px; padding: 8px 12px; border-top: 0; border-inline-start: 1px solid var(--line); }
+.choices.inline .choice:first-child { border-inline-start: 0; }
+.choice input.days { width: 64px; height: 28px; padding: 2px 8px; accent-color: auto; }
+.book-row { display: grid; gap: 8px; }
+.book-row select { width: auto; }
 .meds { list-style: none; margin: 0; padding: 0; }
 .meds li { padding: 12px 0; border-top: 1px solid var(--line); }
 .meds li:first-child { border-top: 0; padding-top: 0; }

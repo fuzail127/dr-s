@@ -416,40 +416,6 @@
     "Vasotec"
    ]
   },
-  "benazepril": {
-   "rxcui": "18867",
-   "name": "benazepril",
-   "tty": "IN",
-   "searched": "Benazepril",
-   "ingredients": [
-    {
-     "rxcui": "18867",
-     "name": "benazepril"
-    }
-   ],
-   "us_brands": [
-    "Cardalis",
-    "Lotensin",
-    "Lotensin HCT",
-    "Lotrel"
-   ]
-  },
-  "quinapril": {
-   "rxcui": "35208",
-   "name": "quinapril",
-   "tty": "IN",
-   "searched": "Quinapril",
-   "ingredients": [
-    {
-     "rxcui": "35208",
-     "name": "quinapril"
-    }
-   ],
-   "us_brands": [
-    "Accupril",
-    "Accuretic"
-   ]
-  },
   "valsartan": {
    "rxcui": "69749",
    "name": "valsartan",
@@ -537,36 +503,6 @@
     "Crestor",
     "Ezallor",
     "Roszet"
-   ]
-  },
-  "pravastatin": {
-   "rxcui": "42463",
-   "name": "pravastatin",
-   "tty": "IN",
-   "searched": "Pravastatin",
-   "ingredients": [
-    {
-     "rxcui": "42463",
-     "name": "pravastatin"
-    }
-   ],
-   "us_brands": [
-    "Pravachol"
-   ]
-  },
-  "lovastatin": {
-   "rxcui": "6472",
-   "name": "lovastatin",
-   "tty": "IN",
-   "searched": "Lovastatin",
-   "ingredients": [
-    {
-     "rxcui": "6472",
-     "name": "lovastatin"
-    }
-   ],
-   "us_brands": [
-    "Altoprev"
    ]
   },
   "naproxen": {

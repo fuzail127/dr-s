@@ -31,6 +31,15 @@ messages:
   book_visit:
     en: "{physician} would like to see you before continuing {drug}. Please book an appointment. {note}"
     ar: "يرغب {physician} في رؤيتك قبل الاستمرار في {drug}. يرجى حجز موعد. {note}"
+  supply_days:
+    en: "This supply covers {days} days."
+    ar: "تكفي هذه الكمية لمدة {days} يوماً."
+  appointment_added:
+    en: "{physician} would also like to see you {window}. Our team will contact you to arrange the appointment."
+    ar: "يرغب {physician} أيضاً في رؤيتك {window}. سيتواصل معك فريقنا لترتيب الموعد."
+  book_visit_window:
+    en: "{physician} would like to see you {window} before continuing {drug}. Our team will contact you to arrange the appointment. {note}"
+    ar: "يرغب {physician} في رؤيتك {window} قبل الاستمرار في {drug}. سيتواصل معك فريقنا لترتيب الموعد. {note}"
   request_declined:
     en: "{physician} reviewed your request about {drug}: {note} Please contact the clinic if you have questions."
     ar: "راجع {physician} طلبك بخصوص {drug}: {note} يرجى التواصل مع العيادة إذا كان لديك أي استفسار."

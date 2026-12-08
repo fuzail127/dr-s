@@ -1,0 +1,27 @@
+# Physician decision options (FR-2.4): how long an approved refill lasts, and the appointment windows
+# a physician can add when approving, modifying, ordering labs or rejecting.
+#
+# supply: a refill is issued when the physician approves a refill, a dose change or a switch, or
+#   modifies the plan. They pick one of options_days or type any whole number of days in
+#   [min_days, max_days]. With no choice, default_days is used. Other actions issue no supply.
+# appointment_windows: ticking "also book an appointment" creates a booking task in the care-team
+#   queue and tells the patient. `book_appointment`, and approving a "hold and book a visit"
+#   recommendation, always book one (default_window if none is picked).
+# PLACEHOLDER values until the clinical lead checks them against the hospital's refill policy.
+signed_off: false
+source: "PLACEHOLDER: clinical lead to confirm against the hospital's refill and appointment policy"
+
+supply:
+  options_days: [30, 60, 90]
+  default_days: 30
+  min_days: 7
+  max_days: 180
+
+default_window: 1_month
+# Suggested (pre-ticked) when the packet already asks for a review or a visit.
+suggest_when_follow_up: [book_review]
+appointment_windows:
+  1_week:   {days: 7,  en: within 1 week,   ar: خلال أسبوع}
+  2_weeks:  {days: 14, en: within 2 weeks,  ar: خلال أسبوعين}
+  1_month:  {days: 30, en: within 1 month,  ar: خلال شهر}
+  3_months: {days: 90, en: within 3 months, ar: خلال ثلاثة أشهر}

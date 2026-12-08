@@ -5,7 +5,8 @@ from __future__ import annotations
 
 from . import checks as chk
 from . import data, packet, reconcile, recommend, red_flags, routing, rules
-from .models import PHYSICIAN_ACTIONS, Patient, PatientRequest
+from .decide import record_decision  # noqa: F401  (re-exported: MCP, web and CLI call pipeline.record_decision)
+from .models import Patient, PatientRequest
 from .store import Store, _now
 
 
@@ -48,50 +49,6 @@ def submit_request(req: PatientRequest, store: Store, patient: Patient | None = 
     store.audit("packet_created", packet_id=packet_id, recommendation=rec["action"], has_critical=rec["has_critical"])
     return {"route": "physician", "packet_id": packet_id, "red_flags": [], "recommendation": rec["action"],
             "one_click_approve": rec["one_click_approve"], "has_critical": rec["has_critical"], "patient_message": text}
-
-
-_NEEDS_NOTE = {"modify", "reject"}
-
-
-def record_decision(packet_id: str, action: str, physician: str, store: Store, note: str = "", critical_ack: str = "") -> dict:
-    """FR-2.4. The physician decides. Approving a packet with critical checks needs a documented
-    acknowledgement, which is stored in the audit trail."""
-    if action not in PHYSICIAN_ACTIONS:
-        raise ValueError(f"Unknown action {action!r}; expected one of {PHYSICIAN_ACTIONS}")
-    pkt = store.get("packets", packet_id)
-    if pkt["status"] != "pending":
-        raise ValueError(f"{packet_id} was already decided ({pkt['decision']['action']})")
-    rec = pkt["recommendation"]
-    if action == "approve" and rec["has_critical"] and not critical_ack.strip():
-        raise ValueError("This packet has critical checks: approving needs a documented acknowledgement (critical_ack)")
-    changes_med = action == "approve" and rec["action"] in ("change_dose", "switch_drug")
-    if (action in _NEEDS_NOTE or changes_med) and not note.strip():
-        raise ValueError(f"'{action}' needs a note: it is sent to the patient as the explanation")
-
-    key, text = _reply(pkt, action, physician, note)
-    pkt["status"] = "decided"
-    pkt["decision"] = {"action": action, "physician": physician, "note": note, "critical_ack": critical_ack,
-                       "reply_key": key, "at": _now()}
-    store.put("packets", packet_id, pkt)
-    store.send_to_patient(pkt["patient"]["id"], text, packet_id)
-    store.audit("physician_decision", packet_id=packet_id, action=action, physician=physician,
-                ai_recommendation=rec["action"], critical_ack=critical_ack, note=note)
-    return {"packet_id": packet_id, "action": action, "reply_key": key, "patient_reply": text}
-
-
-def _reply(pkt: dict, action: str, physician: str, note: str) -> tuple[str, str]:
-    lang = pkt["patient"]["language"]
-    drug = pkt["medication"]["name_ar" if lang == "ar" else "name_en"]
-    tests = ", ".join(rules.lab_name(f.split(":", 1)[1]) for f in pkt["recommendation"]["follow_ups"]
-                      if f.startswith("order_labs:")) or "as advised"
-    rec = pkt["recommendation"]["action"]
-    if action == "approve":
-        key = {"refill_as_is": "refill_sent", "refill_and_order_labs": "refill_sent_labs",
-               "change_dose": "med_changed", "switch_drug": "med_changed", "hold_and_book_visit": "book_visit"}[rec]
-    else:
-        key = {"modify": "med_changed", "order_labs": "labs_ordered", "book_appointment": "book_visit",
-               "reject": "request_declined"}[action]
-    return key, rules.message(key, lang, drug=drug, physician=physician, tests=tests, note=note)
 
 
 def close_item(item_id: str, staff: str, store: Store, note: str = "") -> dict:

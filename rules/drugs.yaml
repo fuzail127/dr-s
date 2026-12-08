@@ -27,13 +27,9 @@ drugs:
   paracetamol:       {name_en: Paracetamol,       name_ar: باراسيتامول,       class: analgesic, otc: true, brands: [Panadol], match: [acetaminophen]}
   # Added 2026-12-06 for the Synthea import: same classes as above, so the same rules apply.
   enalapril:         {name_en: Enalapril,         name_ar: إنالابريل,         class: ace_inhibitor}
-  benazepril:        {name_en: Benazepril,        name_ar: بينازيبريل,        class: ace_inhibitor}
-  quinapril:         {name_en: Quinapril,         name_ar: كينابريل,          class: ace_inhibitor}
   valsartan:         {name_en: Valsartan,         name_ar: فالسارتان,         class: arb, brands: [Diovan]}
   irbesartan:        {name_en: Irbesartan,        name_ar: إربيسارتان,        class: arb}
   telmisartan:       {name_en: Telmisartan,       name_ar: تيلميسارتان,       class: arb, brands: [Micardis]}
   simvastatin:       {name_en: Simvastatin,       name_ar: سيمفاستاتين,       class: statin}
   rosuvastatin:      {name_en: Rosuvastatin,      name_ar: روسوفاستاتين,      class: statin, brands: [Crestor]}
-  pravastatin:       {name_en: Pravastatin,       name_ar: برافاستاتين,       class: statin}
-  lovastatin:        {name_en: Lovastatin,        name_ar: لوفاستاتين,        class: statin}
   naproxen:          {name_en: Naproxen,          name_ar: نابروكسين,         class: nsaid, otc: true, brands: [Aleve]}
