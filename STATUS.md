@@ -183,6 +183,9 @@ Deadline 2026-12-10. Suggested days:
   - Removed four drugs not registered in KSA (D-27).
   - Refill length and "also book an appointment" in the physician's decision (D-26): `rules/decisions.yaml`, `src/drs/decide.py` (decision code moved out of `pipeline.py`), the packet page form, MCP `record_decision(supply_days, appointment)`, three new bilingual messages. Checked in a browser.
   - 121 tests (16 new); safety gate 54 of 54.
+- **2026-12-09**:
+  - Pushed the 2026-12-08 work to `main` (the Claude GitHub App now has access).
+  - Dockerfile now copies `sources/`, so the live demo has the reference data.
 
 - **2026-12-06 (6)**:
   - Hosting setup (D-24): `Dockerfile`, `render.yaml`, an optional shared password (`src/drs/web/access.py`, off unless `DRS_DEMO_PASSWORD` is set), `/healthz`, and `DRS_HOST`/`PORT` support in `drs-web`.

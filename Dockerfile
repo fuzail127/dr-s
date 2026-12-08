@@ -13,6 +13,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
 COPY rules ./rules
 COPY scenarios ./scenarios
+COPY sources ./sources
 RUN uv sync --frozen --no-dev
 
 ENV DRS_HOST=0.0.0.0 PORT=8000
