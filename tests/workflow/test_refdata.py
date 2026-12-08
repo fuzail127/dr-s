@@ -122,3 +122,26 @@ def test_symptom_vocabulary_is_well_formed():
     assert vocab["signed_off"] is False or vocab["signed_off"] is True
     for key, t in vocab["terms"].items():
         assert t["label"] and t["patterns"], key
+
+
+def test_brand_names_are_cut_at_strength_and_form():
+    assert sfda.brand_of("METFOR 850 MG TAB") == "Metfor"
+    assert sfda.brand_of("OMFORMIN 500MG F.C. TABLETS") == "Omformin"
+    assert sfda.brand_of("GLUCOPHAGE XR 500MG") == "Glucophage XR"
+    assert sfda.brand_of("HUMULIN-R-REGULAR 100 U-ML") == "Humulin R Regular"
+
+
+def test_sfda_web_page_rows_and_paging():
+    from drs.refdata import sfda_web
+    page = ('<table><tbody><tr class="odd"><td>METFORMIN HYDROCHLORIDE</td><td>METFOR 850 MG TAB</td><td>850</td>'
+            '<td>Film-coated tablet</td><td>29.25</td><td><a href="/en/details_data?nid=17582&amp;id=12-34&amp;row=0">'
+            'Details</a></td></tr><tr class="even"><td>METFORMIN HYDROCHLORIDE,GLIBENCLAMIDE</td><td>DAONIL M 500/5MG</td>'
+            '<td>500,5</td><td>Tablet</td><td>21.1</td><td></td></tr></tbody></table>')
+    calls = []
+    def get(url):
+        calls.append(url)
+        return page  # the same page again means the results have ended
+    found = sfda_web.search("metformin", get, pause=0)
+    assert len(found) == 2 and len(calls) == 2 and found[0]["register"] == "12-34"
+    snap = sfda.summarise(found, {"metformin": "metformin"}, "test")
+    assert list(snap["drugs"]["metformin"]) == ["Metfor"]  # the combination (Daonil M) is left out

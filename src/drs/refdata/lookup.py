@@ -39,6 +39,15 @@ def saudi_brands(drug_id: str) -> dict:
     return snapshot("sfda").get("drugs", {}).get(drug_id) or {}
 
 
+def top_brands(drug_id: str, n: int = 6, preferred: tuple[str, ...] = ()) -> list[str]:
+    """Brands named in rules/drugs.yaml first, then those with the most registered products (a rough
+    proxy for the best-known names)."""
+    brands = saudi_brands(drug_id)
+    pref = {p.lower() for p in preferred}
+    return sorted(brands, key=lambda b: (b.split()[0].lower() not in pref,
+                                         -len(brands[b].get("products", [])), b))[:n]
+
+
 def label_citation(drug_id: str) -> str | None:
     lb = label(drug_id)
     if not lb:

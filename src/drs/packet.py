@@ -31,7 +31,7 @@ def reference(drug_id: str) -> dict:
     """Reference data shown with the medicine: RxNorm id, Saudi trade names, the label used."""
     rx, label = lookup.rxnorm(drug_id), lookup.label(drug_id)
     return {"rxcui": rx["rxcui"] if rx else None,
-            "saudi_brands": list(lookup.saudi_brands(drug_id))[:6],
+            "saudi_brands": lookup.top_brands(drug_id, preferred=rules.drug(drug_id).brands),
             "label_url": ((label or {}).get("dailymed") or {}).get("url")}
 
 

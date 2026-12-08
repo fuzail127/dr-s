@@ -1,0 +1,3892 @@
+{
+ "retrieved_at": "2026-12-08T18:32:21+00:00",
+ "source": "SFDA Drugs List web page (https://www.sfda.gov.sa/en/drugs-list)",
+ "inactive_rows_skipped": 0,
+ "drugs": {
+  "amlodipine": {
+   "Amep": {
+    "trade_ar": null,
+    "products": [
+     "AMEP 10 mg Tablet",
+     "AMEP 5 mg Tablet"
+    ],
+    "strengths": [
+     "10",
+     "5"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1611234490",
+     "1611234491"
+    ]
+   },
+   "Amlocard": {
+    "trade_ar": null,
+    "products": [
+     "AMLOCARD 5MG TABLETS",
+     "AMLOCARD 10 mg tablets"
+    ],
+    "strengths": [
+     "5",
+     "10"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0904233509",
+     "1309234209"
+    ]
+   },
+   "Amlodipine Qo": {
+    "trade_ar": null,
+    "products": [
+     "Amlodipine Qo"
+    ],
+    "strengths": [
+     "1"
+    ],
+    "forms": [
+     "Oral solution"
+    ],
+    "register_numbers": [
+     "2710258489"
+    ]
+   },
+   "Amlophar": {
+    "trade_ar": null,
+    "products": [
+     "AMLOPHAR 5MG CAPSULES"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Capsule, hard"
+    ],
+    "register_numbers": [
+     "0805257360"
+    ]
+   },
+   "Amlopine": {
+    "trade_ar": null,
+    "products": [
+     "AMLOPINE 5MG CAPSULE",
+     "AMLOPINE 10MG CAPSULES"
+    ],
+    "strengths": [
+     "5",
+     "10"
+    ],
+    "forms": [
+     "Capsule"
+    ],
+    "register_numbers": [
+     "1803257094",
+     "0711211264"
+    ]
+   },
+   "Amlopress": {
+    "trade_ar": null,
+    "products": [
+     "AMLOPRESS 5MG CAPSULES"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Capsule"
+    ],
+    "register_numbers": [
+     "2811211383"
+    ]
+   },
+   "Amlor": {
+    "trade_ar": null,
+    "products": [
+     "AMLOR CAPS 5MG",
+     "AMLOR 10MG CAPSULES"
+    ],
+    "strengths": [
+     "5",
+     "10"
+    ],
+    "forms": [
+     "Capsule, hard"
+    ],
+    "register_numbers": [
+     "0202233207",
+     "0202233206"
+    ]
+   },
+   "Amlosol": {
+    "trade_ar": null,
+    "products": [
+     "Amlosol"
+    ],
+    "strengths": [
+     "1"
+    ],
+    "forms": [
+     "Oral solution"
+    ],
+    "register_numbers": [
+     "2501269012"
+    ]
+   },
+   "Amodip": {
+    "trade_ar": null,
+    "products": [
+     "AMODIP 5 mg capsule",
+     "Amodip"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Capsule"
+    ],
+    "register_numbers": [
+     "0201221545",
+     "1711260886"
+    ]
+   },
+   "Amolar": {
+    "trade_ar": null,
+    "products": [
+     "AMOLAR 10MG CAPSULES"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Capsule"
+    ],
+    "register_numbers": [
+     "0710258337"
+    ]
+   },
+   "Amvasc": {
+    "trade_ar": null,
+    "products": [
+     "AMVASC 5MG CAPSULE",
+     "AMVASC 2.5MG CAPSULE",
+     "AMVASC 10MG CAPSULE"
+    ],
+    "strengths": [
+     "5",
+     "2.5",
+     "10"
+    ],
+    "forms": [
+     "Capsule"
+    ],
+    "register_numbers": [
+     "1108222469",
+     "2111211346",
+     "0811211271"
+    ]
+   },
+   "Glodip": {
+    "trade_ar": null,
+    "products": [
+     "GLODIP 5MG CAPSULE"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Capsule"
+    ],
+    "register_numbers": [
+     "2104257263"
+    ]
+   },
+   "Hypodipine": {
+    "trade_ar": null,
+    "products": [
+     "HYPODIPINE 5MG CAPSULES"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Capsule"
+    ],
+    "register_numbers": [
+     "24-346-08"
+    ]
+   },
+   "Lodipam": {
+    "trade_ar": null,
+    "products": [
+     "LODIPAM 5 mg Film-Coated Tablet",
+     "LODIPAM 10 mg Film-Coated Tablet",
+     "LODIPAM 2.5 mg Film-Coated Tablet"
+    ],
+    "strengths": [
+     "5",
+     "10",
+     "2.5"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2109222630",
+     "2109222626",
+     "2109222628"
+    ]
+   },
+   "Lofral": {
+    "trade_ar": null,
+    "products": [
+     "LOFRAL 5MG TABLETS",
+     "LOFRAL 10MG TABLETS"
+    ],
+    "strengths": [
+     "5",
+     "10"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0403256979",
+     "0403256978"
+    ]
+   },
+   "Lotense": {
+    "trade_ar": null,
+    "products": [
+     "LOTENSE 5MG CAP",
+     "LOTENSE 10MG CAPSULES"
+    ],
+    "strengths": [
+     "5",
+     "10"
+    ],
+    "forms": [
+     "Capsule, hard"
+    ],
+    "register_numbers": [
+     "0902221711",
+     "175-277-06"
+    ]
+   },
+   "Lowrac": {
+    "trade_ar": null,
+    "products": [
+     "LOWRAC 5MG CAPSULE"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Capsule"
+    ],
+    "register_numbers": [
+     "1111246167"
+    ]
+   },
+   "Lowvasc": {
+    "trade_ar": null,
+    "products": [
+     "LOWVASC 5MG CAPSULE"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Capsule"
+    ],
+    "register_numbers": [
+     "126-119-22"
+    ]
+   },
+   "Vascodipine": {
+    "trade_ar": null,
+    "products": [
+     "VASCODIPINE"
+    ],
+    "strengths": [
+     "10",
+     "2.5",
+     "5"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0408222409",
+     "0408222410",
+     "0408222408"
+    ]
+   }
+  },
+  "atorvastatin": {
+   "Astatin": {
+    "trade_ar": null,
+    "products": [
+     "ASTATIN 40MG F.C TABLETS",
+     "ASTATIN 20MG F.C TABLETS",
+     "ASTATIN 10MG F.C TABLETS"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1111211302",
+     "0912211440",
+     "0912211439"
+    ]
+   },
+   "Atorlip": {
+    "trade_ar": null,
+    "products": [
+     "ATORLIP 20 mg film-coated tablet",
+     "ATORLIP 40 mg film-coated tablet",
+     "ATORLIP 10 mg film-coated tablet"
+    ],
+    "strengths": [
+     "20",
+     "40",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1012258767",
+     "1012258766",
+     "1012258768"
+    ]
+   },
+   "Atorva": {
+    "trade_ar": null,
+    "products": [
+     "ATORVA 10MG F.C. TABLETS",
+     "ATORVA 80MG F.C. TABLETS",
+     "ATORVA 40MG F.C. TABLETS",
+     "ATORVA 20MG F.C. TABLETS",
+     "Atorva"
+    ],
+    "strengths": [
+     "10",
+     "80",
+     "40",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0807245492",
+     "0807245496",
+     "0807245497",
+     "0807245491",
+     "364-334-22",
+     "362-334-22",
+     "363-334-22",
+     "361-334-22",
+     "2208245804",
+     "2208245805",
+     "2208245807"
+    ]
+   },
+   "Aztolyp": {
+    "trade_ar": null,
+    "products": [
+     "Aztolyp"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2012234603",
+     "2012234602",
+     "2012234600"
+    ]
+   },
+   "Ld Nor": {
+    "trade_ar": null,
+    "products": [
+     "LD-NOR 10 mg film-coated tablet",
+     "LD-NOR 20 mg film-coated tablet",
+     "LD-NOR 40 mg film-coated tablet"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "40"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2405233718",
+     "2405233717",
+     "2405233716"
+    ]
+   },
+   "Lipicure": {
+    "trade_ar": null,
+    "products": [
+     "LIPICURE 40 mg film-coated tablet",
+     "LIPICURE 20 mg film-coated tablet",
+     "LIPICURE 10 mg film-coated tablet"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1108257983",
+     "1108257977",
+     "1108257996"
+    ]
+   },
+   "Lorvast": {
+    "trade_ar": null,
+    "products": [
+     "LORVAST 10 MG F-C TABLETS",
+     "LORVAST 20 MG F-C TABLETS",
+     "LORVAST 40 MG F-C TABLETS"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "40"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2201256732",
+     "2201256728",
+     "2201256723"
+    ]
+   },
+   "Storvas": {
+    "trade_ar": null,
+    "products": [
+     "STORVAS 40MG F.C.TABLET",
+     "STORVAS 20MG F.C.TABLET",
+     "STORVAS 10MG F.C.TABLET"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1306245424",
+     "2305245344",
+     "2305245343"
+    ]
+   },
+   "Torvacol": {
+    "trade_ar": null,
+    "products": [
+     "TORVACOL 40MG F.C. TABLETS",
+     "TORVACOL 20MG F.C. TABLETS",
+     "TORVACOL 10MG F.C. TABLETS"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2909245967",
+     "2509305987",
+     "0909258190"
+    ]
+   },
+   "Tovast": {
+    "trade_ar": null,
+    "products": [
+     "TOVAST 40 MG F-C TABLETS",
+     "TOVAST 20 MG F-C TABLETS",
+     "TOVAST 10 MG F-C TABLETS"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1411211319",
+     "1411211318",
+     "1411211317"
+    ]
+   },
+   "Tulip": {
+    "trade_ar": null,
+    "products": [
+     "TULIP 10 mg film-coated tablet",
+     "TULIP 20 mg film-coated tablet",
+     "TULIP 40 mg film-coated tablet",
+     "TULIP 80 mg film-coated tablet"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "40",
+     "80"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0905233605",
+     "0905233604",
+     "0905233607",
+     "0905233608"
+    ]
+   }
+  },
+  "enalapril": {
+   "Enapril": {
+    "trade_ar": null,
+    "products": [
+     "ENAPRIL 10 MG TAB"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "166-212-02"
+    ]
+   },
+   "Korandil": {
+    "trade_ar": null,
+    "products": [
+     "KORANDIL"
+    ],
+    "strengths": [
+     "20"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1202256892"
+    ]
+   },
+   "Lapril": {
+    "trade_ar": null,
+    "products": [
+     "LAPRIL 5 mg tablet",
+     "LAPRIL 20MG TABLETS",
+     "LAPRIL 20 MG TABLET",
+     "LAPRIL 10 mg tablet"
+    ],
+    "strengths": [
+     "5",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "14-346-05",
+     "32-346-10",
+     "16-346-05",
+     "15-346-05"
+    ]
+   },
+   "Renitec": {
+    "trade_ar": null,
+    "products": [
+     "RENITEC"
+    ],
+    "strengths": [
+     "5",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1308258023",
+     "1308258022",
+     "1308258024"
+    ]
+   }
+  },
+  "gliclazide": {
+   "Claz MR": {
+    "trade_ar": null,
+    "products": [
+     "CLAZ MR 30 mg tablet",
+     "CLAZ MR 60 mg tablet"
+    ],
+    "strengths": [
+     "30",
+     "60"
+    ],
+    "forms": [
+     "modified-release tablet"
+    ],
+    "register_numbers": [
+     "1307260110",
+     "2110246083"
+    ]
+   },
+   "Diamicron": {
+    "trade_ar": null,
+    "products": [
+     "DIAMICRON 60MG MR TABLET"
+    ],
+    "strengths": [
+     "60"
+    ],
+    "forms": [
+     "modified-release tablet"
+    ],
+    "register_numbers": [
+     "2807257863"
+    ]
+   },
+   "Diamicron MR": {
+    "trade_ar": null,
+    "products": [
+     "DIAMICRON MR TABLET"
+    ],
+    "strengths": [
+     "30"
+    ],
+    "forms": [
+     "modified-release tablet"
+    ],
+    "register_numbers": [
+     "2807257865"
+    ]
+   },
+   "Diaoptim MR": {
+    "trade_ar": null,
+    "products": [
+     "DIAOPTIM MR"
+    ],
+    "strengths": [
+     "60"
+    ],
+    "forms": [
+     "modified-release tablet"
+    ],
+    "register_numbers": [
+     "2308200132"
+    ]
+   },
+   "Glaze": {
+    "trade_ar": null,
+    "products": [
+     "GLAZE 80MG TAB"
+    ],
+    "strengths": [
+     "80"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "2601269023",
+     "2601269022"
+    ]
+   },
+   "Gliclazide Qo MR": {
+    "trade_ar": null,
+    "products": [
+     "Gliclazide QO MR"
+    ],
+    "strengths": [
+     "60",
+     "30"
+    ],
+    "forms": [
+     "modified-release tablet"
+    ],
+    "register_numbers": [
+     "0809258184",
+     "0809258183"
+    ]
+   },
+   "Glyvanza": {
+    "trade_ar": null,
+    "products": [
+     "Glyvanza"
+    ],
+    "strengths": [
+     "60",
+     "30"
+    ],
+    "forms": [
+     "modified-release tablet"
+    ],
+    "register_numbers": [
+     "1409258211",
+     "1409258212"
+    ]
+   },
+   "Novicron XR": {
+    "trade_ar": null,
+    "products": [
+     "Novicron XR"
+    ],
+    "strengths": [
+     "30",
+     "60"
+    ],
+    "forms": [
+     "modified-release tablet"
+    ],
+    "register_numbers": [
+     "1310260660",
+     "1310260661"
+    ]
+   }
+  },
+  "ibuprofen": {
+   "Advil": {
+    "trade_ar": null,
+    "products": [
+     "ADVIL 200MG TAB"
+    ],
+    "strengths": [
+     "200"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1308258018"
+    ]
+   },
+   "Ambafen": {
+    "trade_ar": null,
+    "products": [
+     "AMBAFEN 4 mg/ml solution for infusion"
+    ],
+    "strengths": [
+     "4"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "0509234141",
+     "466-149-18"
+    ]
+   },
+   "Brofenex": {
+    "trade_ar": null,
+    "products": [
+     "Brofenex 5GM- 100GM CREAM"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Cream"
+    ],
+    "register_numbers": [
+     "1009245893"
+    ]
+   },
+   "Brufen": {
+    "trade_ar": null,
+    "products": [
+     "BRUFEN 400 MG TAB",
+     "BRUFEN TAB 600MG"
+    ],
+    "strengths": [
+     "400",
+     "600"
+    ],
+    "forms": [
+     "Coated tablet",
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1308258025",
+     "16-138-87"
+    ]
+   },
+   "Dolgit": {
+    "trade_ar": null,
+    "products": [
+     "DOLGIT CREAM 50MG-G"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Cream"
+    ],
+    "register_numbers": [
+     "1-224-93"
+    ]
+   },
+   "Emifen": {
+    "trade_ar": null,
+    "products": [
+     "EMIFEN 600 MG F-C TAB",
+     "EMIFEN 100MG-5ML SUSPENSION"
+    ],
+    "strengths": [
+     "600",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet",
+     "Suspension"
+    ],
+    "register_numbers": [
+     "0910258380",
+     "3010234404"
+    ]
+   },
+   "Flamotal": {
+    "trade_ar": null,
+    "products": [
+     "Flamotal 600 mg"
+    ],
+    "strengths": [
+     "600"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "H0000005313",
+     "2101256707"
+    ]
+   },
+   "I Profen": {
+    "trade_ar": null,
+    "products": [
+     "I-PROFEN 400MG TABLET"
+    ],
+    "strengths": [
+     "400"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "2811246349"
+    ]
+   },
+   "Ibudorum": {
+    "trade_ar": null,
+    "products": [
+     "Ibudorum"
+    ],
+    "strengths": [
+     "6",
+     "4"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "2306269974",
+     "2306269972",
+     "2306269971"
+    ]
+   },
+   "Ibuprofen Kabi": {
+    "trade_ar": null,
+    "products": [
+     "Ibuprofen Kabi"
+    ],
+    "strengths": [
+     "4"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "2108258079"
+    ]
+   },
+   "Jazofen": {
+    "trade_ar": null,
+    "products": [
+     "JAZOFEN 200 MG TAB",
+     "JAZOFEN 400MG TAB"
+    ],
+    "strengths": [
+     "200",
+     "400"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0907260095",
+     "2401233158"
+    ]
+   },
+   "Mafo": {
+    "trade_ar": null,
+    "products": [
+     "Mafo"
+    ],
+    "strengths": [
+     "20"
+    ],
+    "forms": [
+     "Syrup"
+    ],
+    "register_numbers": [
+     "1506269915"
+    ]
+   },
+   "Medafen": {
+    "trade_ar": null,
+    "products": [
+     "MEDAFEN 100MG-5ML SUSPENSION"
+    ],
+    "strengths": [
+     "20"
+    ],
+    "forms": [
+     "Oral suspension"
+    ],
+    "register_numbers": [
+     "1407260119"
+    ]
+   },
+   "Nurofen": {
+    "trade_ar": null,
+    "products": [
+     "NUROFEN 200MG TAB",
+     "NUROFEN 100MG-5ML PAEDIATRIC SUSPENSION",
+     "NUROFEN 400 DOUBLE STRENGTH TABLET",
+     "NUROFEN FOR CHILDREN STRAWBERRY ORAL SUSPENSION"
+    ],
+    "strengths": [
+     "200",
+     "20",
+     "400"
+    ],
+    "forms": [
+     "Coated tablet",
+     "Suspension"
+    ],
+    "register_numbers": [
+     "1802256914",
+     "3110234407",
+     "2101244775",
+     "2101244774"
+    ]
+   },
+   "Omafen": {
+    "trade_ar": null,
+    "products": [
+     "OMAFEN 400 MG F.C TABLETS"
+    ],
+    "strengths": [
+     "400"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0801256548"
+    ]
+   },
+   "Paduca": {
+    "trade_ar": null,
+    "products": [
+     "Paduca 20 mg per 2 ml Vials"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Solution for injection"
+    ],
+    "register_numbers": [
+     "1910234358"
+    ]
+   },
+   "Pedea": {
+    "trade_ar": null,
+    "products": [
+     "PEDEA 5MG/ML SOLUTION FOR INJECTION"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Solution for injection"
+    ],
+    "register_numbers": [
+     "4-5334-22"
+    ]
+   },
+   "Prof": {
+    "trade_ar": null,
+    "products": [
+     "PROF 600 MG TAB",
+     "PROF 400 MG TAB",
+     "PROF 100MG-5ML SUSP",
+     "PROF 400 mg",
+     "Prof"
+    ],
+    "strengths": [
+     "600",
+     "400",
+     "20",
+     "100"
+    ],
+    "forms": [
+     "Film-coated tablet",
+     "Oral suspension",
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "0902221710",
+     "2102221748",
+     "2507222348",
+     "2410211217",
+     "1410211175"
+    ]
+   },
+   "Profinal": {
+    "trade_ar": null,
+    "products": [
+     "PROFINAL 200MG TAB",
+     "PROFINAL 5% GEL",
+     "PROFINAL 400 mg film-coated tablets",
+     "PROFINAL 600 mg tablet"
+    ],
+    "strengths": [
+     "200",
+     "5",
+     "400",
+     "600"
+    ],
+    "forms": [
+     "Film-coated tablet",
+     "Gel"
+    ],
+    "register_numbers": [
+     "0307257689",
+     "2608258105",
+     "1311222897",
+     "2106222237"
+    ]
+   },
+   "Profinal Pediatric": {
+    "trade_ar": null,
+    "products": [
+     "PROFINAL Pediatric Suspension"
+    ],
+    "strengths": [
+     "20"
+    ],
+    "forms": [
+     "Oral suspension"
+    ],
+    "register_numbers": [
+     "1910234361"
+    ]
+   },
+   "Sapofen": {
+    "trade_ar": null,
+    "products": [
+     "SAPOFEN 600 MG TAB",
+     "SAPOFEN 400MG TAB",
+     "Sapofen"
+    ],
+    "strengths": [
+     "600",
+     "400"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2307257826",
+     "3110211251",
+     "1205269685"
+    ]
+   },
+   "Sapofen Junior": {
+    "trade_ar": null,
+    "products": [
+     "SAPOFEN JUNIOR 100MG-5ML SUSPENSION"
+    ],
+    "strengths": [
+     "20"
+    ],
+    "forms": [
+     "Oral suspension"
+    ],
+    "register_numbers": [
+     "105-212-99",
+     "0908222433"
+    ]
+   },
+   "Spedifen": {
+    "trade_ar": null,
+    "products": [
+     "SPEDIFEN 600MG GRANULES",
+     "SPEDIFEN 400MG GRANULES"
+    ],
+    "strengths": [
+     "600",
+     "400"
+    ],
+    "forms": [
+     "Granules"
+    ],
+    "register_numbers": [
+     "1811211336",
+     "2-462-10"
+    ]
+   }
+  },
+  "insulin_glargine": {
+   "Basaglar": {
+    "trade_ar": null,
+    "products": [
+     "BASAGLAR 100 u/ml solution for injection in Pre-Filled pen"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Solution for injection in pre-filled pen"
+    ],
+    "register_numbers": [
+     "2711234554"
+    ]
+   },
+   "Basaglar Tempo": {
+    "trade_ar": null,
+    "products": [
+     "Basaglar Tempo Pen"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Solution for injection in pre-filled pen"
+    ],
+    "register_numbers": [
+     "3003210650"
+    ]
+   },
+   "Basalog One": {
+    "trade_ar": null,
+    "products": [
+     "BASALOG ONE"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Solution for injection"
+    ],
+    "register_numbers": [
+     "1-5291-20",
+     "3-5291-20",
+     "2-5291-20"
+    ]
+   },
+   "Lantus": {
+    "trade_ar": null,
+    "products": [
+     "LANTUS 100 I.U - ML VIAL",
+     "LANTUS SOLOSTAR 100I.U-ML DISPOSABLE PEN"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Solution"
+    ],
+    "register_numbers": [
+     "45-23-03",
+     "2705257464"
+    ]
+   },
+   "Semglee": {
+    "trade_ar": null,
+    "products": [
+     "semglee"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Solution for injection"
+    ],
+    "register_numbers": [
+     "1802244936"
+    ]
+   },
+   "Toujeo": {
+    "trade_ar": null,
+    "products": [
+     "TOUJEO 300 IU/ml Solution for Injection in Pre-filled Pen"
+    ],
+    "strengths": [
+     "300"
+    ],
+    "forms": [
+     "Solution for injection in pre-filled pen"
+    ],
+    "register_numbers": [
+     "56-23-17",
+     "3005233745"
+    ]
+   },
+   "Vivaro": {
+    "trade_ar": null,
+    "products": [
+     "VIVARO 100 IU/ml pre-filled pen, disposable"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Solution for injection"
+    ],
+    "register_numbers": [
+     "0704269392"
+    ]
+   }
+  },
+  "insulin_human": {
+   "Humulin R Regular": {
+    "trade_ar": null,
+    "products": [
+     "HUMULIN-R-REGULAR 100 U-ML"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Solution for injection"
+    ],
+    "register_numbers": [
+     "0909260463"
+    ]
+   },
+   "Insulatard": {
+    "trade_ar": null,
+    "products": [
+     "INSULATARD"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Suspension for injection"
+    ],
+    "register_numbers": [
+     "1901233126"
+    ]
+   }
+  },
+  "insulin_lispro": {
+   "Humalog": {
+    "trade_ar": null,
+    "products": [
+     "HUMALOG 100 I.U VIALS"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Solution for injection"
+    ],
+    "register_numbers": [
+     "0907245509"
+    ]
+   },
+   "Humalog Kwik": {
+    "trade_ar": null,
+    "products": [
+     "HUMALOG KWIK-PEN 100IU/ML"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Solution for injection"
+    ],
+    "register_numbers": [
+     "1405245298"
+    ]
+   }
+  },
+  "irbesartan": {
+   "Aprovel": {
+    "trade_ar": null,
+    "products": [
+     "APROVEL 300MG TAB",
+     "APROVEL 150MG TAB"
+    ],
+    "strengths": [
+     "300",
+     "150"
+    ],
+    "forms": [
+     "Film-coated tablet",
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0112222958",
+     "2010222772"
+    ]
+   },
+   "Arena": {
+    "trade_ar": null,
+    "products": [
+     "ARENA 300MG TABLET",
+     "ARENA 150MG TABLET"
+    ],
+    "strengths": [
+     "300",
+     "150"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1001233083",
+     "1001233082"
+    ]
+   },
+   "Beresar": {
+    "trade_ar": null,
+    "products": [
+     "BERESAR 300 mg Film-coated Tablet",
+     "BERESAR 150 mg Film-coated Tablet"
+    ],
+    "strengths": [
+     "300",
+     "150"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2-5128-18",
+     "1-5128-18"
+    ]
+   },
+   "Gizlan": {
+    "trade_ar": null,
+    "products": [
+     "Gizlan"
+    ],
+    "strengths": [
+     "150",
+     "300"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0206210760",
+     "0206210759"
+    ]
+   },
+   "Irbegen": {
+    "trade_ar": null,
+    "products": [
+     "IRBEGEN 150 mg Film Coated Tablet",
+     "IRBEGEN 300 mg Film Coated Tablet"
+    ],
+    "strengths": [
+     "150",
+     "300"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0801244686",
+     "0801244681"
+    ]
+   },
+   "Irbetel": {
+    "trade_ar": null,
+    "products": [
+     "IRBETEL 150 mg film-coated tablet",
+     "IRBETEL 300 mg film-coated tablet"
+    ],
+    "strengths": [
+     "150",
+     "300"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "306-212-14",
+     "1208210934"
+    ]
+   },
+   "Irovel": {
+    "trade_ar": null,
+    "products": [
+     "IROVEL 150 mg film-coated tablet",
+     "IROVEL 300 mg film-coated tablet"
+    ],
+    "strengths": [
+     "150",
+     "300"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2507222347",
+     "0712211433"
+    ]
+   },
+   "Irsotan": {
+    "trade_ar": null,
+    "products": [
+     "IRSOTAN 150 mg Film Coated Tablet",
+     "IRSOTAN 300 mg Film Coated Tablet"
+    ],
+    "strengths": [
+     "150",
+     "300"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2501269016",
+     "2501269015"
+    ]
+   },
+   "Ribex": {
+    "trade_ar": null,
+    "products": [
+     "Ribex"
+    ],
+    "strengths": [
+     "150",
+     "300"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0303210581",
+     "0303210580"
+    ]
+   },
+   "Vivazac": {
+    "trade_ar": null,
+    "products": [
+     "VIVAZAC 300MG F.C.TABLET",
+     "VIVAZAC 150MG F.C.TABLET"
+    ],
+    "strengths": [
+     "300",
+     "150"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1501268923",
+     "2708260388"
+    ]
+   },
+   "Zansor": {
+    "trade_ar": null,
+    "products": [
+     "ZANSOR 150MG F.C.TABLET",
+     "ZANSOR 300MG F.C.TABLET"
+    ],
+    "strengths": [
+     "150",
+     "300"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "42-968-19",
+     "43-968-19"
+    ]
+   }
+  },
+  "lisinopril": {
+   "Linopril": {
+    "trade_ar": null,
+    "products": [
+     "LINOPRIL 10MG TABLET",
+     "LINOPRIL 20MG TABLET",
+     "LINOPRIL 5MG TABLET"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "5"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0511258547",
+     "0910258379",
+     "0910258378"
+    ]
+   },
+   "Lisino": {
+    "trade_ar": null,
+    "products": [
+     "LISINO 5MG TABLET",
+     "LISINO 20MG TABLETS",
+     "LISINO 10MG TABLETS"
+    ],
+    "strengths": [
+     "5",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0701256531",
+     "0707245490",
+     "2611246341"
+    ]
+   },
+   "Omace": {
+    "trade_ar": null,
+    "products": [
+     "OMACE 10MG TABLETS",
+     "OMACE 5MG TABLETS",
+     "OMACE 20MG TABLETS",
+     "Omace"
+    ],
+    "strengths": [
+     "10",
+     "5",
+     "20"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1303257058",
+     "1303257060",
+     "1303257056",
+     "1303257057",
+     "1303257059",
+     "1303257061"
+    ]
+   },
+   "Zestril": {
+    "trade_ar": null,
+    "products": [
+     "ZESTRIL 5MG TAB",
+     "ZESTRIL 20MG TAB",
+     "ZESTRIL 10MG TAB"
+    ],
+    "strengths": [
+     "5",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0406257548",
+     "0406257546",
+     "0406257547"
+    ]
+   },
+   "Zinopril": {
+    "trade_ar": null,
+    "products": [
+     "ZINOPRIL 20 MG TABLET",
+     "ZINOPRIL 10 MG TAB",
+     "ZINOPRIL 5 MG TABLETS",
+     "ZINOPRIL"
+    ],
+    "strengths": [
+     "20",
+     "10",
+     "5"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1911246270",
+     "2610222809",
+     "2610222817",
+     "0310246007",
+     "0310246008",
+     "0310246009"
+    ]
+   }
+  },
+  "losartan": {
+   "Azar": {
+    "trade_ar": null,
+    "products": [
+     "AZAR 50 mg film-coated tablet",
+     "AZAR 100 mg film-coated tablet"
+    ],
+    "strengths": [
+     "50",
+     "100"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2109234234",
+     "2109234235"
+    ]
+   },
+   "Cozaar": {
+    "trade_ar": null,
+    "products": [
+     "COZAAR 100 mg film-coated tablet",
+     "COZAAR"
+    ],
+    "strengths": [
+     "100",
+     "50"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0609211012",
+     "0302210491"
+    ]
+   },
+   "Lacine": {
+    "trade_ar": null,
+    "products": [
+     "LACINE 50MG F.C. TABLETS",
+     "Lacine"
+    ],
+    "strengths": [
+     "50"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1012246387",
+     "0112258684"
+    ]
+   },
+   "Osart": {
+    "trade_ar": null,
+    "products": [
+     "Osart"
+    ],
+    "strengths": [
+     "100",
+     "50"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2512223040",
+     "2512223039"
+    ]
+   },
+   "Sartan": {
+    "trade_ar": null,
+    "products": [
+     "SARTAN 100 mg Film coated Tablets",
+     "SARTAN 50 mg Film coated Tablets"
+    ],
+    "strengths": [
+     "100",
+     "50"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2805257483",
+     "2905257496"
+    ]
+   },
+   "Sortiva": {
+    "trade_ar": null,
+    "products": [
+     "SORTIVA 50 MG FILM COATED TABLETS"
+    ],
+    "strengths": [
+     "50"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "203-212-04"
+    ]
+   },
+   "Sortiva Forte": {
+    "trade_ar": null,
+    "products": [
+     "SORTIVA FORTE 100MG F.C. TABLETS"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "215-212-07"
+    ]
+   },
+   "Stravis": {
+    "trade_ar": null,
+    "products": [
+     "STRAVIS 50MG FILM COATED TABLETS"
+    ],
+    "strengths": [
+     "50"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2705245352"
+    ]
+   }
+  },
+  "metformin": {
+   "Diafor XR": {
+    "trade_ar": null,
+    "products": [
+     "Diafor XR"
+    ],
+    "strengths": [
+     "1000",
+     "750",
+     "500"
+    ],
+    "forms": [
+     "Prolonged-release tablet"
+    ],
+    "register_numbers": [
+     "2011234518",
+     "2011234510",
+     "2011234508",
+     "2011234517",
+     "2011234511",
+     "2011234507"
+    ]
+   },
+   "Dialon": {
+    "trade_ar": null,
+    "products": [
+     "DIALON 1000MG F.C. TABLETS",
+     "DIALON 500 MG F.C TAB",
+     "DIALON 850MG F.C. TABLETS"
+    ],
+    "strengths": [
+     "1000",
+     "500",
+     "850"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1807222307",
+     "1310222729",
+     "1310222731"
+    ]
+   },
+   "Diaphage": {
+    "trade_ar": null,
+    "products": [
+     "DIAPHAGE 1 G SR TABLET"
+    ],
+    "strengths": [
+     "1000"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "45-271-19"
+    ]
+   },
+   "Formit": {
+    "trade_ar": null,
+    "products": [
+     "FORMIT 850 MG TABLETS",
+     "Formit"
+    ],
+    "strengths": [
+     "850",
+     "100"
+    ],
+    "forms": [
+     "Tablet",
+     "Oral solution"
+    ],
+    "register_numbers": [
+     "1611234489",
+     "0704269388"
+    ]
+   },
+   "Formit XR": {
+    "trade_ar": null,
+    "products": [
+     "FORMIT XR 750 MG TABLETS",
+     "Formit XR"
+    ],
+    "strengths": [
+     "750",
+     "500"
+    ],
+    "forms": [
+     "Extended-release tablet"
+    ],
+    "register_numbers": [
+     "1302233242",
+     "0206222128",
+     "1004221932",
+     "1104221936"
+    ]
+   },
+   "Glucare": {
+    "trade_ar": null,
+    "products": [
+     "GLUCARE 500MG TAB",
+     "GLUCARE 850 TAB.",
+     "Glucare 1000 mg XR Tablet"
+    ],
+    "strengths": [
+     "500",
+     "850",
+     "1000"
+    ],
+    "forms": [
+     "Film-coated tablet",
+     "Extended-release tablet"
+    ],
+    "register_numbers": [
+     "2504245216",
+     "2504245214",
+     "0908222454"
+    ]
+   },
+   "Glucare XR": {
+    "trade_ar": null,
+    "products": [
+     "GLUCARE XR 500 mg tablet",
+     "GLUCARE XR 750 mg tablet"
+    ],
+    "strengths": [
+     "500",
+     "750"
+    ],
+    "forms": [
+     "Extended-release tablet"
+    ],
+    "register_numbers": [
+     "2301221627",
+     "2301221626",
+     "2301221630",
+     "2301221628",
+     "2301221629"
+    ]
+   },
+   "Glucophage": {
+    "trade_ar": null,
+    "products": [
+     "GLUCOPHAGE 1 g tablet",
+     "GLUCOPHAGE 850 mg tablet",
+     "GLUCOPHAGE 500 mg tablet"
+    ],
+    "strengths": [
+     "1000",
+     "850",
+     "500"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2004269461",
+     "0710258338",
+     "0605269604"
+    ]
+   },
+   "Glucophage XR": {
+    "trade_ar": null,
+    "products": [
+     "GLUCOPHAGE XR 750MG TABLET",
+     "Glucophage XR"
+    ],
+    "strengths": [
+     "750",
+     "1000"
+    ],
+    "forms": [
+     "Prolonged-release tablet"
+    ],
+    "register_numbers": [
+     "3107257906",
+     "1010211109"
+    ]
+   },
+   "Gluraz XR": {
+    "trade_ar": null,
+    "products": [
+     "Gluraz XR"
+    ],
+    "strengths": [
+     "1000",
+     "750",
+     "500"
+    ],
+    "forms": [
+     "Prolonged-release tablet"
+    ],
+    "register_numbers": [
+     "2511258644",
+     "2511258643",
+     "2511258642"
+    ]
+   },
+   "Lodiab XR": {
+    "trade_ar": null,
+    "products": [
+     "Lodiab XR"
+    ],
+    "strengths": [
+     "1000",
+     "750"
+    ],
+    "forms": [
+     "Prolonged-release tablet"
+    ],
+    "register_numbers": [
+     "0603221813",
+     "0603221817",
+     "0603221814",
+     "0603221815",
+     "0603221816",
+     "1503221849"
+    ]
+   },
+   "Metfor": {
+    "trade_ar": null,
+    "products": [
+     "METFOR 850 MG TAB",
+     "METFOR 500"
+    ],
+    "strengths": [
+     "850",
+     "500"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1110211115",
+     "1110211114"
+    ]
+   },
+   "Metformin Hexal": {
+    "trade_ar": null,
+    "products": [
+     "METFORMIN HEXAL 1000 MG FILM COATED TABLETS"
+    ],
+    "strengths": [
+     "1000"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1105269661"
+    ]
+   },
+   "Omformin": {
+    "trade_ar": null,
+    "products": [
+     "OMFORMIN 500MG F.C. TABLETS"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2606257633"
+    ]
+   }
+  },
+  "naproxen": {
+   "Aleve": {
+    "trade_ar": null,
+    "products": [
+     "ALEVE 220 mg film-coated tablet"
+    ],
+    "strengths": [
+     "220"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1008222459"
+    ]
+   },
+   "Naprotex": {
+    "trade_ar": null,
+    "products": [
+     "NAPROTEX 500 mg tablet"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0912211460"
+    ]
+   },
+   "Naprox": {
+    "trade_ar": null,
+    "products": [
+     "NAPROX 250MG TAB"
+    ],
+    "strengths": [
+     "250"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1908260317"
+    ]
+   },
+   "Naprox D.s": {
+    "trade_ar": null,
+    "products": [
+     "NAPROX D.S 500MG TAB"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1908260318"
+    ]
+   },
+   "Proxen": {
+    "trade_ar": null,
+    "products": [
+     "PROXEN F.C. TAB 250MG",
+     "PROXEN F.C TAB 500MG"
+    ],
+    "strengths": [
+     "250",
+     "500"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0310246011",
+     "0310246010"
+    ]
+   }
+  },
+  "paracetamol": {
+   "Adol": {
+    "trade_ar": null,
+    "products": [
+     "ADOL 125 MG RECTAL SUPPOSITORIES",
+     "ADOL 250 MG RECTAL SUUPPOSITORIES",
+     "ADOL 500 MG RECTAL SUPPOSITORIES",
+     "ADOL 500MG CAPLET",
+     "ADOL DROPS 100MG-ML",
+     "ADOL SYRUP 120MG-5ML",
+     "ADOL",
+     "ADOL 500 MG CAPLET"
+    ],
+    "strengths": [
+     "125",
+     "250",
+     "500",
+     "100",
+     "24"
+    ],
+    "forms": [
+     "Suppository",
+     "Caplet",
+     "Drops",
+     "Syrup",
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1904221960",
+     "1007257737",
+     "2102221743",
+     "2711258669",
+     "1805269754",
+     "2603269305",
+     "308-186-21",
+     "307-186-21",
+     "0512246368",
+     "0512246367"
+    ]
+   },
+   "Cetal": {
+    "trade_ar": null,
+    "products": [
+     "Cetal",
+     "Cetal 500 mg"
+    ],
+    "strengths": [
+     "24",
+     "120",
+     "500"
+    ],
+    "forms": [
+     "Syrup",
+     "Suppository",
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0608257941",
+     "1608258031",
+     "1310260665"
+    ]
+   },
+   "Defadol": {
+    "trade_ar": null,
+    "products": [
+     "DEFADOL 160MG-5ML SUGAR FREE SYRUP"
+    ],
+    "strengths": [
+     "32"
+    ],
+    "forms": [
+     "Syrup"
+    ],
+    "register_numbers": [
+     "0401244669",
+     "0401244671"
+    ]
+   },
+   "Emidol": {
+    "trade_ar": null,
+    "products": [
+     "EMIDOL 120MG-5ML SUSPENSION",
+     "EMIDOL 500MG TABLET"
+    ],
+    "strengths": [
+     "24",
+     "500"
+    ],
+    "forms": [
+     "Suspension",
+     "Tablet"
+    ],
+    "register_numbers": [
+     "3010234403",
+     "2805257484"
+    ]
+   },
+   "Fevadol": {
+    "trade_ar": null,
+    "products": [
+     "FEVADOL 500MG TAB",
+     "FEVADOL 350MG SUPPOSITORY",
+     "FEVADOL 200MG SUPPOSITORY",
+     "FEVADOL 100MG SUPPOSITORY",
+     "FEVADOL SYRUP 160MG-5ML SUGAR FREE",
+     "Fevadol"
+    ],
+    "strengths": [
+     "500",
+     "350",
+     "200",
+     "100",
+     "32"
+    ],
+    "forms": [
+     "Tablet",
+     "Suppository",
+     "Syrup"
+    ],
+    "register_numbers": [
+     "1706257567",
+     "2307257838",
+     "2307257827",
+     "2307257831",
+     "1210211139",
+     "110-212-00",
+     "1609260525"
+    ]
+   },
+   "Fevadol Sf": {
+    "trade_ar": null,
+    "products": [
+     "FEVADOL SF 120MG\\5ML SYRUP"
+    ],
+    "strengths": [
+     "24"
+    ],
+    "forms": [
+     "Syrup"
+    ],
+    "register_numbers": [
+     "156-212-02"
+    ]
+   },
+   "Omol": {
+    "trade_ar": null,
+    "products": [
+     "OMOL 120MG\\5ML SYRUP",
+     "OMOL 500MG TABLET",
+     "Omol"
+    ],
+    "strengths": [
+     "24",
+     "500"
+    ],
+    "forms": [
+     "Syrup",
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0801256546",
+     "0805257358",
+     "1802244931"
+    ]
+   },
+   "Panadol": {
+    "trade_ar": null,
+    "products": [
+     "PANADOL 500 mg film-coated tablet"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2209260577"
+    ]
+   },
+   "Panadol Advance": {
+    "trade_ar": null,
+    "products": [
+     "PANADOL ADVANCE 500MG FILM COATED TABLET"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0211260783"
+    ]
+   },
+   "Panadol Baby & Infant": {
+    "trade_ar": null,
+    "products": [
+     "PANADOL BABY & INFANT SUSP 120MG-5ML"
+    ],
+    "strengths": [
+     "24"
+    ],
+    "forms": [
+     "Oral suspension"
+    ],
+    "register_numbers": [
+     "0602221678"
+    ]
+   },
+   "Panadol Extend": {
+    "trade_ar": null,
+    "products": [
+     "PANADOL EXTEND 665MG F.C. TABLETS"
+    ],
+    "strengths": [
+     "665"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2207257788"
+    ]
+   },
+   "Panadol Soluble": {
+    "trade_ar": null,
+    "products": [
+     "PANADOL SOLUBLE 500MG TAB"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "3006222293"
+    ]
+   },
+   "Panadrex": {
+    "trade_ar": null,
+    "products": [
+     "PANADREX 500 MG TAB",
+     "Panadrex"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "2511246335",
+     "2511246333",
+     "0810246018"
+    ]
+   },
+   "Panadrex Baby And Infant": {
+    "trade_ar": null,
+    "products": [
+     "Panadrex baby and infant"
+    ],
+    "strengths": [
+     "24"
+    ],
+    "forms": [
+     "Syrup"
+    ],
+    "register_numbers": [
+     "2811246350",
+     "2811246352"
+    ]
+   },
+   "Panamol": {
+    "trade_ar": null,
+    "products": [
+     "Panamol"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Intravenous infusion"
+    ],
+    "register_numbers": [
+     "2012211486"
+    ]
+   },
+   "Panda": {
+    "trade_ar": null,
+    "products": [
+     "PANDA 500MG CAPLET"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Caplet"
+    ],
+    "register_numbers": [
+     "0603245023"
+    ]
+   },
+   "Panda Advance": {
+    "trade_ar": null,
+    "products": [
+     "Panda Advance"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0404233466"
+    ]
+   },
+   "Paracetamol B.braun": {
+    "trade_ar": null,
+    "products": [
+     "PARACETAMOL B.Braun 10 mg/ml solution for infusion"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "2602256939",
+     "2602256941",
+     "2602256940"
+    ]
+   },
+   "Paracetamol Baxter": {
+    "trade_ar": null,
+    "products": [
+     "Paracetamol Baxter"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "2903269313"
+    ]
+   },
+   "Paracetamol Kabi": {
+    "trade_ar": null,
+    "products": [
+     "Paracetamol Kabi"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "11-174-20"
+    ]
+   },
+   "Paracetamol Medis": {
+    "trade_ar": null,
+    "products": [
+     "Paracetamol Medis"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "1206233787"
+    ]
+   },
+   "Paracetamol Pharco B": {
+    "trade_ar": null,
+    "products": [
+     "PARACETAMOL PHARCO B 1% VIAL"
+    ],
+    "strengths": [
+     "1"
+    ],
+    "forms": [
+     "Solution"
+    ],
+    "register_numbers": [
+     "2602256944"
+    ]
+   },
+   "Paracetol": {
+    "trade_ar": null,
+    "products": [
+     "PARACETOL 10 mg/ml intravenous infusion"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "1509211057"
+    ]
+   },
+   "Paraconica": {
+    "trade_ar": null,
+    "products": [
+     "PARACONICA 10 MG/ML SOLUTION FOR INFUSION"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "2602244983"
+    ]
+   },
+   "Pediamol": {
+    "trade_ar": null,
+    "products": [
+     "PEDIAMOL 100MG-ML ORAL DROPS"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Oral drops, solution"
+    ],
+    "register_numbers": [
+     "0405269592"
+    ]
+   },
+   "Riagesic": {
+    "trade_ar": null,
+    "products": [
+     "RIAGESIC"
+    ],
+    "strengths": [
+     "100"
+    ],
+    "forms": [
+     "Oral drops, solution"
+    ],
+    "register_numbers": [
+     "1901256679"
+    ]
+   },
+   "Tylenol Forte": {
+    "trade_ar": null,
+    "products": [
+     "TYLENOL FORTE TAB 500MG"
+    ],
+    "strengths": [
+     "500"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "25-51-86"
+    ]
+   },
+   "Tylenol Supp": {
+    "trade_ar": null,
+    "products": [
+     "TYLENOL SUPP 350 MG",
+     "TYLENOL SUPP 200 MG",
+     "TYLENOL SUPP 100 MG"
+    ],
+    "strengths": [
+     "350",
+     "200",
+     "100"
+    ],
+    "forms": [
+     "Suppository"
+    ],
+    "register_numbers": [
+     "13-51-80",
+     "12-51-80",
+     "11-51-80"
+    ]
+   },
+   "Vitopeine Iv": {
+    "trade_ar": null,
+    "products": [
+     "VITOPEINE IV"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "0901256574"
+    ]
+   },
+   "Vonal": {
+    "trade_ar": null,
+    "products": [
+     "VONAL 10MG ML SOLUTION FOR INFUSION"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Solution for infusion"
+    ],
+    "register_numbers": [
+     "2705257469"
+    ]
+   }
+  },
+  "potassium_chloride": {
+   "Potassium Chloride": {
+    "trade_ar": null,
+    "products": [
+     "POTASSIUM CHLORIDE 7.5% AMP",
+     "POTASSIUM CHLORIDE",
+     "Potassium Chloride"
+    ],
+    "strengths": [
+     "7.5",
+     "15",
+     "10"
+    ],
+    "forms": [
+     "Solution for haemodialysis",
+     "Intravenous infusion",
+     "Oral solution"
+    ],
+    "register_numbers": [
+     "147-149-98",
+     "137-149-97",
+     "146-149-98",
+     "0809211022",
+     "2406269989"
+    ]
+   },
+   "Potassium Chloride Extended Release": {
+    "trade_ar": null,
+    "products": [
+     "Potassium Chloride Extended-Release Tablets USP"
+    ],
+    "strengths": [
+     "600"
+    ],
+    "forms": [
+     "Modified-release film-coated tablet"
+    ],
+    "register_numbers": [
+     "2708245835"
+    ]
+   },
+   "Potassium Chloride Strides": {
+    "trade_ar": null,
+    "products": [
+     "Potassium Chloride Strides"
+    ],
+    "strengths": [
+     "600"
+    ],
+    "forms": [
+     "Prolonged-release tablet"
+    ],
+    "register_numbers": [
+     "2506269992"
+    ]
+   }
+  },
+  "ramipril": {
+   "Angiram": {
+    "trade_ar": null,
+    "products": [
+     "ANGIRAM"
+    ],
+    "strengths": [
+     "10",
+     "5"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1804200053",
+     "1804200054"
+    ]
+   },
+   "Ramipril Sandoz": {
+    "trade_ar": null,
+    "products": [
+     "RAMIPRIL SANDOZ 5MG TABLET",
+     "RAMIPRIL SANDOZ 2.5MG TABLET",
+     "RAMIPRIL SANDOZ 10MG TABLET"
+    ],
+    "strengths": [
+     "5",
+     "2.5",
+     "10"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1105269659",
+     "19-349-11",
+     "1105269663"
+    ]
+   }
+  },
+  "rosuvastatin": {
+   "Creschol": {
+    "trade_ar": null,
+    "products": [
+     "CRESCHOL 5 mg film-coated tablet",
+     "CRESCHOL 10 mg film-coated tablet",
+     "CRESCHOL 20 mg film-coated tablet"
+    ],
+    "strengths": [
+     "5",
+     "10",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2905222083",
+     "2905222081",
+     "2905222082"
+    ]
+   },
+   "Crestor": {
+    "trade_ar": null,
+    "products": [
+     "CRESTOR 20 MG FILM COATED TABLETS",
+     "CRESTOR 10 MG FILM COATED TABLETS"
+    ],
+    "strengths": [
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1506233820",
+     "1506233818"
+    ]
+   },
+   "Crevast": {
+    "trade_ar": null,
+    "products": [
+     "CREVAST 5 mg film-coated tablet",
+     "CREVAST 10 mg film-coated tablet",
+     "CREVAST 20 mg film-coated tablet",
+     "CREVAST 40 mg film-coated tablet"
+    ],
+    "strengths": [
+     "5",
+     "10",
+     "20",
+     "40"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0103221772",
+     "0103221775",
+     "0103221773",
+     "0103221774"
+    ]
+   },
+   "Docrosa": {
+    "trade_ar": null,
+    "products": [
+     "Docrosa"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "40",
+     "5"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0407245475",
+     "0407245476",
+     "0407245477",
+     "0407245478"
+    ]
+   },
+   "Emiros": {
+    "trade_ar": null,
+    "products": [
+     "Emiros"
+    ],
+    "strengths": [
+     "5",
+     "40",
+     "10",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0109260422",
+     "0109260423",
+     "0109260424",
+     "1811260891"
+    ]
+   },
+   "Ivarin": {
+    "trade_ar": null,
+    "products": [
+     "IVARIN 5MG FILM COATED TABLET",
+     "IVARIN 40MG FILM COATED TABLET",
+     "IVARIN 20MG FILM COATED TABLET",
+     "IVARIN 10MG FILM COATED TABLET"
+    ],
+    "strengths": [
+     "5",
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2201256730",
+     "2201256726",
+     "2201256729",
+     "2201256727"
+    ]
+   },
+   "Kolitarda": {
+    "trade_ar": null,
+    "products": [
+     "Kolitarda"
+    ],
+    "strengths": [
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2307233908",
+     "2307233909"
+    ]
+   },
+   "Rastor": {
+    "trade_ar": null,
+    "products": [
+     "Rastor"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10",
+     "5"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2604221986",
+     "2604221984",
+     "2604221985",
+     "2604221987"
+    ]
+   },
+   "Resova": {
+    "trade_ar": null,
+    "products": [
+     "RESOVA 20MG FILM COATED TABLETS",
+     "RESOVA 10MG FILM COATED TABLETS"
+    ],
+    "strengths": [
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0501221566",
+     "0501221559"
+    ]
+   },
+   "Roqalb": {
+    "trade_ar": null,
+    "products": [
+     "Roqalb"
+    ],
+    "strengths": [
+     "10",
+     "5",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0709258180",
+     "0709258181",
+     "1304269425"
+    ]
+   },
+   "Rosa": {
+    "trade_ar": null,
+    "products": [
+     "ROSA"
+    ],
+    "strengths": [
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0802244890",
+     "1102244897"
+    ]
+   },
+   "Rosalus": {
+    "trade_ar": null,
+    "products": [
+     "Rosalus 20mg Film coated Tablets",
+     "Rosalus 10 mg Film Coated Tablets",
+     "Rosalus 5 mg Film Coated Tablets"
+    ],
+    "strengths": [
+     "20",
+     "10",
+     "5"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0607210851",
+     "0607210850",
+     "0310211092"
+    ]
+   },
+   "Rosgan": {
+    "trade_ar": null,
+    "products": [
+     "Rosgan"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0812222995",
+     "0812222997",
+     "2203233401"
+    ]
+   },
+   "Rost": {
+    "trade_ar": null,
+    "products": [
+     "ROST"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "40"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1609260522",
+     "1609260523",
+     "1609260521"
+    ]
+   },
+   "Rosuvas": {
+    "trade_ar": null,
+    "products": [
+     "ROSUVAS 10 MG FILM COATED TABLET",
+     "ROSUVAS 20 MG FILM COATED TABLET"
+    ],
+    "strengths": [
+     "10",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1408245765",
+     "1408245766"
+    ]
+   },
+   "Rosvacor": {
+    "trade_ar": null,
+    "products": [
+     "ROSVACOR"
+    ],
+    "strengths": [
+     "5",
+     "10",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2901269040",
+     "2901269041",
+     "2901269039"
+    ]
+   },
+   "Roswera": {
+    "trade_ar": null,
+    "products": [
+     "Roswera"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "5"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1501268925",
+     "1501268926",
+     "1501268927"
+    ]
+   },
+   "Rovasta": {
+    "trade_ar": null,
+    "products": [
+     "ROVASTA"
+    ],
+    "strengths": [
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1109258208"
+    ]
+   },
+   "Rovastin": {
+    "trade_ar": null,
+    "products": [
+     "ROVASTIN"
+    ],
+    "strengths": [
+     "5",
+     "10",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "H0000003060",
+     "H0000003064",
+     "H0000003067"
+    ]
+   },
+   "Roxardio": {
+    "trade_ar": null,
+    "products": [
+     "ROXARDIO 20MG F.C.TABLET",
+     "ROXARDIO 10MG F.C.TABLET"
+    ],
+    "strengths": [
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1112246405",
+     "1112246404"
+    ]
+   },
+   "Roxytor": {
+    "trade_ar": null,
+    "products": [
+     "Roxytor 5mg",
+     "Roxytor 10mg",
+     "Roxytor 20mg",
+     "Roxytor 40mg"
+    ],
+    "strengths": [
+     "5",
+     "10",
+     "20",
+     "40"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1509260511",
+     "1509260508",
+     "1509260509",
+     "1509260510"
+    ]
+   },
+   "Rozavi": {
+    "trade_ar": null,
+    "products": [
+     "ROZAVI 10 mg film-coated tablet",
+     "ROZAVI 20 mg film-coated tablet"
+    ],
+    "strengths": [
+     "10",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2906222289",
+     "2906222288"
+    ]
+   },
+   "Rozitta": {
+    "trade_ar": null,
+    "products": [
+     "Rozitta"
+    ],
+    "strengths": [
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2402210548",
+     "2402210549"
+    ]
+   },
+   "Scolta": {
+    "trade_ar": null,
+    "products": [
+     "SCOLTA 10MG F.C TABLETS",
+     "SCOLTA 20MG F.C TABLETS",
+     "SCOLTA 40MG F.C TABLETS"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "40"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1501268921",
+     "1501268924",
+     "1501268922"
+    ]
+   },
+   "Serova": {
+    "trade_ar": null,
+    "products": [
+     "Serova"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "40"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2303221880",
+     "2303221879",
+     "2303221881"
+    ]
+   },
+   "Suva": {
+    "trade_ar": null,
+    "products": [
+     "Suva"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10",
+     "5"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0712222989",
+     "0712222987",
+     "0712222988",
+     "0712222992"
+    ]
+   },
+   "Vertex": {
+    "trade_ar": null,
+    "products": [
+     "VERTEX"
+    ],
+    "strengths": [
+     "10",
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0205200070",
+     "0205200071"
+    ]
+   },
+   "Vironta": {
+    "trade_ar": null,
+    "products": [
+     "VIRONTA"
+    ],
+    "strengths": [
+     "40",
+     "10",
+     "20",
+     "5"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1205200078",
+     "1205200081",
+     "1205200082",
+     "2508200133"
+    ]
+   },
+   "Zyrosa": {
+    "trade_ar": null,
+    "products": [
+     "ZYROSA 10MG F.C.TABLET",
+     "ZYROSA 20MG F.C.TABLET"
+    ],
+    "strengths": [
+     "10",
+     "20"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "2001256686",
+     "2001256687"
+    ]
+   }
+  },
+  "simvastatin": {
+   "Simcor": {
+    "trade_ar": null,
+    "products": [
+     "SIMCOR 20 MG F-C TABLETS",
+     "SIMCOR 10 MG F-C TABLETS"
+    ],
+    "strengths": [
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "36-399-08",
+     "1203269266"
+    ]
+   },
+   "Simva": {
+    "trade_ar": null,
+    "products": [
+     "SIMVA 40 MG COATED TABLET",
+     "SIMVA 20 MG COATED TABLET",
+     "SIMVA 10 MG COATED TABLET"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2901256778",
+     "2901256777",
+     "2901256776"
+    ]
+   },
+   "Simvagen": {
+    "trade_ar": null,
+    "products": [
+     "SIMVAGEN 40 mg film-coated tablet",
+     "SIMVAGEN 20 mg film-coated tablet",
+     "SIMVAGEN 10 mg film-coated tablet"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2402269169",
+     "2402269171",
+     "2402269172"
+    ]
+   },
+   "Vasta": {
+    "trade_ar": null,
+    "products": [
+     "VASTA 40MG F.C. TABLETS",
+     "VASTA 20MG F.C TAB",
+     "VASTA 10MG F.C TAB"
+    ],
+    "strengths": [
+     "40",
+     "20",
+     "10"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2807257871",
+     "2307233917",
+     "0408222404"
+    ]
+   },
+   "Viscor": {
+    "trade_ar": null,
+    "products": [
+     "VISCOR 20MG F.C. TABLETS"
+    ],
+    "strengths": [
+     "20"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1011258560"
+    ]
+   },
+   "Zocor": {
+    "trade_ar": null,
+    "products": [
+     "ZOCOR 10MG TAB",
+     "ZOCOR 20MG TAB",
+     "ZOCOR 40MG TAB"
+    ],
+    "strengths": [
+     "10",
+     "20",
+     "40"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0302210492",
+     "0302210489",
+     "0302210490"
+    ]
+   }
+  },
+  "spironolactone": {
+   "Aldactone": {
+    "trade_ar": null,
+    "products": [
+     "ALDACTONE TAB"
+    ],
+    "strengths": [
+     "100",
+     "25"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1812246449",
+     "0105245234"
+    ]
+   },
+   "Noractone": {
+    "trade_ar": null,
+    "products": [
+     "NORACTONE"
+    ],
+    "strengths": [
+     "25"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0907245514",
+     "0511260801"
+    ]
+   },
+   "Spironolactone Amarox": {
+    "trade_ar": null,
+    "products": [
+     "Spironolactone Amarox"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Oral suspension"
+    ],
+    "register_numbers": [
+     "0712258747"
+    ]
+   },
+   "Spironolactone Qo": {
+    "trade_ar": null,
+    "products": [
+     "Spironolactone QO"
+    ],
+    "strengths": [
+     "25"
+    ],
+    "forms": [
+     "Oral solution"
+    ],
+    "register_numbers": [
+     "%201805269757"
+    ]
+   }
+  },
+  "telmisartan": {
+   "Micardis": {
+    "trade_ar": null,
+    "products": [
+     "MICARDIS 80 MG TAB",
+     "MICARDIS 40 MG TAB"
+    ],
+    "strengths": [
+     "80",
+     "40"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1707245589",
+     "1707245590"
+    ]
+   },
+   "Nizortan": {
+    "trade_ar": null,
+    "products": [
+     "NIZORTAN 40 mg Tablet",
+     "NIZORTAN 80 mg Tablet"
+    ],
+    "strengths": [
+     "40",
+     "80"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "2307233918",
+     "2307233912"
+    ]
+   },
+   "Ozevlor": {
+    "trade_ar": null,
+    "products": [
+     "Ozevlor"
+    ],
+    "strengths": [
+     "80",
+     "40"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "%201805269759",
+     "%201805269760"
+    ]
+   },
+   "Telfocus": {
+    "trade_ar": null,
+    "products": [
+     "Telfocus"
+    ],
+    "strengths": [
+     "80",
+     "40"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0505210717",
+     "0505210718"
+    ]
+   }
+  },
+  "valsartan": {
+   "Anginet": {
+    "trade_ar": null,
+    "products": [
+     "ANGINET 160 MG FILM COATED TABLETS",
+     "ANGINET 80 MG FILM COATED TABLETS"
+    ],
+    "strengths": [
+     "160",
+     "80"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0509234129",
+     "0509234128"
+    ]
+   },
+   "Arbaval": {
+    "trade_ar": null,
+    "products": [
+     "ARBAVAL 320 mg film-coated tablet",
+     "ARBAVAL 160 mg film-coated tablet",
+     "ARBAVAL 80 mg film-coated tablet",
+     "ARBAVAL 40 mg film-coated tablet"
+    ],
+    "strengths": [
+     "320",
+     "160",
+     "80",
+     "40"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1901233123",
+     "1901233120",
+     "1901233121",
+     "1901233122"
+    ]
+   },
+   "Arbiten": {
+    "trade_ar": null,
+    "products": [
+     "ARBITEN 80MG FILM COATED TABLETS",
+     "ARBITEN 160MG FILM COATED TABLETS"
+    ],
+    "strengths": [
+     "80",
+     "160"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1301256600",
+     "1102256878"
+    ]
+   },
+   "Avysk": {
+    "trade_ar": null,
+    "products": [
+     "Avysk"
+    ],
+    "strengths": [
+     "160",
+     "80"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "2002244953",
+     "2002244954"
+    ]
+   },
+   "Cinfaval": {
+    "trade_ar": null,
+    "products": [
+     "CINFAVAL 80 mg Film-coated Tablet",
+     "CINFAVAL 160 mg Film-coated Tablet",
+     "CINFAVAL 320 mg Film-coated Tablet"
+    ],
+    "strengths": [
+     "80",
+     "160",
+     "320"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "9-5015-17",
+     "10-5015-17",
+     "11-5015-17"
+    ]
+   },
+   "Diostar": {
+    "trade_ar": null,
+    "products": [
+     "DIOSTAR 80 mg film-coated tablet",
+     "DIOSTAR 160 mg film-coated tablet"
+    ],
+    "strengths": [
+     "80",
+     "160"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0102210484",
+     "0102210485"
+    ]
+   },
+   "Diovan": {
+    "trade_ar": null,
+    "products": [
+     "DIOVAN 80MG TAB",
+     "DIOVAN 40MG F.C. TABLETS",
+     "DIOVAN 160MGTAB",
+     "DIOVAN 320MG F.C. TABLETS"
+    ],
+    "strengths": [
+     "80",
+     "40",
+     "160",
+     "320"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1408222484",
+     "1408222485",
+     "1408222486",
+     "1408222482"
+    ]
+   },
+   "Tabuvan": {
+    "trade_ar": null,
+    "products": [
+     "TABUVAN 160 MG FILM COATED TABLET",
+     "TABUVAN 320 MG FILM COATED TABLET",
+     "TABUVAN 40 MG FILM COATED TABLET",
+     "TABUVAN 80 MG FILM COATED TABLET"
+    ],
+    "strengths": [
+     "160",
+     "320",
+     "40",
+     "80"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "1501256637",
+     "1501256650",
+     "1501256647",
+     "1501256658"
+    ]
+   },
+   "Valista": {
+    "trade_ar": null,
+    "products": [
+     "VALISTA 320 mg film-coated tablet",
+     "VALISTA 160 mg film-coated tablet",
+     "VALISTA 80 mg film-coated tablet"
+    ],
+    "strengths": [
+     "320",
+     "160",
+     "80"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "3003269319",
+     "3003269320",
+     "3003269321"
+    ]
+   },
+   "Vapress": {
+    "trade_ar": null,
+    "products": [
+     "Vapress"
+    ],
+    "strengths": [
+     "80",
+     "160"
+    ],
+    "forms": [
+     "Film-coated tablet"
+    ],
+    "register_numbers": [
+     "0209211006",
+     "0509211010"
+    ]
+   }
+  },
+  "warfarin": {
+   "Coufatex": {
+    "trade_ar": null,
+    "products": [
+     "COUFATEX 1 mg Tablet",
+     "COUFATEX 2 mg Tablet",
+     "COUFATEX 5 mg Tablet",
+     "Coufatex"
+    ],
+    "strengths": [
+     "1",
+     "2",
+     "5",
+     "2.5",
+     "3",
+     "4",
+     "10"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "0211234420",
+     "0211234419",
+     "0211234421",
+     "2807210887",
+     "1606210795",
+     "1606210797",
+     "1606210796"
+    ]
+   },
+   "Solfarin": {
+    "trade_ar": null,
+    "products": [
+     "Solfarin"
+    ],
+    "strengths": [
+     "1"
+    ],
+    "forms": [
+     "Oral suspension"
+    ],
+    "register_numbers": [
+     "1302244913"
+    ]
+   },
+   "Warfarin Macleods": {
+    "trade_ar": null,
+    "products": [
+     "Warfarin Macleods"
+    ],
+    "strengths": [
+     "5"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "2404245203"
+    ]
+   },
+   "Warfarin Qo": {
+    "trade_ar": null,
+    "products": [
+     "Warfarin QO"
+    ],
+    "strengths": [
+     "1",
+     "2",
+     "2.5",
+     "3",
+     "5",
+     "10"
+    ],
+    "forms": [
+     "Tablet"
+    ],
+    "register_numbers": [
+     "1811246247",
+     "1811246246",
+     "1811246242",
+     "1811246244",
+     "1811246243",
+     "1811246245"
+    ]
+   }
+  }
+ }
+}

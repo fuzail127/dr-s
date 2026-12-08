@@ -41,7 +41,7 @@ uv run drs-web                 # web UI at http://localhost:8000 (shares var/sta
 uv run drs import <dir>        # Synthea FHIR R4 bundles -> data/patients/ (synthetic only)
 uv run drs try <patient> [med] # list a patient's medicines, or send a request and print the packet
 uv run drs refdata fetch       # RxNorm + openFDA/DailyMed labels -> sources/ (needs network)
-uv run drs refdata sfda <file> # SFDA registered-drug list (.xlsx/.csv) -> sources/sfda_brands.json
+uv run drs refdata sfda [file] # Saudi brands from the SFDA Drugs List page (or a .xlsx/.csv) -> sources/
 uv run drs refdata show [drug] # what the snapshots hold
 ```
 

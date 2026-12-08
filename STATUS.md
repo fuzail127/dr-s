@@ -8,7 +8,7 @@
 | **Phase** | **1: Working prototype.** The web UI (patient app and physician inbox), the MCP server, the terminal demo and the Synthea import all work end to end. The web UI has its stage design (D-23). |
 | **Deadline** | **2026-12-10** (4 days from 2026-12-06). Still to confirm: time, timezone, rubric and demo format (O-1) |
 | **Demo readiness** | 5 of 5 scenarios run end to end in the web UI (`uv run drs-web`), the terminal and MCP. Checked in a browser on 2026-12-06: S3 typed live in Arabic, S5 refused without an acknowledgement, then approved with one. |
-| **Tests** | 103 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
+| **Tests** | 105 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
 | **Repo** | Private GitHub repo `fuzail127/dr-s`, branch `main` |
 
 ## 1. At a glance
@@ -27,7 +27,7 @@
 | Web UI (`drs-web`) | **Works, designed (D-23)** | Patient app (choose a medicine, the request type, red-flag symptoms first, follow-up questions, free text, other and stopped medicines; Arabic right to left) and physician inbox (alerts, packets sorted critical first, queues, decisions). Scenario buttons and a reset on the home page. No login: local demo only |
 | Free-text understanding by a language model | Not started | For now the MCP client (Claude) does the conversation |
 | Synthea import (`drs import`) | **Works** | 143 patients generated (seed 42, ages 45–85, clock 2026-12-06), 88 imported (23 deceased, 32 with no known medicine). 388 requests over every imported medicine ran with 0 errors. Java and Synthea live in `../tools/`, outside the repo |
-| Reference data (`drs refdata`, `sources/`) | **Works; SFDA list still to load** | RxNorm for 26/26 drugs; US labels for 25/26 (gliclazide has no US label, so it shows "no label on file"). Human insulin uses the Humulin label (brand preference avoids the inhaled Afrezza label). SFDA brands waiting on the file (O-12) |
+| Reference data (`drs refdata`, `sources/`) | **Works, all three sources loaded** | RxNorm 26/26; US labels 25/26 (gliclazide not US-marketed: "no label on file"); Saudi brands 22/26 from the SFDA Drugs List page. Benazepril, quinapril, lovastatin and pravastatin have no single-ingredient product registered in KSA (they come from US Synthea data). The SFDA page has no Arabic trade names, so `trade_ar` is empty |
 | Pitch | **Drafted, with sourced evidence** | `docs/pitch.md` (12 references, 2026-12-08) |
 | IP notes | **Drafted** | `docs/ip-notes.md` (not legal advice) |
 | Backup video | Not started | |
@@ -113,7 +113,7 @@ Status values: **agreed** (both leads OK'd it) · **proposed** (waiting on the o
 | O-8 | ~~Pill images (licensed) or generic icons?~~ Generic glyphs drawn in code for now (D-23). Revisit only if a pharmacy image licence turns up | both | FR-1.1 UI |
 | O-9 | **IP:** a founders' agreement; reading the competition's IP terms; deciding whether to seek a priority filing *before* the demo (docs/ip-notes.md) | both | the public demo |
 | O-10 | Arabic review of `rules/messages.yaml` and the Arabic red-flag terms | clinical lead | the demo |
-| O-12 | ~~Network access~~ (allowed 2026-12-08; fetched). Still open: download the SFDA registered-drug list and run `uv run drs refdata sfda <file>`; review `rules/symptom_terms.yaml` | clinical lead | label evidence and Saudi brands in the demo |
+| O-12 | ~~Network access and SFDA data~~ (done 2026-12-08). Still open: review `rules/symptom_terms.yaml`; decide whether to drop or keep benazepril, quinapril, lovastatin and pravastatin (not registered in KSA) | clinical lead | clinical lead | label evidence and Saudi brands in the demo |
 | O-11 | ~~Synthea~~: done 2026-12-06. Temurin JRE 21 and the Synthea jar (checksums verified) are in `../tools/`. Still open: medicines Synthea gives often but we have no rules for (metoprolol 37 patients, nitroglycerin 36, clopidogrel 36, hydrochlorothiazide 26, aspirin 8). Clopidogrel or aspirin with warfarin is a bleeding risk worth a rule | clinical lead | wider rule coverage |
 
 ## 5. Next steps (in order)
@@ -172,6 +172,10 @@ Deadline 2026-12-10. Suggested days:
   - Fetched RxNorm (26/26) and openFDA/DailyMed labels (25/26; gliclazide not US-marketed) into `sources/`.
   - Label search now tries a drug's `label_name` (new optional field in `rules/drugs.yaml`) and RxNorm ingredients, and prefers our listed brands, so human insulin uses Humulin, not the inhaled Afrezza label.
   - Bruising now also matches label "bleeding"/"hemorrhage" (warfarin's section otherwise reported it "not found").
+- **2026-12-08 (4)**:
+  - SFDA removed the Excel download, so `drs refdata sfda` (no file) now reads the public Drugs List page (sfda.gov.sa/en/drugs-list) with one scientific-name search per drug (`src/drs/refdata/sfda_web.py`). It reads the public page only, not the keyed web service behind it. A downloaded .xlsx/.csv still works.
+  - Brand names are cut from trade names ("METFOR 850 MG TAB" -> Metfor); combinations and IV solutions are left out. Packets show the brands listed in `rules/drugs.yaml` first, then those with the most registered products.
+  - 105 tests; safety gate 54 of 54.
 
 - **2026-12-06 (6)**:
   - Hosting setup (D-24): `Dockerfile`, `render.yaml`, an optional shared password (`src/drs/web/access.py`, off unless `DRS_DEMO_PASSWORD` is set), `/healthz`, and `DRS_HOST`/`PORT` support in `drs-web`.

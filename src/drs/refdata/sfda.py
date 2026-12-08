@@ -60,28 +60,54 @@ def ingredient_of(scientific: str, ingredients: dict[str, str]) -> str | None:
     return None
 
 
-def parse(path: Path, ingredients: dict[str, str]) -> dict:
-    """ingredients: lower-case ingredient name -> drug id (from drugs.yaml and RxNorm)."""
+_FORM_WORDS = {"TAB", "TABS", "TABLET", "TABLETS", "F.C.", "F.C", "FC", "FILM", "COATED", "CAP", "CAPS", "CAPSULE",
+               "CAPSULES", "SYRUP", "SYR", "INJ", "INJECTION", "SOLUTION", "SOL", "SUSP", "SUSPENSION", "CREAM", "GEL",
+               "MG", "MCG", "ML", "IU", "U", "VIAL", "PEN", "SACHET", "SACHETS", "DROPS", "ORAL", "POWDER", "FOR",
+               "EFFERVESCENT", "CHEWABLE", "PREFILLED", "CARTRIDGE", "UNITS", "SOLOSTAR", "KWIKPEN", "FLEXPEN"}
+_KEEP_UPPER = {"XR", "SR", "MR", "ER", "XL", "CR", "LA", "HCT", "OD", "ODT"}
+
+
+def brand_of(trade: str) -> str:
+    """'METFOR 850 MG TAB' -> 'Metfor'; 'GLUCOPHAGE XR 500MG' -> 'Glucophage XR'. Falls back to the full name."""
+    words = []
+    for w in trade.replace("-", " ").split():
+        u = w.upper().strip(",.()*")
+        if not u or any(ch.isdigit() for ch in u) or u in _FORM_WORDS or "%" in u:
+            break
+        words.append(u if u in _KEEP_UPPER else u.capitalize())
+    return " ".join(words) or trade.strip()
+
+
+def records_from_file(path: Path) -> list[dict]:
     rows = _rows(path)
     start, c = _columns(rows)
     cell = lambda row, key: row[c[key]] if c[key] is not None and c[key] < len(row) else ""  # noqa: E731
+    return [{"scientific": cell(r, "scientific"), "trade": cell(r, "trade"), "trade_ar": cell(r, "trade_ar"),
+             "strength": " ".join(x for x in (cell(r, "strength"), cell(r, "unit")) if x), "form": cell(r, "form"),
+             "register": cell(r, "register"), "status": cell(r, "status"), "price": ""} for r in rows[start + 1:]]
+
+
+def summarise(records: list[dict], ingredients: dict[str, str], source: str) -> dict:
+    """Group single-ingredient products by drug and brand. ingredients: lower-case name -> drug id."""
     out: dict[str, dict[str, dict]] = {}
     skipped = 0
-    for row in rows[start + 1:]:
-        status = cell(row, "status").lower()
-        if any(w in status for w in ("cancel", "withdraw", "suspend", "expired")):
+    for rec in records:
+        if any(w in rec.get("status", "").lower() for w in ("cancel", "withdraw", "suspend", "expired")):
             skipped += 1
             continue
-        drug_id = ingredient_of(cell(row, "scientific"), ingredients)
-        trade = cell(row, "trade")
-        if drug_id is None or not trade:
-            continue
-        entry = out.setdefault(drug_id, {}).setdefault(trade.title() if trade.isupper() else trade, {
-            "trade_ar": cell(row, "trade_ar") or None, "strengths": [], "forms": [], "register_numbers": []})
-        strength = " ".join(x for x in (cell(row, "strength"), cell(row, "unit")) if x)
-        for key, val in (("strengths", strength), ("forms", cell(row, "form")), ("register_numbers", cell(row, "register"))):
+        drug_id = ingredient_of(rec["scientific"], ingredients)
+        if drug_id is None or not rec["trade"] or rec["trade"].strip()[:1].isdigit():
+            continue  # e.g. "15% W/V POTASSIUM CHLORIDE FOR INJ.": an IV solution, not a brand
+        entry = out.setdefault(drug_id, {}).setdefault(brand_of(rec["trade"]), {
+            "trade_ar": rec.get("trade_ar") or None, "products": [], "strengths": [], "forms": [], "register_numbers": []})
+        for key, val in (("products", rec["trade"]), ("strengths", rec["strength"]), ("forms", rec["form"]),
+                         ("register_numbers", rec["register"])):
             if val and val not in entry[key]:
                 entry[key].append(val)
-    return {"retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "source": f"SFDA registered drug list ({path.name})", "inactive_rows_skipped": skipped,
+    return {"retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": source,
+            "inactive_rows_skipped": skipped,
             "drugs": {k: dict(sorted(v.items())) for k, v in sorted(out.items())}}
+
+
+def parse(path: Path, ingredients: dict[str, str]) -> dict:
+    return summarise(records_from_file(path), ingredients, f"SFDA registered drug list ({path.name})")
