@@ -17,6 +17,51 @@ Before the demo, ask (or estimate with the clinical lead):
 
 The hospital's own numbers persuade far better than anything we bring.
 
+## Published evidence (O-5)
+
+Every figure below was checked against the source on 2026-12-08. Most discrepancy studies are from **hospital admission and discharge**, not primary care refills: say "at transitions of care", not "in clinic".
+
+**The problem is common and harmful**
+
+- Medication discrepancies occur in **up to 70%** of patients at hospital admission or discharge, and almost a third of those could cause harm. [1]
+- **Over a quarter** of hospital prescribing errors come from incomplete medication histories at admission; **60–67%** of patients had at least one omission or commission error. [2]
+- **Saudi data, Eastern Province:** 1,091 discrepancies across 1,419 medicines in 328 patients; 491 (41.6%) were reconciliation errors, affecting **54% of patients**. [3]
+- **Saudi data, Riyadh:** inaccurate admission medication histories were common and could harm patients if undetected; the same patient may get prescriptions from physicians at different facilities. [4]
+
+**Doing it by hand is slow, and the inbox keeps growing**
+
+- An admission medication reconciliation takes **58.4 minutes** on average with a cooperative patient, at a minimum of **$55.91** per patient in pharmacist time. [5]
+- Academic PCPs (141 physicians, 2019–2023): prescription messages rose by **19.5%** per 8 hours of scheduled clinic. [6]
+- PCPs spend **1.2 hours of inbox work per 8 hours** of scheduled patient time, 50% more than the average physician (AMA, 2024). [7]
+
+**Digital and AI support works, and works best with a human**
+
+- Electronic medication reconciliation cut the proportion of medicines with unintentional discrepancies by **45%** (RR 0.55; 95% CI 0.51–0.58). [8]
+- **Co-pilot beats either alone:** pharmacist + LLM reached **61%** accuracy finding drug-related problems vs **46%** for the pharmacist alone; for errors with serious-harm potential the LLM alone caught 52% and the co-pilot 66%. 91 scripted scenarios, 16 specialties. [9] *This is the evidence for D-1.*
+- Automated discrepancy detection has worked for over a decade: 88.6% precision / 82.5% recall on discrepant medicines. [10]
+- LLMs on FHIR medication lists **miss** active medicines more often than they invent them. This is why Dr S never drops an unknown medicine (D-17). [11, preprint]
+
+**The gap Dr S fills**
+
+- A 2026 scoping review of **94** AI medication reconciliation studies: all built a medication history, only **2** also identified discrepancies, and most stopped at proof-of-concept models. The authors call for tools evaluated in real workflows. [12]
+
+### References (Vancouver)
+
+1. Mueller SK, Sponsler KC, Kripalani S, Schnipper JL. Hospital-based medication reconciliation practices: a systematic review. Arch Intern Med. 2012;172(14):1057–69.
+2. Tam VC, Knowles SR, Cornish PL, et al. Frequency, type and clinical importance of medication history errors at admission to hospital: a systematic review. CMAJ. 2005;173(5):510–5.
+3. Mazhar F, Akram S, Al-Osaimi YA, Haider N. Medication reconciliation errors in a tertiary care hospital in Saudi Arabia: admission discrepancies and risk factors. Pharm Pract (Granada). 2017;15(1):864.
+4. Accuracy of the medication history at admission to hospital in Saudi Arabia. Saudi Pharm J. 2011;19(4):263–7. doi:10.1016/j.jsps.2011.04.006 *(add authors from the PDF)*
+5. DeAntonio JH, Nguyen T, Chenault G, et al. Medications and patient safety in the trauma setting: a systematic review. World J Emerg Surg. 2019. doi:10.1186/s13017-019-0225-6
+6. Arndt BG, Micek MA, Rule A, Shafer CM, Baltus JJ, Sinsky CA. More tethered to the EHR: EHR workload trends among academic primary care physicians, 2019–2023. Ann Fam Med. 2024;22(1):12–8.
+7. American Academy of Family Physicians. Techniques to reduce your EHR inbox burden (citing a 2024 AMA study). aafp.org.
+8. Mekonnen AB, Abebe TB, McLachlan AJ, Brien JE. Impact of electronic medication reconciliation interventions on medication discrepancies at hospital transitions: a systematic review and meta-analysis. BMC Med Inform Decis Mak. 2016;16:112. doi:10.1186/s12911-016-0353-9
+9. Ong et al. Large language model as clinical decision support system augments medication safety in 16 clinical specialties. Cell Rep Med. 2025;6(10):102323. doi:10.1016/j.xcrm.2025.102323 *(add full author list from the article)*
+10. Li Q, Spooner SA, Kaiser M, et al. An end-to-end hybrid algorithm for automated medication discrepancy detection. BMC Med Inform Decis Mak. 2015;15:37. doi:10.1186/s12911-015-0160-8
+11. Serialisation strategy matters: how FHIR data format affects LLM medication reconciliation. arXiv:2604.21076 [preprint]. 2026.
+12. Tabja Bortesi JP, Becerra MP, Ranisau J, Wen B, Nadesan P, Devereaux PJ, McGillion M, Petch J. AI-based automation for medication reconciliation: scoping review. J Med Internet Res. 2026;28:e86760. doi:10.2196/86760
+
+Also useful, not yet on a slide: Sridharan K, Sivaramakrishnan G. Explor Res Clin Soc Pharm. 2024;15:100492 (LLMs in medication review and reconciliation, Arabian Gulf University, a regional reference).
+
 ## Who's in the room, and what each person needs to hear
 
 | Person | Their worry | What Dr S does | Proof in the demo |

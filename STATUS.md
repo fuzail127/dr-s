@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-06, by the engineering lead (with an AI assistant) |
+| **Last updated** | 2026-12-08, by the clinical lead (with an AI assistant) |
 | **Phase** | **1: Working prototype.** The web UI (patient app and physician inbox), the MCP server, the terminal demo and the Synthea import all work end to end. The web UI has its stage design (D-23). |
 | **Deadline** | **2026-12-10** (4 days from 2026-12-06). Still to confirm: time, timezone, rubric and demo format (O-1) |
 | **Demo readiness** | 5 of 5 scenarios run end to end in the web UI (`uv run drs-web`), the terminal and MCP. Checked in a browser on 2026-12-06: S3 typed live in Arabic, S5 refused without an acknowledgement, then approved with one. |
@@ -27,7 +27,7 @@
 | Web UI (`drs-web`) | **Works, designed (D-23)** | Patient app (choose a medicine, the request type, red-flag symptoms first, follow-up questions, free text, other and stopped medicines; Arabic right to left) and physician inbox (alerts, packets sorted critical first, queues, decisions). Scenario buttons and a reset on the home page. No login: local demo only |
 | Free-text understanding by a language model | Not started | For now the MCP client (Claude) does the conversation |
 | Synthea import (`drs import`) | **Works** | 143 patients generated (seed 42, ages 45–85, clock 2026-12-06), 88 imported (23 deceased, 32 with no known medicine). 388 requests over every imported medicine ran with 0 errors. Java and Synthea live in `../tools/`, outside the repo |
-| Pitch | **Drafted** | `docs/pitch.md` |
+| Pitch | **Drafted, with sourced evidence** | `docs/pitch.md` (12 references, 2026-12-08) |
 | IP notes | **Drafted** | `docs/ip-notes.md` (not legal advice) |
 | Backup video | Not started | |
 
@@ -104,7 +104,7 @@ Status values: **agreed** (both leads OK'd it) · **proposed** (waiting on the o
 | O-2 | ~~Stack~~ (D-11). Still open: will the web UI call a language model API directly (and which one), or rely on MCP clients only? | engineering lead | free-text understanding in the UI |
 | O-3 | Which drugs the demo covers (currently: ACE inhibitor, CCB, metformin, statin, warfarin, insulin and sulfonylurea, plus ibuprofen as OTC) | clinical lead | rules |
 | O-4 | Thresholds and sources; the final red-flag list and its Arabic terms; the emergency wording; whether to show 997, 911 or both; a mental-health line for the crisis message | clinical lead | sign-off |
-| O-5 | Full citation for "Ong 2025", and published figures for the pitch | clinical lead | pitch |
+| O-5 | ~~Published figures for the pitch~~: done 2026-12-08, 12 sourced references in `docs/pitch.md`. Still to add: author lists for refs 4 and 9 from the PDFs | clinical lead | |
 | O-6 | ~~GitHub access for the clinical lead~~: added by the engineering lead on 2026-12-06 | done | |
 | O-7 | Physician packet language: English only, or both? | clinical lead | inbox UI |
 | O-8 | ~~Pill images (licensed) or generic icons?~~ Generic glyphs drawn in code for now (D-23). Revisit only if a pharmacy image licence turns up | both | FR-1.1 UI |
@@ -155,6 +155,10 @@ Deadline 2026-12-10. Suggested days:
   - commit `graphify-out/` (the cache is ignored).
 
 ## 8. Changelog
+
+- **2026-12-08 (1)**:
+  - `docs/pitch.md`: new "Published evidence" section with 12 Vancouver references (O-5), each figure checked against its source. Includes two Saudi studies and the Ong 2025 co-pilot result behind D-1.
+  - Docs only; 93 tests still pass.
 
 - **2026-12-06 (6)**:
   - Hosting setup (D-24): `Dockerfile`, `render.yaml`, an optional shared password (`src/drs/web/access.py`, off unless `DRS_DEMO_PASSWORD` is set), `/healthz`, and `DRS_HOST`/`PORT` support in `drs-web`.
