@@ -8,7 +8,7 @@
 | **Phase** | **1: Working prototype.** The web UI (patient app and physician inbox), the MCP server, the terminal demo and the Synthea import all work end to end. The web UI has its stage design (D-23). |
 | **Deadline** | **2026-12-10** (4 days from 2026-12-06). Still to confirm: time, timezone, rubric and demo format (O-1) |
 | **Demo readiness** | 5 of 5 scenarios run end to end in the web UI (`uv run drs-web`), the terminal and MCP. Checked in a browser on 2026-12-06: S3 typed live in Arabic, S5 refused without an acknowledgement, then approved with one. |
-| **Tests** | 93 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
+| **Tests** | 103 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
 | **Repo** | Private GitHub repo `fuzail127/dr-s`, branch `main` |
 
 ## 1. At a glance
@@ -27,6 +27,7 @@
 | Web UI (`drs-web`) | **Works, designed (D-23)** | Patient app (choose a medicine, the request type, red-flag symptoms first, follow-up questions, free text, other and stopped medicines; Arabic right to left) and physician inbox (alerts, packets sorted critical first, queues, decisions). Scenario buttons and a reset on the home page. No login: local demo only |
 | Free-text understanding by a language model | Not started | For now the MCP client (Claude) does the conversation |
 | Synthea import (`drs import`) | **Works** | 143 patients generated (seed 42, ages 45–85, clock 2026-12-06), 88 imported (23 deceased, 32 with no known medicine). 388 requests over every imported medicine ran with 0 errors. Java and Synthea live in `../tools/`, outside the repo |
+| Reference data (`drs refdata`, `sources/`) | **Code works; no data yet** | RxNorm, SFDA brands, openFDA/DailyMed labels (D-25). Tested offline with API-shaped samples. Blocked: the cloud workspace can't reach rxnav.nlm.nih.gov, api.fda.gov or dailymed.nlm.nih.gov, and the SFDA list must be downloaded by hand (O-12) |
 | Pitch | **Drafted, with sourced evidence** | `docs/pitch.md` (12 references, 2026-12-08) |
 | IP notes | **Drafted** | `docs/ip-notes.md` (not legal advice) |
 | Backup video | Not started | |
@@ -42,6 +43,7 @@
 | Patient chat: follow-up questions, tappable symptoms, on-screen Arabic, and the "no prescription" → physician route | `rules/patient_chat.yaml` | no |
 | Interaction and duplication table | `rules/interactions.yaml` | no |
 | Side-effect rules | `rules/side_effects.yaml` | no |
+| Side-effect vocabulary (patient words EN/AR → label words) | `rules/symptom_terms.yaml` | no |
 | Demo scenarios S1–S5 | `scenarios/` | no |
 
 ## 2. What exists (file map)
@@ -94,6 +96,7 @@ Status values: **agreed** (both leads OK'd it) · **proposed** (waiting on the o
 | D-22 | A "didn't receive" request goes to the physician when the patient says the pharmacy found **no prescription** (`routes_to: physician` in `rules/patient_chat.yaml`) | proposed | Imported patients have no prescription data, so the patient's answer is the only signal. The clinical lead confirms |
 | D-23 | Web UI design (unslop pass): the hospital-pharmacy counter. One pharmacy-green accent; colour only for problems (red critical, amber major, ochre minor; passed checks grey). Medicine-box labels with drawn tablet and pen glyphs and every drug name as an Arabic and English pair. One lab trend chart per packet with the monitoring rule's thresholds as bands. Patient pages in a phone frame on desktop. IBM Plex Sans, Sans Arabic and Mono bundled so the demo runs offline | done, 2026-12-06 | Look like a clinical tool, not a template; Arabic first-class. O-8 answered for now with drawn generic glyphs, no licensed pill images |
 | D-24 | Temporary hosting while the domain is chosen: Render (free plan, Frankfurt), built from `Dockerfile` via `render.yaml`, auto-deploys from `main`, behind one shared password (`DRS_DEMO_PASSWORD`, set in Render only). GitHub Pages can't run the server and needs a paid plan for a private repo. Switch to Starter (about $7 a month, always on) for demo days; attach the domain later in Render | done, 2026-12-06: live at https://dr-s.onrender.com (free plan; password shared privately, never in the repo) | Cheapest way to a shareable link; the password keeps it closer to a private demo while O-9 is open. Hosted state is temporary: every deploy starts the inbox empty. Only the five scenario patients are online (Synthea `data/` is not committed) |
+| D-25 | Reference data from public sources, chosen by the clinical lead: **RxNorm** (drug names and RxCUI), the **SFDA registered-drug list** (Saudi trade names) and **openFDA + DailyMed** labels (adverse reactions). Fetched only by `drs refdata` into committed snapshots in `sources/`; the engine reads them offline. Label evidence is a **minor, information-only** check: it never lowers a check, changes routing or clears a red flag, and "not in the label" never rules the drug out. Patient symptom words live in `rules/symptom_terms.yaml` (clinician-owned) | done (code), 2026-12-08; data not yet fetched | Recognised sources the judges can check; every packet cites the label version; offline demo; the clinician still owns the safety rules |
 | D-20 | What Synthea doesn't have stays unknown, never invented: no dispensing record ("not connected", minor), no prescription expiry or refills (minor, never "valid"), review date only from Synthea's medication-reconciliation procedures | done, 2026-12-06 | Honesty rule (README §6) |
 
 ## 4. Open questions and blockers
@@ -110,6 +113,7 @@ Status values: **agreed** (both leads OK'd it) · **proposed** (waiting on the o
 | O-8 | ~~Pill images (licensed) or generic icons?~~ Generic glyphs drawn in code for now (D-23). Revisit only if a pharmacy image licence turns up | both | FR-1.1 UI |
 | O-9 | **IP:** a founders' agreement; reading the competition's IP terms; deciding whether to seek a priority filing *before* the demo (docs/ip-notes.md) | both | the public demo |
 | O-10 | Arabic review of `rules/messages.yaml` and the Arabic red-flag terms | clinical lead | the demo |
+| O-12 | Getting the reference data: allow rxnav.nlm.nih.gov, api.fda.gov and dailymed.nlm.nih.gov for the AI workspace (claude.ai → Settings → Capabilities) or run `uv run drs refdata fetch` on a laptop; download the SFDA registered-drug list and run `uv run drs refdata sfda <file>`. Also: review `rules/symptom_terms.yaml` | clinical lead | label evidence and Saudi brands in the demo |
 | O-11 | ~~Synthea~~: done 2026-12-06. Temurin JRE 21 and the Synthea jar (checksums verified) are in `../tools/`. Still open: medicines Synthea gives often but we have no rules for (metoprolol 37 patients, nitroglycerin 36, clopidogrel 36, hydrochlorothiazide 26, aspirin 8). Clopidogrel or aspirin with warfarin is a bleeding risk worth a rule | clinical lead | wider rule coverage |
 
 ## 5. Next steps (in order)
@@ -159,6 +163,11 @@ Deadline 2026-12-10. Suggested days:
 - **2026-12-08 (1)**:
   - `docs/pitch.md`: new "Published evidence" section with 12 Vancouver references (O-5), each figure checked against its source. Includes two Saudi studies and the Ong 2025 co-pilot result behind D-1.
   - Docs only; 93 tests still pass.
+- **2026-12-08 (2)**:
+  - Reference data (D-25): `src/drs/refdata/` (fetch, sfda, lookup, cli), `drs refdata fetch | sfda | show`, `rules/symptom_terms.yaml` (20 symptoms, EN/AR patient words mapped to label words), `sources/README.md`.
+  - Side-effect packets now add a minor "listed / not found in the official label" check with a label excerpt and the DailyMed link. Packets and the MCP medication list show the RxCUI, Saudi brands and label link when on file.
+  - A fetch that gets nothing leaves the old snapshot in place. New dependency: openpyxl (reads the SFDA Excel file).
+  - 103 tests (10 new); safety gate 54 of 54. No data fetched yet (O-12).
 
 - **2026-12-06 (6)**:
   - Hosting setup (D-24): `Dockerfile`, `render.yaml`, an optional shared password (`src/drs/web/access.py`, off unless `DRS_DEMO_PASSWORD` is set), `/healthz`, and `DRS_HOST`/`PORT` support in `drs-web`.

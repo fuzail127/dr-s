@@ -1,0 +1,39 @@
+# Side-effect vocabulary: how a patient may describe a symptom (English and Gulf/MSA Arabic), and
+# the words the official US drug label uses for it. Used only for "side effect" requests, AFTER
+# the red-flag screen has passed, to tell the physician whether the symptom is listed in the
+# label's Adverse Reactions section (sources/labels.json, from openFDA and DailyMed).
+#
+# The label lookup only ADDS information for the physician. It never lowers a check, never
+# changes routing and never clears a red flag. Listed or not, an uncovered side effect stays a
+# major check for the physician to assess.
+#
+# patient: terms matched in the message (same matching as red_flags.yaml: English at a word
+#   start, Arabic anywhere after normalisation). patterns: optional, for symptoms that need two
+#   words together (every group must match).
+# label: terms searched in the label text, at a word start, case-insensitive.
+# PLACEHOLDER: the clinical lead reviews every term, especially the Arabic (O-10).
+signed_off: false
+source: "Label terms: openFDA / DailyMed Adverse Reactions sections. Patient terms: PLACEHOLDER, clinical lead to review"
+
+terms:
+  cough:          {en: cough,            patient: [cough, كحة, كحه, سعال],                 label: [cough]}
+  dizziness:      {en: dizziness,        patient: [dizz, lightheaded, light-headed, دوخة, دوخه, دايخ, دوار], label: [dizziness, lightheaded]}
+  headache:       {en: headache,         patient: [headache, صداع, راسي يوجعني],            label: [headache]}
+  nausea:         {en: nausea,           patient: [nausea, nauseous, sick to my stomach, غثيان, لوعة, لوعه], label: [nausea]}
+  vomiting:       {en: vomiting,         patient: [vomit, throwing up, threw up, استفراغ, ترجيع, تقيؤ], label: [vomiting]}
+  diarrhoea:      {en: diarrhoea,        patient: [diarrh, loose stool, اسهال, إسهال],      label: [diarrhea, diarrhoea]}
+  constipation:   {en: constipation,     patient: [constipat, امساك, إمساك],               label: [constipation]}
+  abdominal_pain: {en: abdominal pain,   patient: [stomach pain, tummy, abdominal, بطني, معدتي, مغص], label: [abdominal pain, dyspepsia]}
+  muscle_pain:    {en: muscle pain,      patient: [muscle, عضل],                           label: [myalgia, muscle pain, musculoskeletal pain]}
+  fatigue:        {en: tiredness,        patient: [tired, fatigue, exhausted, weak, تعب, تعبان, ارهاق, إرهاق, خمول], label: [fatigue, asthenia]}
+  rash:           {en: rash,             patient: [rash, hives, طفح, حبوب في الجلد, حساسية جلد], label: [rash, urticaria]}
+  itching:        {en: itching,          patient: [itch, حكة, حكه, هرش],                    label: [pruritus]}
+  ankle_swelling: {en: ankle or leg swelling, patient: [], label: [peripheral edema, edema],
+                   patterns: [[[swell, swollen, puffy, تورم, متورم, منتفخ, انتفاخ, ورم], [ankle, feet, foot, leg, كاحل, قدم, رجل, ساق]]]}
+  flushing:       {en: flushing,         patient: [flush, hot face, احمرار الوجه, سخونة الوجه], label: [flushing]}
+  palpitations:   {en: palpitations,     patient: [palpitation, heart racing, pounding heart, خفقان, دقات قلبي], label: [palpitation]}
+  low_sugar:      {en: low blood sugar,  patient: [hypo, low sugar, هبوط السكر, هبوط سكر, نزول السكر], label: [hypoglycemia, hypoglycaemia]}
+  metallic_taste: {en: metallic taste,   patient: [metallic, taste, طعم معدني, طعم], label: [taste disorder, dysgeusia, metallic taste]}
+  insomnia:       {en: trouble sleeping, patient: [insomnia, "can't sleep", cant sleep, ارق, أرق, ما اقدر انام], label: [insomnia]}
+  bruising:       {en: bruising,         patient: [bruis, كدمات, كدمه, ازرقاق],             label: [bruising, ecchymosis, hematoma]}
+  hair_loss:      {en: hair loss,        patient: [hair loss, losing hair, تساقط الشعر],     label: [alopecia, hair loss]}

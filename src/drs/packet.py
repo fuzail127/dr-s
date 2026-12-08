@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from . import rules
+from .refdata import lookup
 from .models import PHYSICIAN_ACTIONS, SEVERITY_ORDER, Check, Medication, Patient, PatientRequest
 
 _REQUEST_PHRASE = {
@@ -26,6 +27,14 @@ def issue_summary(patient: Patient, request: PatientRequest, med: Medication, re
     return line1 + "\n" + ("; ".join(facts) or "No structured answers.") + "." + quote
 
 
+def reference(drug_id: str) -> dict:
+    """Reference data shown with the medicine: RxNorm id, Saudi trade names, the label used."""
+    rx, label = lookup.rxnorm(drug_id), lookup.label(drug_id)
+    return {"rxcui": rx["rxcui"] if rx else None,
+            "saudi_brands": list(lookup.saudi_brands(drug_id))[:6],
+            "label_url": ((label or {}).get("dailymed") or {}).get("url")}
+
+
 def build_packet(patient: Patient, request: PatientRequest, med: Medication, *, checks: list[Check],
                  recon: list[dict], labs: list[dict], rec: dict) -> dict:
     d = rules.drug(med.drug)
@@ -33,7 +42,8 @@ def build_packet(patient: Patient, request: PatientRequest, med: Medication, *, 
         "status": "pending",
         "patient": {"id": patient.id, "name_en": patient.name_en, "name_ar": patient.name_ar,
                     "age": patient.age(), "sex": patient.sex, "language": request.language},
-        "medication": {"id": med.id, "drug": d.id, "name_en": d.name_en, "name_ar": d.name_ar, "dose": med.dose},
+        "medication": {"id": med.id, "drug": d.id, "name_en": d.name_en, "name_ar": d.name_ar, "dose": med.dose,
+                       **reference(d.id)},
         "request": {"type": request.type, "message": request.message, "answers": request.answers},
         "issue_summary": issue_summary(patient, request, med, recon),
         "current_meds": recon,
@@ -45,11 +55,20 @@ def build_packet(patient: Patient, request: PatientRequest, med: Medication, *, 
     }
 
 
+def _reference_lines(m: dict) -> list[str]:
+    parts = [f"RxNorm {m['rxcui']}" if m.get("rxcui") else None,
+             f"Saudi brands (SFDA): {', '.join(m['saudi_brands'])}" if m.get("saudi_brands") else None,
+             f"label: {m['label_url']}" if m.get("label_url") else None]
+    parts = [x for x in parts if x]
+    return [f"Reference: {' · '.join(parts)}"] if parts else []
+
+
 def render(packet_id: str, p: dict) -> str:
     """Plain text for the terminal, Claude Desktop or a quick mock inbox."""
     rec = p["recommendation"]
     lines = [f"== PACKET {packet_id} [{p['status']}] ==",
              f"Patient's issue:\n  " + p["issue_summary"].replace("\n", "\n  "),
+             *_reference_lines(p["medication"]),
              "Current meds (reconciled):"]
     for m in p["current_meds"]:
         src = "on record" if m["on_record"] else "NOT on record"

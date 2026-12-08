@@ -10,7 +10,7 @@ from mcp.server.mcpserver.exceptions import ToolError  # MCP Python SDK v2 (Fast
 
 from . import checks, data, pipeline, reconcile, red_flags, rules
 from .models import PatientRequest
-from .packet import render
+from .packet import reference, render
 from .rules import RuleError
 from .store import Store
 
@@ -67,7 +67,7 @@ def list_medications(patient_id: str) -> list[dict]:
     for m in p.active_meds():
         d = rules.drug(m.drug)
         out.append({"medication_id": m.id, "name_en": d.name_en, "name_ar": d.name_ar, "dose": m.dose,
-                    "brands": list(d.brands), "class": d.drug_class})
+                    "brands": list(d.brands), "class": d.drug_class, **reference(d.id)})
     return out
 
 

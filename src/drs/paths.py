@@ -12,6 +12,11 @@ def patients_dir() -> Path:
     return Path(os.environ.get("DRS_DATA_DIR", ROOT / "data")) / "patients"
 
 
+def sources_dir() -> Path:
+    """Saved reference-data snapshots (RxNorm, SFDA, labels). Committed. Override with DRS_SOURCES_DIR."""
+    return Path(os.environ.get("DRS_SOURCES_DIR", ROOT / "sources"))
+
+
 def var_dir() -> Path:
     """Runtime state (packets, alerts, audit log). Override with DRS_VAR_DIR."""
     d = Path(os.environ.get("DRS_VAR_DIR", ROOT / "var"))

@@ -10,6 +10,12 @@
     <a class="back" href="/inbox">{{ icon('arrow-left') }}Inbox</a>
     <h1 class="title">{{ pkt.patient.name_en }} <span class="secondary">{{ pkt.patient.age }}{{ pkt.patient.sex }}</span></h1>
     <p style="margin-top:4px;font-size:15px">{{ drug_pair(pkt.medication) }}</p>
+    {% set m = pkt.medication %}{% if m.rxcui or m.saudi_brands or m.label_url %}
+    <p class="meta" style="margin-top:4px">
+      {% if m.saudi_brands %}Saudi brands (SFDA): {{ m.saudi_brands|join(', ') }}{% endif %}
+      {% if m.rxcui %}{% if m.saudi_brands %} · {% endif %}RxNorm {{ m.rxcui }}{% endif %}
+      {% if m.label_url %} · <a href="{{ m.label_url }}" target="_blank" rel="noopener">official label (DailyMed)</a>{% endif %}
+    </p>{% endif %}
     <p class="meta" style="margin-top:8px">{{ pkt.id }} · {{ words(pkt.request.type) }} · patient language {{ 'Arabic' if pkt.patient.language == 'ar' else 'English' }} · data as of {{ pkt.as_of }}</p>
 
     <div class="packet">

@@ -15,6 +15,8 @@ Don't crawl the whole repo. For questions like "where is X" or "what uses Y", ch
 ```
 rules/            clinical content as YAML. Change data, not code. The clinical lead owns it;
                   rules marked signed_off: false are placeholders.
+sources/          reference-data snapshots (RxNorm, SFDA brands, openFDA/DailyMed labels). Committed;
+                  built only by `drs refdata`. The engine reads them offline (STATUS D-25).
 scenarios/        demo patients S1–S5: patient + scripted request + expected outcome (tests read these)
 src/drs/          pure engine: red_flags, checks, reconcile, routing, recommend
                   → packet → pipeline → mcp_server, cli and web/ (FastAPI + Jinja templates,
@@ -38,6 +40,9 @@ uv run drs-mcp                 # MCP server (stdio), for Claude Desktop and othe
 uv run drs-web                 # web UI at http://localhost:8000 (shares var/state.json with drs-mcp)
 uv run drs import <dir>        # Synthea FHIR R4 bundles -> data/patients/ (synthetic only)
 uv run drs try <patient> [med] # list a patient's medicines, or send a request and print the packet
+uv run drs refdata fetch       # RxNorm + openFDA/DailyMed labels -> sources/ (needs network)
+uv run drs refdata sfda <file> # SFDA registered-drug list (.xlsx/.csv) -> sources/sfda_brands.json
+uv run drs refdata show [drug] # what the snapshots hold
 ```
 
 ## Rules

@@ -13,6 +13,7 @@ import yaml
 from . import data, fhir_import, paths, pipeline, red_flags, rules
 from .models import REQUEST_TYPES, Medication, Patient, PatientRequest
 from .packet import render
+from .refdata import cli as refcli
 from .store import Store
 
 
@@ -119,7 +120,10 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("medication_id", nargs="?")
     t.add_argument("--type", default="ran_out", choices=REQUEST_TYPES)
     t.add_argument("--message", default="")
+    refcli.add_parser(sub)
     args = ap.parse_args(argv)
+    if args.cmd == "refdata":
+        return refcli.run(args)
 
     if args.cmd == "scenarios":
         for sid, sc in sorted(data.scenarios().items()):

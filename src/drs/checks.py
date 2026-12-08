@@ -5,6 +5,7 @@ from __future__ import annotations
 from itertools import combinations
 
 from . import rules
+from .refdata import lookup
 from .models import Check, Medication, Patient, PatientRequest
 from .text import first_match
 
@@ -135,15 +136,37 @@ def duplication_checks(drug_ids: list[str]) -> list[Check]:
     return out
 
 
+def label_checks(drug_id: str, message: str) -> list[Check]:
+    """Is each recognised symptom listed in the official label? Information only (minor): it never
+    lowers another check, and "not listed" doesn't rule the drug out."""
+    vocab = rules.symptom_terms()
+    found = [(k, t) for k, t in vocab["terms"].items() if first_match(message, t["patterns"])]
+    if not found:
+        return []
+    d, ok, cite = rules.drug(drug_id), bool(vocab["signed_off"]), lookup.label_citation(drug_id)
+    if cite is None:
+        return [Check("LABEL", "minor", f"No official label on file for {d.name_en} (run `drs refdata fetch`): "
+                      "label evidence not checked", signed_off=ok)]
+    out = []
+    for key, t in found:
+        excerpt = lookup.find_in_label(drug_id, t["label"])
+        msg = (f"{t['en'].capitalize()} is listed in the {d.name_en} label's adverse reactions: \"{excerpt}\""
+               if excerpt else f"{t['en'].capitalize()} is not found in the {d.name_en} label's adverse reactions "
+               "(absence doesn't rule the drug out; consider other causes too)")
+        out.append(Check(f"LABEL-{key.upper()}", "minor", msg, source=cite, signed_off=ok))
+    return out
+
+
 def side_effect_checks(med: Medication, request: PatientRequest) -> list[Check]:
     if request.type != "side_effect":
         return []
     d = rules.drug(med.drug)
+    evidence = label_checks(d.id, request.message)
     for r in rules.rules_for_drug(rules.side_effects(), d):
         if first_match(request.message, r["patterns"]):
             return [Check(r["id"], "major", f"Reported side effect matches: {r['note']}", action=r.get("action"),
-                          source=r["source"], signed_off=bool(r["signed_off"]))]
-    return [Check("SIDE-EFFECT", "major", "A side effect was reported that no rule covers: the physician needs to assess it")]
+                          source=r["source"], signed_off=bool(r["signed_off"]))] + evidence
+    return [Check("SIDE-EFFECT", "major", "A side effect was reported that no rule covers: the physician needs to assess it")] + evidence
 
 
 def run_refill_checks(patient: Patient, med: Medication, request: PatientRequest, taking: list[str]) -> list[Check]:

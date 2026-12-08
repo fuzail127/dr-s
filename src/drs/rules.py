@@ -111,6 +111,21 @@ def side_effects() -> list[dict]:
 
 
 @functools.lru_cache
+def symptom_terms() -> dict:
+    """rules/symptom_terms.yaml: patient words for a side effect, and the label words for it."""
+    data = _load("symptom_terms")
+    _require(data, "source", "signed_off", "terms")
+    for key, t in data["terms"].items():
+        _require({"id": key, **t}, "en", "label")
+        patterns = [[t.get("patient") or []]] if t.get("patient") else []
+        t["patterns"] = patterns + t.get("patterns", [])
+        if not t["patterns"]:
+            raise RuleError(f"symptom_terms.yaml: {key} has no patient terms or patterns, so it can never match")
+        _normalise_patterns(t)
+    return data
+
+
+@functools.lru_cache
 def labs_meta() -> dict:
     return _load("labs")["tests"]
 
