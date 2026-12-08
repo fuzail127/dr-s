@@ -1,0 +1,595 @@
+{
+ "retrieved_at": "2026-12-08T18:03:31+00:00",
+ "source": "https://rxnav.nlm.nih.gov/REST",
+ "drugs": {
+  "lisinopril": {
+   "rxcui": "29046",
+   "name": "lisinopril",
+   "tty": "IN",
+   "searched": "Lisinopril",
+   "ingredients": [
+    {
+     "rxcui": "29046",
+     "name": "lisinopril"
+    }
+   ],
+   "us_brands": [
+    "Prinivil",
+    "Qbrelis",
+    "Zestoretic",
+    "Zestril"
+   ]
+  },
+  "ramipril": {
+   "rxcui": "35296",
+   "name": "ramipril",
+   "tty": "IN",
+   "searched": "Ramipril",
+   "ingredients": [
+    {
+     "rxcui": "35296",
+     "name": "ramipril"
+    }
+   ],
+   "us_brands": [
+    "Altace",
+    "Vostally"
+   ]
+  },
+  "losartan": {
+   "rxcui": "52175",
+   "name": "losartan",
+   "tty": "IN",
+   "searched": "Losartan",
+   "ingredients": [
+    {
+     "rxcui": "52175",
+     "name": "losartan"
+    }
+   ],
+   "us_brands": [
+    "Arbli",
+    "Cozaar",
+    "Hyzaar"
+   ]
+  },
+  "amlodipine": {
+   "rxcui": "17767",
+   "name": "amlodipine",
+   "tty": "IN",
+   "searched": "Amlodipine",
+   "ingredients": [
+    {
+     "rxcui": "17767",
+     "name": "amlodipine"
+    }
+   ],
+   "us_brands": [
+    "Amodip",
+    "Azor",
+    "Caduet",
+    "Consensi",
+    "Exforge",
+    "Exforge HCT",
+    "Katerzia",
+    "Lotrel",
+    "Norliqva",
+    "Norvasc",
+    "Prestalia",
+    "Sdamlo",
+    "Tribenzor",
+    "Twynsta",
+    "Widaplik"
+   ]
+  },
+  "spironolactone": {
+   "rxcui": "9997",
+   "name": "spironolactone",
+   "tty": "IN",
+   "searched": "Spironolactone",
+   "ingredients": [
+    {
+     "rxcui": "9997",
+     "name": "spironolactone"
+    }
+   ],
+   "us_brands": [
+    "Aldactone",
+    "Cardalis",
+    "Carospir"
+   ]
+  },
+  "potassium_chloride": {
+   "rxcui": "8591",
+   "name": "potassium chloride",
+   "tty": "IN",
+   "searched": "Potassium chloride",
+   "ingredients": [
+    {
+     "rxcui": "8591",
+     "name": "potassium chloride"
+    }
+   ],
+   "us_brands": [
+    "Aminosyn 8.5 % with Electrolytes, Sulfite-Free",
+    "Aminosyn II 8.5 % with Electrolytes, Sulfite-Free",
+    "BSS Ophthalmic Solution",
+    "GaviLyte-C",
+    "GaviLyte-N",
+    "Gavilyte-G",
+    "Gavilyte-H",
+    "Golytely",
+    "Ionosol-MB",
+    "Isolyte P",
+    "Isolyte S",
+    "Isolyte S in 5 % Dextrose",
+    "K-Tab",
+    "Klor-Con",
+    "Medi-Lyte",
+    "MoviPrep",
+    "Normosol-R",
+    "Normosol-R in 5 % Dextrose",
+    "Nutrilyte",
+    "Physiolyte",
+    "Physiosol",
+    "Plasma-lyte 148",
+    "Plasmalyte A",
+    "Pokonza",
+    "ProcalAmine 3",
+    "Sutab",
+    "Thermotabs",
+    "Tis-U-Sol",
+    "TriLyte"
+   ]
+  },
+  "metformin": {
+   "rxcui": "6809",
+   "name": "metformin",
+   "tty": "IN",
+   "searched": "Metformin",
+   "ingredients": [
+    {
+     "rxcui": "6809",
+     "name": "metformin"
+    }
+   ],
+   "us_brands": [
+    "Actoplus Met",
+    "Glucophage",
+    "Glumetza",
+    "Invokamet",
+    "Janumet",
+    "Jentadueto",
+    "Kazano",
+    "Kombiglyze",
+    "Riomet",
+    "Segluromet",
+    "Synjardy",
+    "Trijardy",
+    "Xigduo",
+    "Zituvimet"
+   ]
+  },
+  "gliclazide": {
+   "rxcui": "4816",
+   "name": "gliclazide",
+   "tty": "IN",
+   "searched": "Gliclazide",
+   "ingredients": [
+    {
+     "rxcui": "4816",
+     "name": "gliclazide"
+    }
+   ],
+   "us_brands": []
+  },
+  "insulin_glargine": {
+   "rxcui": "274783",
+   "name": "insulin glargine",
+   "tty": "IN",
+   "searched": "Insulin glargine",
+   "ingredients": [
+    {
+     "rxcui": "274783",
+     "name": "insulin glargine"
+    }
+   ],
+   "us_brands": [
+    "Basaglar",
+    "Langlara",
+    "Lantus",
+    "Rezvoglar",
+    "Semglee",
+    "Soliqua",
+    "Toujeo"
+   ]
+  },
+  "insulin_lispro": {
+   "rxcui": "86009",
+   "name": "insulin lispro",
+   "tty": "IN",
+   "searched": "Insulin lispro",
+   "ingredients": [
+    {
+     "rxcui": "86009",
+     "name": "insulin lispro"
+    }
+   ],
+   "us_brands": [
+    "Admelog",
+    "Humalog",
+    "Humalog Mix",
+    "Lyumjev"
+   ]
+  },
+  "insulin_human": {
+   "rxcui": "253182",
+   "name": "insulin, regular, human",
+   "tty": "IN",
+   "searched": "Human insulin",
+   "ingredients": [
+    {
+     "rxcui": "253182",
+     "name": "insulin, regular, human"
+    }
+   ],
+   "us_brands": [
+    "Afrezza",
+    "Humulin",
+    "Humulin R",
+    "Myxredlin",
+    "Novolin",
+    "Novolin R"
+   ]
+  },
+  "atorvastatin": {
+   "rxcui": "83367",
+   "name": "atorvastatin",
+   "tty": "IN",
+   "searched": "Atorvastatin",
+   "ingredients": [
+    {
+     "rxcui": "83367",
+     "name": "atorvastatin"
+    }
+   ],
+   "us_brands": [
+    "Atorvaliq",
+    "Caduet",
+    "Lipitor"
+   ]
+  },
+  "warfarin": {
+   "rxcui": "11289",
+   "name": "warfarin",
+   "tty": "IN",
+   "searched": "Warfarin",
+   "ingredients": [
+    {
+     "rxcui": "11289",
+     "name": "warfarin"
+    }
+   ],
+   "us_brands": [
+    "Coumadin",
+    "Jantoven"
+   ]
+  },
+  "ibuprofen": {
+   "rxcui": "5640",
+   "name": "ibuprofen",
+   "tty": "IN",
+   "searched": "Ibuprofen",
+   "ingredients": [
+    {
+     "rxcui": "5640",
+     "name": "ibuprofen"
+    }
+   ],
+   "us_brands": [
+    "Addaprin",
+    "Advil",
+    "Caldolor",
+    "Combogesic",
+    "Counteract IB",
+    "Duexis",
+    "Genpril",
+    "Ibu",
+    "Ibudone",
+    "Ibuprohm",
+    "Motrin",
+    "Motrin PM",
+    "Neoprofen",
+    "Proprinal",
+    "Reprexain",
+    "Samson 8",
+    "Vicoprofen",
+    "Wal-Profen"
+   ]
+  },
+  "paracetamol": {
+   "rxcui": "161",
+   "name": "acetaminophen",
+   "tty": "IN",
+   "searched": "Paracetamol",
+   "ingredients": [
+    {
+     "rxcui": "161",
+     "name": "acetaminophen"
+    }
+   ],
+   "us_brands": [
+    "Acephen",
+    "Acetadryl",
+    "Allzital",
+    "Anabar",
+    "Anacin AF",
+    "Anacin Advanced Headache Formula",
+    "Apadaz",
+    "Arthriten Inflammatory Pain",
+    "Backaid",
+    "Backaid IPF",
+    "Backprin",
+    "Bactimicina",
+    "Bupap",
+    "By Ache",
+    "Capacet",
+    "Cetafen",
+    "Combogesic",
+    "Comtrex Sore Throat Relief",
+    "Contragesic",
+    "CounterAct Pain",
+    "Dologesic",
+    "Ed Flex",
+    "Endocet",
+    "Esgic",
+    "Exaprin",
+    "Exaprin Plus",
+    "Excedrin",
+    "Excedrin Mild Headache",
+    "Excedrin PM",
+    "Excedrin PM Triple Action",
+    "Excedrin Quick Tab",
+    "Excedrin Tension Headache",
+    "Feverall",
+    "Fioricet",
+    "Fioricet with Codeine",
+    "Frenadol",
+    "Hycet",
+    "Legatrin PM",
+    "Little Fevers",
+    "Mapap",
+    "Marten-Tab",
+    "Nalocet",
+    "Ninjacof A",
+    "Norco",
+    "Nortemp",
+    "Pamprin Cramp Formula",
+    "Pamprin Max Formula",
+    "Pamprin Multi-Symptom",
+    "Panadol",
+    "Panadol Extra",
+    "Panadol PM",
+    "Percocet",
+    "Percogesic Reformulated Jan 2011",
+    "Pharbetol",
+    "Premsyn PMS",
+    "Primlev",
+    "Prolate",
+    "Redutemp",
+    "Relagesic",
+    "Repan",
+    "Ringl",
+    "Saleto",
+    "Sed-Max",
+    "Tactinal",
+    "Tempra Quicklets",
+    "Tencon",
+    "Trezix",
+    "Tycolene",
+    "Tylenol",
+    "Tylenol Gelcap Extra Strength",
+    "Tylenol PM",
+    "Tylenol with Codeine",
+    "Ultracet",
+    "Unisom with Pain Relief",
+    "Vanatol",
+    "Vanquish",
+    "Verdrocet",
+    "Vtol"
+   ]
+  },
+  "enalapril": {
+   "rxcui": "3827",
+   "name": "enalapril",
+   "tty": "IN",
+   "searched": "Enalapril",
+   "ingredients": [
+    {
+     "rxcui": "3827",
+     "name": "enalapril"
+    }
+   ],
+   "us_brands": [
+    "Epaned",
+    "Vaseretic",
+    "Vasotec"
+   ]
+  },
+  "benazepril": {
+   "rxcui": "18867",
+   "name": "benazepril",
+   "tty": "IN",
+   "searched": "Benazepril",
+   "ingredients": [
+    {
+     "rxcui": "18867",
+     "name": "benazepril"
+    }
+   ],
+   "us_brands": [
+    "Cardalis",
+    "Lotensin",
+    "Lotensin HCT",
+    "Lotrel"
+   ]
+  },
+  "quinapril": {
+   "rxcui": "35208",
+   "name": "quinapril",
+   "tty": "IN",
+   "searched": "Quinapril",
+   "ingredients": [
+    {
+     "rxcui": "35208",
+     "name": "quinapril"
+    }
+   ],
+   "us_brands": [
+    "Accupril",
+    "Accuretic"
+   ]
+  },
+  "valsartan": {
+   "rxcui": "69749",
+   "name": "valsartan",
+   "tty": "IN",
+   "searched": "Valsartan",
+   "ingredients": [
+    {
+     "rxcui": "69749",
+     "name": "valsartan"
+    }
+   ],
+   "us_brands": [
+    "Byvalson",
+    "Diovan",
+    "Diovan HCT",
+    "Entresto",
+    "Exforge",
+    "Exforge HCT"
+   ]
+  },
+  "irbesartan": {
+   "rxcui": "83818",
+   "name": "irbesartan",
+   "tty": "IN",
+   "searched": "Irbesartan",
+   "ingredients": [
+    {
+     "rxcui": "83818",
+     "name": "irbesartan"
+    }
+   ],
+   "us_brands": [
+    "Avalide",
+    "Avapro"
+   ]
+  },
+  "telmisartan": {
+   "rxcui": "73494",
+   "name": "telmisartan",
+   "tty": "IN",
+   "searched": "Telmisartan",
+   "ingredients": [
+    {
+     "rxcui": "73494",
+     "name": "telmisartan"
+    }
+   ],
+   "us_brands": [
+    "Micardis",
+    "Micardis-HCT",
+    "Semintra",
+    "Twynsta",
+    "Widaplik"
+   ]
+  },
+  "simvastatin": {
+   "rxcui": "36567",
+   "name": "simvastatin",
+   "tty": "IN",
+   "searched": "Simvastatin",
+   "ingredients": [
+    {
+     "rxcui": "36567",
+     "name": "simvastatin"
+    }
+   ],
+   "us_brands": [
+    "Flolipid",
+    "Vytorin",
+    "Zocor"
+   ]
+  },
+  "rosuvastatin": {
+   "rxcui": "301542",
+   "name": "rosuvastatin",
+   "tty": "IN",
+   "searched": "Rosuvastatin",
+   "ingredients": [
+    {
+     "rxcui": "301542",
+     "name": "rosuvastatin"
+    }
+   ],
+   "us_brands": [
+    "Crestor",
+    "Ezallor",
+    "Roszet"
+   ]
+  },
+  "pravastatin": {
+   "rxcui": "42463",
+   "name": "pravastatin",
+   "tty": "IN",
+   "searched": "Pravastatin",
+   "ingredients": [
+    {
+     "rxcui": "42463",
+     "name": "pravastatin"
+    }
+   ],
+   "us_brands": [
+    "Pravachol"
+   ]
+  },
+  "lovastatin": {
+   "rxcui": "6472",
+   "name": "lovastatin",
+   "tty": "IN",
+   "searched": "Lovastatin",
+   "ingredients": [
+    {
+     "rxcui": "6472",
+     "name": "lovastatin"
+    }
+   ],
+   "us_brands": [
+    "Altoprev"
+   ]
+  },
+  "naproxen": {
+   "rxcui": "7258",
+   "name": "naproxen",
+   "tty": "IN",
+   "searched": "Naproxen",
+   "ingredients": [
+    {
+     "rxcui": "7258",
+     "name": "naproxen"
+    }
+   ],
+   "us_brands": [
+    "Aleve",
+    "Aleve PM",
+    "Anaprox",
+    "Naprelan",
+    "Naprosyn",
+    "Treximet",
+    "Vimovo",
+    "Wal-Proxen"
+   ]
+  }
+ }
+}

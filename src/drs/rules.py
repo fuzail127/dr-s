@@ -44,7 +44,7 @@ def drugs() -> dict[str, Drug]:
     for k, v in _load("drugs")["drugs"].items():
         out[k] = Drug(id=k, name_en=v["name_en"], name_ar=v["name_ar"], drug_class=v["class"],
                       otc=bool(v.get("otc", False)), brands=tuple(v.get("brands", [])),
-                      match=tuple(v.get("match", [])))
+                      match=tuple(v.get("match", [])), label_name=v.get("label_name"))
     return out
 
 

@@ -64,14 +64,20 @@ def _single_ingredient(result: dict) -> bool:
     return bool(names) and not any(sep in n.upper() for n in names for sep in _COMBO)
 
 
-def openfda_label(ingredient: str, get: Get) -> dict:
-    """The newest single-ingredient label for this ingredient that has an Adverse Reactions section."""
+def _brand_rank(result: dict, brands: tuple[str, ...]) -> int:
+    names = [n.lower() for n in (result.get("openfda") or {}).get("brand_name") or []]
+    return int(any(n.startswith(b.lower()) for n in names for b in brands))
+
+
+def openfda_label(ingredient: str, get: Get, brands: tuple[str, ...] = ()) -> dict:
+    """A single-ingredient label for this ingredient with an Adverse Reactions section: one of our
+    known brands if there is one (so injected Humulin, not an inhaled insulin), else the newest."""
     search = f'openfda.generic_name:"{ingredient}" AND _exists_:adverse_reactions'
-    data = get(f"{OPENFDA}?search={_q(search)}&limit=25") or {}
+    data = get(f"{OPENFDA}?search={_q(search)}&limit=50") or {}
     results = [r for r in data.get("results", []) if _single_ingredient(r)]
     if not results:
         raise LookupError(f"openFDA has no single-ingredient label with adverse reactions for {ingredient!r}")
-    best = max(results, key=lambda r: r.get("effective_time", ""))
+    best = max(results, key=lambda r: (_brand_rank(r, brands), r.get("effective_time", "")))
     fda = best.get("openfda") or {}
     return {"set_id": best.get("set_id"), "effective_time": best.get("effective_time"),
             "generic_name": (fda.get("generic_name") or [None])[0], "brand_name": (fda.get("brand_name") or [None])[0],
@@ -89,6 +95,15 @@ def dailymed_version(set_id: str, get: Get) -> dict:
     return out
 
 
+def _first_label(names: list[str], brands: tuple[str, ...], get: Get) -> dict:
+    for name in names[:-1]:
+        try:
+            return {**openfda_label(name, get, brands), "searched": name}
+        except LookupError:
+            pass
+    return {**openfda_label(names[-1], get, brands), "searched": names[-1]}
+
+
 def build(drugs: dict, get: Get = http_get) -> tuple[dict, dict]:
     """Return (rxnorm snapshot, label snapshot) for every drug in the catalogue."""
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -102,9 +117,9 @@ def build(drugs: dict, get: Get = http_get) -> tuple[dict, dict]:
             rx["drugs"][d.id] = {"error": f"{type(e).__name__}: {e}"}
             labels["drugs"][d.id] = {"error": "no RxNorm concept, so no label search"}
             continue
-        ingredient = (rx["drugs"][d.id]["ingredients"] or [{"name": d.name_en}])[0]["name"]
+        names = [n for n in (d.label_name, *[i["name"] for i in rx["drugs"][d.id]["ingredients"]], d.name_en) if n]
         try:
-            label = openfda_label(ingredient, get)
+            label = _first_label(list(dict.fromkeys(names)), d.brands, get)
             try:
                 label["dailymed"] = dailymed_version(label["set_id"], get)
             except Exception as e:

@@ -35,5 +35,5 @@ terms:
   low_sugar:      {en: low blood sugar,  patient: [hypo, low sugar, هبوط السكر, هبوط سكر, نزول السكر], label: [hypoglycemia, hypoglycaemia]}
   metallic_taste: {en: metallic taste,   patient: [metallic, taste, طعم معدني, طعم], label: [taste disorder, dysgeusia, metallic taste]}
   insomnia:       {en: trouble sleeping, patient: [insomnia, "can't sleep", cant sleep, ارق, أرق, ما اقدر انام], label: [insomnia]}
-  bruising:       {en: bruising,         patient: [bruis, كدمات, كدمه, ازرقاق],             label: [bruising, ecchymosis, hematoma]}
+  bruising:       {en: bruising,         patient: [bruis, كدمات, كدمه, ازرقاق],             label: [bruising, ecchymosis, hematoma, bleeding, hemorrhage]}
   hair_loss:      {en: hair loss,        patient: [hair loss, losing hair, تساقط الشعر],     label: [alopecia, hair loss]}

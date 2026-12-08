@@ -21,6 +21,7 @@ class Drug:
     otc: bool = False
     brands: tuple[str, ...] = ()
     match: tuple[str, ...] = ()  # extra names the FHIR importer recognises in product names
+    label_name: str | None = None  # the name openFDA files the label under, when it differs
 
     def name(self, lang: str) -> str:
         return self.name_ar if lang == "ar" else self.name_en
