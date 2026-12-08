@@ -113,7 +113,7 @@ Status values: **agreed** (both leads OK'd it) · **proposed** (waiting on the o
 | O-8 | ~~Pill images (licensed) or generic icons?~~ Generic glyphs drawn in code for now (D-23). Revisit only if a pharmacy image licence turns up | both | FR-1.1 UI |
 | O-9 | **IP:** a founders' agreement; reading the competition's IP terms; deciding whether to seek a priority filing *before* the demo (docs/ip-notes.md) | both | the public demo |
 | O-10 | Arabic review of `rules/messages.yaml` and the Arabic red-flag terms | clinical lead | the demo |
-| O-12 | ~~Network access and SFDA data~~ (done 2026-12-08). Still open: review `rules/symptom_terms.yaml`; decide whether to drop or keep benazepril, quinapril, lovastatin and pravastatin (not registered in KSA) | clinical lead | clinical lead | label evidence and Saudi brands in the demo |
+| O-12 | ~~Network access and SFDA data~~ (done 2026-12-08). Still open: review `rules/symptom_terms.yaml`; decide whether to drop or keep benazepril, quinapril, lovastatin and pravastatin (not registered in KSA) | clinical lead | label evidence and Saudi brands in the demo |
 | O-11 | ~~Synthea~~: done 2026-12-06. Temurin JRE 21 and the Synthea jar (checksums verified) are in `../tools/`. Still open: medicines Synthea gives often but we have no rules for (metoprolol 37 patients, nitroglycerin 36, clopidogrel 36, hydrochlorothiazide 26, aspirin 8). Clopidogrel or aspirin with warfarin is a bleeding risk worth a rule | clinical lead | wider rule coverage |
 
 ## 5. Next steps (in order)

@@ -8,7 +8,7 @@ rule change (the diff shows what changed).
 |---|---|---|---|
 | `rxnorm.json` | `uv run drs refdata fetch` | NLM RxNav (RxNorm) | Standard drug concept (RxCUI), ingredient name, US brand names |
 | `labels.json` | `uv run drs refdata fetch` | openFDA drug labels + DailyMed versions | Adverse Reactions section; "is this symptom in the label?" |
-| `sfda_brands.json` | `uv run drs refdata sfda <file>` | SFDA registered-drug list (download from sfda.gov.sa open data) | Saudi trade names (English and Arabic), strengths, forms |
+| `sfda_brands.json` | `uv run drs refdata sfda` (or `sfda <file>`) | SFDA Drugs List page, sfda.gov.sa/en/drugs-list (or a downloaded list) | Saudi trade names, strengths, forms, register numbers (the web page has no Arabic names) |
 
 Rules for this data (see STATUS D-25):
 
