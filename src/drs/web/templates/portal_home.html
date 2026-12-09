@@ -1,0 +1,18 @@
+{% extends "portal_frame.html" %}
+{% block title %}{{ p.name_en }} · portal{% endblock %}
+{% block screen %}
+{% set T = skin.text %}{% set pb = '/portal/' ~ p.id %}
+<h1 class="portal-h1">{{ T.welcome[lang] }}{{ '،' if lang == 'ar' else ',' }} <bdi>{{ (p.name_ar if lang == 'ar' else p.name_en).split(' ')[0] }}</bdi></h1>
+{% if messages %}<a class="portal-alert" href="{{ pb }}/messages?lang={{ lang }}">{{ icon('message', 20) }}<span><strong>{{ messages|length }}</strong> {{ T.new_messages[lang] }}</span>{{ icon('chevron') }}</a>{% endif %}
+{% for a in appointments %}<a class="portal-alert appt" href="{{ pb }}/appointments?lang={{ lang }}">{{ icon('calendar', 20) }}<span>{{ T.appt_requested[lang] }} <strong>{{ windows[a.answers.window][lang] }}</strong>. {{ T.team_will_call[lang] }}</span>{{ icon('chevron') }}</a>{% endfor %}
+<div class="portal-tiles">
+  {% for key, ic in [('messages', 'message'), ('medications', 'pill'), ('results', 'flask'), ('appointments', 'calendar')] %}
+  <a class="portal-tile" href="{{ pb }}/{{ key }}?lang={{ lang }}">{{ icon(ic, 28) }}<span>{{ T[key][lang] }}</span></a>
+  {% endfor %}
+</div>
+<section class="portal-panel">
+  <h2>{{ T.med_help[lang] }}</h2>
+  <p class="portal-sub">{{ T.pick_med[lang] }}</p>
+  {% include "_portal_meds.html" %}
+</section>
+{% endblock %}

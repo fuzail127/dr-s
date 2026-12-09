@@ -1,0 +1,60 @@
+{% extends "ehr_base.html" %}
+{% from "_bits.html" import words, drug_pair %}
+{% block title %}EHR in-tray{% endblock %}
+{% block ehr_main %}
+<div class="ehr-inbox">
+  <aside class="ehr-folders" aria-label="In-tray folders">
+    <div class="ehr-folders-head">My in-tray</div>
+    {% for key, f in folders.items() %}{% set n = q[f[1]]|length %}
+    <a href="/ehr?folder={{ key }}" {% if key == folder %}aria-current="page"{% endif %} class="{{ 'urgent' if key == 'alerts' and n }}">
+      {{ icon('folder') }}<span>{{ f[0] }}</span><span class="count">{{ n }}</span></a>
+    {% endfor %}
+    <p class="ehr-hint">Dr S files its packets into the physician's normal in-tray, next to results and staff messages</p>
+  </aside>
+  <section class="ehr-list">
+    <div class="ehr-list-head"><h1>{{ folders[folder][0] }}</h1>{% set n = q[folders[folder][1]]|length %}<span class="ehr-dim">{{ n }} item{{ "s" if n != 1 }}</span></div>
+    {% if folder == 'rx' %}
+    <table class="ehr-table">
+      <thead><tr><th class="tight">Status</th><th>Patient</th><th>MRN</th><th>Age/Sex</th><th>Subject</th><th>Dr S recommends</th><th>Received</th></tr></thead>
+      <tbody>{% for p in q.pending %}{% set rec = p.recommendation %}
+      <tr onclick="location.href='/ehr/packet/{{ p.id }}'">
+        <td class="tight">{% if rec.has_critical %}<span class="pri pri-crit" title="Critical">!!</span>{% elif rec.one_click_approve %}<span class="pri pri-ok" title="All checks clear">✓</span>{% else %}<span class="pri pri-warn" title="Review">!</span>{% endif %}</td>
+        <td><a href="/ehr/packet/{{ p.id }}">{{ p.patient.name_en }}</a></td>
+        <td class="mono">{{ p.patient.id }}</td><td>{{ p.patient.age }} {{ p.patient.sex }}</td>
+        <td>{{ words(p.request.type)|capitalize }}: {{ p.medication.name_en }}</td>
+        <td>{{ words(rec.action)|capitalize }}</td>
+        <td class="mono">{{ local_time(p.created_at) }} <span class="ehr-dim">({{ waited(p.created_at) }})</span></td>
+      </tr>{% else %}<tr><td colspan="7" class="ehr-empty">No Rx requests waiting</td></tr>{% endfor %}</tbody>
+    </table>
+    {% elif folder == 'alerts' %}
+    <table class="ehr-table">
+      <thead><tr><th class="tight"></th><th>Patient</th><th>Red flags</th><th>Patient wrote</th><th>Received</th><th></th></tr></thead>
+      <tbody>{% for a in q.alerts %}
+      <tr class="row-crit"><td class="tight"><span class="pri pri-crit">!!</span></td><td>{{ a.patient_name }}<div class="ehr-dim">{{ a.medication }}</div></td>
+        <td>{% for f in a.red_flags %}<div>{{ f.label }}</div>{% endfor %}</td>
+        <td><bdi>{{ a.message or 'Tapped a symptom' }}</bdi></td><td class="mono">{{ local_time(a.created_at) }}</td>
+        <td class="tight"><form method="post" action="/inbox/close/{{ a.id }}"><input type="hidden" name="note" value="patient contacted"><input type="hidden" name="next" value="/ehr?folder=alerts"><button class="ehr-btn">Mark handled</button></form></td></tr>
+      {% else %}<tr><td colspan="6" class="ehr-empty">No open alerts</td></tr>{% endfor %}</tbody>
+    </table>
+    {% elif folder in ('pharmacy', 'scheduling') %}{% set rows = q[folders[folder][1]] %}
+    <table class="ehr-table">
+      <thead><tr><th>Patient</th><th>Task</th><th>Details</th><th>Ref</th><th></th></tr></thead>
+      <tbody>{% for tk in rows %}
+      <tr><td>{{ tk.patient_name }}</td><td>{{ words(tk.request_type)|capitalize }}: {{ tk.medication }}</td>
+        <td><bdi>{{ tk.message or '' }}</bdi></td><td class="mono">{{ tk.id }}</td>
+        <td class="tight"><form method="post" action="/inbox/close/{{ tk.id }}"><input type="hidden" name="staff" value="{{ folders[folder][0] }}"><input type="hidden" name="next" value="/ehr?folder={{ folder }}"><button class="ehr-btn">Done</button></form></td></tr>
+      {% else %}<tr><td colspan="5" class="ehr-empty">Nothing in this pool</td></tr>{% endfor %}</tbody>
+    </table>
+    {% else %}
+    <table class="ehr-table">
+      <thead><tr><th>Patient</th><th>Medicine</th><th>Dr S recommended</th><th>Decision</th><th>Supply</th><th>Appointment</th></tr></thead>
+      <tbody>{% for p in q.decided %}{% set d = p.decision %}
+      <tr onclick="location.href='/ehr/packet/{{ p.id }}'"><td><a href="/ehr/packet/{{ p.id }}">{{ p.patient.name_en }}</a></td><td>{{ p.medication.name_en }}</td>
+        <td>{{ words(p.recommendation.action)|capitalize }}</td><td>{{ words(d.action)|capitalize }} <span class="ehr-dim">{{ d.physician }}</span></td>
+        <td>{{ (d.supply_days ~ ' days') if d.supply_days else '' }}</td><td>{{ words(d.appointment) if d.appointment else '' }}</td></tr>
+      {% else %}<tr><td colspan="6" class="ehr-empty">No decisions yet</td></tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

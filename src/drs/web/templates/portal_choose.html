@@ -1,0 +1,15 @@
+{% extends "mock_base.html" %}
+{% block title %}Patient portal{% endblock %}
+{% block body_class %}portal{% endblock %}
+{% block page %}
+<main class="portal-main">
+  <h1 class="portal-h1">Patient portal: choose a demo patient</h1>
+  <p class="portal-lede">In a live portal the patient signs in with the hospital's own login and sees only their own record. This mock-up has no login: pick one of the synthetic demo patients.</p>
+  <div class="portal-cards">
+  {% for pt in patients %}
+    <a class="portal-card" href="/portal/{{ pt.id }}"><strong>{{ pt.name_en }}</strong> <span lang="ar" dir="rtl">{{ pt.name_ar }}</span>
+      <span class="portal-sub">{{ titles[pt.id] }}</span></a>
+  {% endfor %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "ehr_base.html" %}
+{% from "_bits.html" import words, drug_pair %}
+{% block title %}{{ pkt.patient.name_en }} · chart{% endblock %}
+{% block ehr_main %}
+{% set base = '/ehr' %}{% set pt = pkt.patient %}
+<section class="ehr-banner" aria-label="Patient banner">
+  <div class="ehr-avatar" aria-hidden="true">{{ pt.name_en[0] }}</div>
+  <div><div class="ehr-name">{{ pt.name_en }} <span lang="ar" dir="rtl" class="ehr-dim">{{ pt.name_ar }}</span></div>
+    <div class="ehr-dim">{{ pt.age }} y.o. {{ 'female' if pt.sex == 'F' else 'male' }} · MRN <span class="mono">{{ pt.id }}</span></div></div>
+  <dl class="ehr-facts">
+    <div><dt>Language</dt><dd>{{ 'Arabic' if pt.language == 'ar' else 'English' }}</dd></div>
+    <div><dt>PCP</dt><dd>Dr. Demo</dd></div>
+    <div><dt>Allergies</dt><dd class="ehr-dim">Not in demo data</dd></div>
+    <div><dt>Active meds</dt><dd>{{ pkt.current_meds|length }}</dd></div>
+    <div><dt>Data as of</dt><dd class="mono">{{ pkt.as_of }}</dd></div>
+  </dl>
+</section>
+<div class="ehr-chart">
+  <nav class="ehr-activities" aria-label="Chart activities">
+    <span class="off">Summary</span><span class="off">Chart review</span>
+    <a href="#ehr-results">Results</a><a href="#ehr-meds">Medications</a>
+    <span class="off">Orders</span><span class="off">Notes</span>
+    <a href="#ehr-app" aria-current="page" class="app">{{ icon('mark') }}Dr S assistant</a>
+  </nav>
+  <section class="ehr-app" id="ehr-app">
+    <header class="ehr-app-head">
+      <span>{{ icon('mark', 18) }}<strong>Dr S · Medication assistant</strong></span>
+      <span class="ehr-dim">Opened from the chart · {{ words(pkt.request.type)|capitalize }}: {{ drug_pair(pkt.medication) }} · {{ pkt.id }}</span>
+      <span class="smart" title="Runs inside the EHR as a SMART on FHIR app: reads MedicationRequest, MedicationDispense and Observation; writes the decision back as orders and a patient message">SMART on FHIR · FHIR R4</span>
+    </header>
+    {% set m = pkt.medication %}{% if m.saudi_brands or m.label_url %}
+    <p class="meta ehr-ref">{% if m.saudi_brands %}Saudi brands (SFDA): {{ m.saudi_brands|join(', ') }}{% endif %}{% if m.rxcui %} · RxNorm {{ m.rxcui }}{% endif %}{% if m.label_url %} · <a href="{{ m.label_url }}" target="_blank" rel="noopener">label (DailyMed)</a>{% endif %}</p>{% endif %}
+    <div class="packet">
+      {% include "_packet_detail.html" %}
+      {% include "_packet_decide.html" %}
+    </div>
+    <footer class="ehr-writeback">On approval in a live integration: the refill is signed as a prescription order, any lab and appointment orders are placed, and the reply goes to the patient's portal inbox in their language</footer>
+  </section>
+</div>
+{% endblock %}

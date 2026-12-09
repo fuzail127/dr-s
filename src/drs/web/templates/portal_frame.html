@@ -1,0 +1,29 @@
+{# The EHR-tethered patient portal (D-29, mock-up). request.html and sent.html render inside it too. #}
+{% extends "mock_base.html" %}
+{% block lang %}{{ lang }}{% endblock %}
+{% block dir %}{{ 'rtl' if lang == 'ar' else 'ltr' }}{% endblock %}
+{% block body_class %}portal{% endblock %}
+{% block page %}
+{% set T = skin.text %}{% set pb = '/portal/' ~ p.id %}
+<header class="portal-bar">
+  <a class="portal-org" href="{{ pb }}?lang={{ lang }}"><span class="portal-logo" aria-hidden="true">+</span>
+    <span><strong>{{ T.org[lang] }}</strong><span class="portal-sub">{{ T.portal[lang] }}</span></span></a>
+  <span class="portal-who"><bdi>{{ p.name_ar if lang == 'ar' else p.name_en }}</bdi></span>
+  {% block lang_toggle %}
+  <nav class="seg portal-seg" aria-label="Language">
+    <a href="?lang=en{{ toggle_extra }}" lang="en" {% if lang == 'en' %}aria-current="true"{% endif %}>English</a>
+    <a href="?lang=ar{{ toggle_extra }}" lang="ar" {% if lang == 'ar' %}aria-current="true"{% endif %}>العربية</a>
+  </nav>
+  {% endblock %}
+</header>
+<nav class="portal-nav" aria-label="Portal menu">
+  {% for key, ic in [('home', 'home'), ('messages', 'message'), ('medications', 'pill'), ('results', 'flask'), ('appointments', 'calendar')] %}
+  <a href="{{ pb }}{{ '' if key == 'home' else '/' ~ key }}?lang={{ lang }}" {% if section == key or (key == 'medications' and med is defined) %}aria-current="page"{% endif %}>{{ icon(ic) }}{{ T[key][lang] }}</a>
+  {% endfor %}
+</nav>
+<main class="portal-main">
+  {% block screen %}{% endblock %}
+  <p class="portal-powered">{{ icon('mark') }}{{ T.powered[lang] }}</p>
+</main>
+<aside class="portal-backstage" dir="ltr" lang="en">{% block backstage %}{% endblock %}</aside>
+{% endblock %}

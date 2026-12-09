@@ -1,11 +1,11 @@
-{% extends "phone.html" %}
+{% extends skin.frame %}
 {% import "_label.html" as lb %}
 {% block title %}{{ p.name_en }}{% endblock %}
 {% block screen %}
 <p class="kicker"><bdi>{{ p.name_ar if lang == 'ar' else p.name_en }}</bdi></p>
 <h1 class="title">{{ t.my_medicines }}</h1>
 {% for m in p.active_meds() %}
-  {{ lb.label(drug(m), m.dose, lang, href='/patient/' ~ p.id ~ '/med/' ~ m.id ~ '?lang=' ~ lang) }}
+  {{ lb.label(drug(m), m.dose, lang, href=skin.pbase ~ '/' ~ p.id ~ '/med/' ~ m.id ~ '?lang=' ~ lang) }}
 {% endfor %}
 {% for name in p.unrecognised_meds %}
   <div class="med off">

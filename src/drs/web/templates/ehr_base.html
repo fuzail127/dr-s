@@ -1,0 +1,14 @@
+{% extends "mock_base.html" %}
+{% block body_class %}ehr{% endblock %}
+{% block page %}
+<header class="ehr-bar" role="banner">
+  <span class="ehr-product">{{ icon('monitor', 18) }}<strong>EHR</strong><span class="ehr-dim">workspace</span></span>
+  <label class="ehr-search">{{ icon('search') }}<input type="search" placeholder="Search patients, orders, results" disabled aria-label="Search (not active in the mock-up)"></label>
+  <span class="ehr-user">Dr. Demo · Family Medicine · Primary Care Clinic</span>
+</header>
+<nav class="ehr-tabs" aria-label="Workspace tabs">
+  <a href="/ehr" {% if not pkt %}aria-current="page"{% endif %}>{{ icon('inbox') }}In-tray</a>
+  {% if pkt %}<a href="/ehr/packet/{{ pkt.id }}" aria-current="page">{{ pkt.patient.name_en.split(' ')[-1] }}, {{ pkt.patient.name_en.split(' ')[0] }}<span class="x" aria-hidden="true">×</span></a>{% endif %}
+</nav>
+{% block ehr_main %}{% endblock %}
+{% endblock %}

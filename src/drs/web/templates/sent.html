@@ -1,4 +1,4 @@
-{% extends "phone.html" %}
+{% extends skin.frame %}
 {% block title %}Sent{% endblock %}
 {% block lang_toggle %}{% endblock %}
 {% block screen %}
@@ -15,12 +15,12 @@
   </div>
 {% endif %}
 <p class="ref small muted">{{ t.reference }}: <bdi class="mono" dir="ltr">{{ out.packet_id or out.ticket_id or out.alert_id }}</bdi></p>
-<p style="margin-top:24px"><a class="back" href="/patient/{{ p.id }}?lang={{ lang }}">{{ icon('arrow-left') }}{{ t.back }}</a></p>
+<p style="margin-top:24px"><a class="back" href="{{ skin.pbase }}/{{ p.id }}{{ skin.back_path }}?lang={{ lang }}">{{ icon('arrow-left') }}{{ t.back }}</a></p>
 {% endblock %}
 {% block backstage %}
 <div class="backstage">
   <h2>Behind the scenes</h2>
   <p>Route: <strong>{{ out.route.replace('_', ' ') }}</strong>{% if out.red_flags %}<br>Red flags: <span class="meta">{% for f in out.red_flags %}{{ f.rule_id }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</p>
-  <p>{% if out.packet_id %}<a href="/inbox/packet/{{ out.packet_id }}">Open the physician's packet</a>{% else %}<a href="/inbox">Open the inbox</a>{% endif %}</p>
+  <p>{% if out.packet_id %}<a href="{{ skin.ibase }}/packet/{{ out.packet_id }}">Open the physician's packet</a>{% else %}<a href="{{ skin.ibase }}">Open the inbox</a>{% endif %}</p>
 </div>
 {% endblock %}

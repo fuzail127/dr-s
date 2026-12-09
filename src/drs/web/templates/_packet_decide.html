@@ -1,0 +1,92 @@
+{# Shared by the Dr S inbox (packet.html) and the EHR-style view (ehr_packet.html). #}
+{% from "_bits.html" import words, dose, drug_pair, sev %}
+{% set rec = pkt.recommendation %}{% set chart = lab_chart(pkt) %}
+      <div class="decide">
+        <section class="card rec">
+          <div class="eyebrow">AI recommendation</div>
+          <h2 class="rec-action">{{ words(rec.action)|capitalize }}</h2>
+          {% if rec.follow_ups %}<p class="secondary" style="margin-top:4px">Plus {% for f in rec.follow_ups %}{{ follow_up(f) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+          <p style="margin-top:12px">{% if rec.has_critical %}<span class="sev sev-critical">Critical check: approving needs a written acknowledgement</span>
+             {% elif rec.one_click_approve %}<span class="sev sev-ok">{{ icon('check') }}Every check clear: one-click approval</span>
+             {% else %}<span class="sev sev-major">Review the checks before approving</span>{% endif %}</p>
+          {% set problems = pkt.checks|rejectattr('severity', 'equalto', 'ok')|list %}
+          <ul class="reasons">{% for c in problems %}<li>{{ sev(c.severity) }} <span>{{ c.message }}</span></li>
+            {% else %}<li>{{ sev('ok') }} <span>All {{ pkt.checks|length }} checks passed</span></li>{% endfor %}</ul>
+          {% if rec.unsigned_rules %}<p class="meta" style="margin-top:12px">Not yet signed off by a clinician: {{ rec.unsigned_rules|join(', ') }}</p>{% endif %}
+        </section>
+
+        {% if pkt.status == 'pending' %}
+        <form method="post" class="card stack">
+          <h2 class="card-title" style="margin-bottom:0">Your decision</h2>
+          {% if error %}<div class="notice notice-crit">{{ icon('alert', 18) }}<span>{{ error }}</span></div>{% endif %}
+          <label class="field"><span>Physician</span>
+            <input type="text" name="physician" value="{{ form.physician if form and form.physician else physician }}"></label>
+          {% if rec.has_critical %}
+          <label class="field ack"><span>Acknowledge the critical check (required to approve, kept in the audit log)</span>
+            <textarea name="critical_ack" placeholder="For example: aware of the interaction, INR ordered, patient told to stop ibuprofen">{{ form.critical_ack if form else '' }}</textarea></label>
+          {% endif %}
+          {% set s = decision_cfg.supply %}{% set picked = form.supply_choice if form and form.supply_choice else s.default_days|string %}
+          <fieldset class="field">
+            <legend>Refill length{% if not issues_supply %} (used only if you modify the plan){% endif %}</legend>
+            <div class="choices inline">
+              {% for d in s.options_days %}<label class="choice"><input type="radio" name="supply_choice" value="{{ d }}"{% if picked == d|string %} checked{% endif %}>{{ d }} days</label>{% endfor %}
+              <label class="choice"><input type="radio" name="supply_choice" value="custom"{% if picked == 'custom' %} checked{% endif %}>Other
+                <input class="days" type="number" name="supply_custom" min="{{ s.min_days }}" max="{{ s.max_days }}" step="1" inputmode="numeric"
+                       aria-label="Number of days" value="{{ form.supply_custom if form else '' }}" onfocus="this.closest('label').querySelector('input[type=radio]').checked=true"> days</label>
+            </div>
+            <span class="meta">{{ s.min_days }} to {{ s.max_days }} days</span>
+          </fieldset>
+          {% set win = form.appointment_window if form and form.appointment_window else (suggested_window or decision_cfg.default_window) %}
+          <fieldset class="field book-row">
+            <legend>Appointment</legend>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="appointment_on" value="1"{% if (form and form.appointment_on) or (not form and suggested_window) %} checked{% endif %}>
+                <span>Also book an appointment{% if suggested_window %} <span class="muted">(suggested: a review or visit is due)</span>{% endif %}</span></label>
+            </div>
+            <select name="appointment_window" aria-label="When">
+              {% for k, w in decision_cfg.appointment_windows.items() %}<option value="{{ k }}"{% if k == win %} selected{% endif %}>{{ w.en|capitalize }}</option>{% endfor %}
+            </select>
+            <span class="meta">A booking task goes to the care team, and the patient is told in their language</span>
+          </fieldset>
+          {% set qn = decision_cfg.quick_notes or {} %}{% set ticked = form.quick_notes if form and form.quick_notes else [] %}
+          {% if qn %}
+          <fieldset class="field">
+            <legend>Note to the patient (required to modify or reject). Tick any that apply: each is sent in the patient's language</legend>
+            <div class="choices quick-notes">
+              {% for k, n in qn.items() %}<label class="choice"><input type="checkbox" name="quick_notes" value="{{ k }}"{% if k in ticked %} checked{% endif %}>
+                <span>{{ n.en }}{% if pkt.patient.language == 'ar' %}<span lang="ar" dir="rtl">{{ n.ar }}</span>{% endif %}</span></label>{% endfor %}
+            </div>
+          </fieldset>
+          {% endif %}
+          <label class="field"><span>{% if qn %}Anything else (optional){% else %}Note to the patient (required to modify or reject, sent with the reply){% endif %}</span>
+            <textarea name="note" dir="auto">{{ form.note if form else '' }}</textarea>
+            {% if pkt.patient.language == 'ar' %}<span class="meta">This patient reads Arabic. Typed text is sent exactly as you write it, so write it in Arabic or use the ticked notes</span>{% endif %}</label>
+          <div class="actions">
+            <button class="btn btn-primary" name="action" value="approve">{{ icon('check') }}{{ 'Approve, one click' if rec.one_click_approve else 'Approve the recommendation' }}</button>
+            {% for a in actions if a != 'approve' %}<button class="btn btn-s" name="action" value="{{ a }}">{{ words(a)|capitalize }}</button>{% endfor %}
+          </div>
+        </form>
+        {% else %}
+        <section class="card next-up">
+          {% if next_pkt %}
+          <span class="small secondary">Next waiting: <strong>{{ next_pkt.patient.name_en }}</strong>, {{ words(next_pkt.request.type) }}</span>
+          <a class="btn btn-primary" href="{{ base }}/packet/{{ next_pkt.id }}">Next packet{{ icon('chevron') }}</a>
+          {% else %}
+          <span class="small secondary">{{ icon('check') }} Nothing else waiting for your decision</span>
+          <a class="btn" href="{{ base }}">Back to the inbox</a>
+          {% endif %}
+        </section>
+        <section class="card stack">
+          <div>
+            <div class="eyebrow">Decision</div>
+            <h2 class="rec-action">{{ words(pkt.decision.action)|capitalize }}</h2>
+            <p class="small secondary">{{ pkt.decision.physician }} · <span class="mono">{{ local_time(pkt.decision.at, with_date=True) }}</span>{% if pkt.decision.action != 'approve' %} · AI recommended {{ words(rec.action) }}{% endif %}</p>
+          </div>
+          {% if pkt.decision.supply_days %}<div><div class="eyebrow">Refill length</div><p>{{ pkt.decision.supply_days }} days</p></div>{% endif %}
+          {% if pkt.decision.appointment %}<div><div class="eyebrow">Appointment</div><p>{{ decision_cfg.appointment_windows[pkt.decision.appointment].en|capitalize }} · booking task <span class="mono">{{ pkt.decision.appointment_ticket }}</span> in the care-team queue</p></div>{% endif %}
+          {% if pkt.decision.critical_ack %}<div><div class="eyebrow">Critical acknowledgement</div><p>{{ pkt.decision.critical_ack }}</p></div>{% endif %}
+          {% if pkt.decision.note %}<div><div class="eyebrow">Note</div><p>{{ pkt.decision.note }}</p></div>{% endif %}
+          {% if reply %}<div><div class="eyebrow">Sent to the patient</div><p class="msg" dir="auto" style="margin:0">{{ reply }}</p></div>{% endif %}
+        </section>
+        {% endif %}
+      </div>

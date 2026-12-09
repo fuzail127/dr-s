@@ -1,0 +1,9 @@
+{% extends "portal_frame.html" %}
+{% block title %}Test results · portal{% endblock %}
+{% block screen %}
+<h1 class="portal-h1">{{ skin.text.results[lang] }}</h1>
+{% if latest_labs %}
+<table class="portal-table"><thead><tr><th></th><th>{{ skin.text.latest[lang] }}</th><th>{{ skin.text.date[lang] }}</th></tr></thead>
+<tbody>{% for lab in latest_labs %}<tr><td>{{ lab_name(lab.test) }}</td><td><bdi dir="ltr"><span class="mono">{{ '%g'|format(lab.value) }}</span> {{ lab.unit }}</bdi></td><td class="mono"><bdi dir="ltr">{{ lab.date }}</bdi></td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="portal-sub">{{ skin.text.none[lang] }}</p>{% endif %}
+{% endblock %}

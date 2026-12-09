@@ -1,9 +1,9 @@
-{% extends "phone.html" %}
+{% extends skin.frame %}
 {% import "_label.html" as lb %}
 {% set toggle_extra = '&type=' ~ rtype if rtype else '' %}
 {% block title %}{{ drug(med).name_en }}{% endblock %}
 {% block screen %}
-<a class="back" href="/patient/{{ p.id }}?lang={{ lang }}">{{ icon('arrow-left') }}{{ t.back }}</a>
+<a class="back" href="{{ skin.pbase }}/{{ p.id }}{{ skin.back_path }}?lang={{ lang }}">{{ icon('arrow-left') }}{{ t.back }}</a>
 {{ lb.label(drug(med), med.dose, lang) }}
 
 {% if not rtype %}
@@ -14,7 +14,7 @@
   {% endfor %}
   </div>
 {% else %}
-  <form method="post" action="/patient/{{ p.id }}/med/{{ med.id }}">
+  <form method="post" action="{{ skin.pbase }}/{{ p.id }}/med/{{ med.id }}">
     <input type="hidden" name="type" value="{{ rtype }}"><input type="hidden" name="lang" value="{{ lang }}">
     <h2 class="visually-hidden">{{ t.what_help }}</h2>
     <div class="picked" style="margin-top:16px"><span>{{ chat.request_types[rtype][lang] }}</span><a href="?lang={{ lang }}">{{ t.change_type }}</a></div>

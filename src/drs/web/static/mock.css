@@ -1,0 +1,139 @@
+/* Integration mock-ups (D-29): an EHR-style physician workspace and an EHR-tethered patient portal.
+   Generic hospital-software conventions (patient banner, in-tray folders, activity tabs, portal tiles);
+   deliberately not any vendor's branding or colours. Loaded after app.css, scoped by body class. */
+
+/* ---- demo strip: on every mock-up page ------------------------------------------------ */
+.demo-strip { display: flex; align-items: center; gap: 16px; padding: 6px 16px; font-size: 12px; line-height: 16px;
+              background: #1c1a17; color: #e9e6df; flex-wrap: wrap; }
+.demo-tag { font-weight: 600; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px; background: #f2c94c; color: #1c1a17; }
+.demo-strip nav { display: flex; gap: 4px; }
+.demo-strip nav a { color: #e9e6df; padding: 2px 8px; border-radius: 6px; }
+.demo-strip nav a[aria-current] { background: rgba(255,255,255,.16); }
+.demo-note { margin-inline-start: auto; color: #b7b1a6; }
+
+/* ---- EHR workspace -------------------------------------------------------------------- */
+body.ehr { --ehr-navy: #23364d; --ehr-blue: #2f6db3; --ehr-line: #d5dbe3; --ehr-bg: #eef1f5; --ehr-dim: #5b6676;
+           background: var(--ehr-bg); font-size: 13px; line-height: 18px; }
+.ehr-dim { color: var(--ehr-dim); font-weight: 400; }
+.ehr-bar { display: flex; align-items: center; gap: 16px; height: 44px; padding: 0 16px; background: var(--ehr-navy); color: #fff; }
+.ehr-product { display: inline-flex; align-items: center; gap: 8px; }
+.ehr-product .ehr-dim { color: #b9c6d6; }
+.ehr-search { display: flex; align-items: center; gap: 6px; flex: 0 1 360px; padding: 0 10px; height: 28px; border-radius: 4px; background: rgba(255,255,255,.12); color: #b9c6d6; }
+.ehr-search input { all: unset; flex: 1; color: #fff; font-size: 13px; }
+.ehr-user { margin-inline-start: auto; color: #d9e1ea; }
+.ehr-tabs { display: flex; gap: 2px; padding: 4px 8px 0; background: #d9dfe7; border-bottom: 1px solid var(--ehr-line); }
+.ehr-tabs a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 6px 6px 0 0; color: #34404f; background: #c9d1dc; }
+.ehr-tabs a[aria-current] { background: #fff; color: #111; font-weight: 600; }
+.ehr-tabs .x { color: #8a95a3; font-weight: 400; margin-inline-start: 6px; }
+
+.ehr-inbox { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 110px); }
+.ehr-folders { background: #f8f9fb; border-inline-end: 1px solid var(--ehr-line); padding: 8px 0; }
+.ehr-folders-head { padding: 6px 14px; font-weight: 600; color: var(--ehr-dim); text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }
+.ehr-folders a { display: flex; align-items: center; gap: 8px; padding: 6px 14px; color: #253242; }
+.ehr-folders a:hover { background: #e9eef5; }
+.ehr-folders a[aria-current] { background: #dce7f5; font-weight: 600; box-shadow: inset 3px 0 0 var(--ehr-blue); }
+.ehr-folders a.urgent { color: var(--crit); font-weight: 600; }
+.ehr-folders .count { margin-inline-start: auto; font-family: var(--mono); font-size: 12px; color: var(--ehr-dim); }
+.ehr-hint { margin: 16px 14px 0; font-size: 12px; color: var(--ehr-dim); }
+.ehr-list { background: #fff; }
+.ehr-list-head { display: flex; align-items: baseline; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--ehr-line); }
+.ehr-list-head h1 { margin: 0; font-size: 16px; line-height: 22px; }
+.ehr-table { width: 100%; border-collapse: collapse; }
+.ehr-table th { text-align: start; font-weight: 600; font-size: 12px; color: var(--ehr-dim); background: #f3f5f8; padding: 6px 10px; border-bottom: 1px solid var(--ehr-line); }
+.ehr-table td { padding: 7px 10px; border-bottom: 1px solid #e8ecf1; vertical-align: top; }
+.ehr-table tbody tr[onclick] { cursor: pointer; }
+.ehr-table tbody tr:hover td { background: #f4f8fd; }
+.ehr-table .tight { width: 1%; white-space: nowrap; }
+.ehr-table tr.row-crit td { background: #fff6f5; }
+.ehr-empty { color: var(--ehr-dim); text-align: center; padding: 24px !important; }
+.pri { display: inline-grid; place-items: center; min-width: 22px; height: 18px; border-radius: 3px; font: 700 11px/1 var(--sans); }
+.pri-crit { background: var(--crit); color: #fff; }
+.pri-warn { background: #f0b429; color: #3b2a00; }
+.pri-ok { background: #d8efe3; color: #13633f; }
+.ehr-btn { font: inherit; font-size: 12px; padding: 3px 10px; border: 1px solid #b8c3d1; border-radius: 4px; background: #fff; cursor: pointer; }
+.ehr-btn:hover { background: #eef3f9; }
+
+.ehr-banner { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #fff; border-bottom: 2px solid var(--ehr-blue); flex-wrap: wrap; }
+.ehr-avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #dbe5f1; color: var(--ehr-navy); font-weight: 700; font-size: 16px; }
+.ehr-name { font-size: 17px; line-height: 22px; font-weight: 600; }
+.ehr-facts { display: flex; gap: 24px; margin: 0 0 0 auto; flex-wrap: wrap; }
+.ehr-facts dt { font-size: 11px; color: var(--ehr-dim); text-transform: uppercase; letter-spacing: .03em; }
+.ehr-facts dd { margin: 0; font-weight: 600; }
+.ehr-chart { display: grid; grid-template-columns: 180px 1fr; min-height: calc(100vh - 170px); }
+.ehr-activities { display: flex; flex-direction: column; background: var(--ehr-navy); padding: 8px 0; }
+.ehr-activities a, .ehr-activities span { padding: 8px 14px; color: #d9e1ea; display: flex; align-items: center; gap: 8px; }
+.ehr-activities .off { color: #7f8fa3; cursor: default; }
+.ehr-activities a:hover { background: rgba(255,255,255,.08); }
+.ehr-activities a[aria-current] { background: #fff; color: var(--ehr-navy); font-weight: 600; }
+.ehr-app { padding: 12px 16px 24px; min-width: 0; }
+.ehr-app-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 8px 12px; background: #fff;
+                border: 1px solid var(--ehr-line); border-top: 3px solid var(--accent); border-radius: 4px; }
+.ehr-app-head > span:first-child { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); }
+.ehr-app-head .smart { margin-inline-start: auto; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #e7eef8; color: #24466f; }
+.ehr-ref { margin: 8px 2px 0; }
+.ehr-writeback { margin-top: 12px; padding: 8px 12px; font-size: 12px; color: var(--ehr-dim); background: #fff; border: 1px dashed #b8c3d1; border-radius: 4px; }
+/* The embedded Dr S app: tighter cards so it reads as a panel inside the chart */
+.ehr .ehr-app .packet { margin-top: 12px; gap: 12px; }
+.ehr .ehr-app .card { border-radius: 4px; padding: 14px; box-shadow: none; border-color: var(--ehr-line); }
+.ehr .ehr-app .decide { top: 8px; }
+
+/* ---- patient portal ------------------------------------------------------------------- */
+body.portal { --pt-navy: #1f3f66; --pt-blue: #2b6cb0; --pt-soft: #eaf1f9; background: #f4f6f9; }
+.portal-bar { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: var(--pt-navy); color: #fff; flex-wrap: wrap; }
+.portal-org { display: inline-flex; align-items: center; gap: 10px; color: #fff; }
+.portal-org strong { display: block; font-size: 16px; line-height: 20px; }
+.portal-logo { width: 32px; height: 32px; border-radius: 8px; background: #fff; color: var(--pt-navy); display: grid; place-items: center; font: 700 22px/1 var(--sans); }
+.portal-bar .portal-sub { color: #c9d6e6; }
+.portal-who { margin-inline-start: auto; color: #e3ebf5; }
+.portal-bar .portal-seg { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); }
+.portal-bar .portal-seg a { color: #e3ebf5; }
+.portal-bar .portal-seg a[aria-current] { background: #fff; color: var(--pt-navy); }
+.portal-nav { display: flex; gap: 4px; padding: 0 16px; background: #fff; border-bottom: 1px solid #dde3ea; overflow-x: auto; }
+.portal-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 12px 12px; color: #2d3b4c; border-bottom: 3px solid transparent; white-space: nowrap; }
+.portal-nav a[aria-current] { border-bottom-color: var(--pt-blue); color: var(--pt-navy); font-weight: 600; }
+.portal-main { max-width: 880px; margin: 0 auto; padding: 24px 20px 40px; }
+.portal-h1 { font-size: 24px; line-height: 32px; margin: 0 0 12px; color: #14263d; }
+.portal-sub { display: block; font-size: 13px; color: #5b6676; }
+.portal-lede { color: #3e4a59; max-width: 44rem; }
+.portal-alert { display: flex; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: 10px; border-radius: 10px;
+                background: var(--pt-soft); color: #14263d; border: 1px solid #cddcee; }
+.portal-alert.appt { background: #fff8e6; border-color: #f1dca4; }
+.portal-alert > span { flex: 1; }
+.portal-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 24px; }
+.portal-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 8px; border-radius: 12px;
+               background: #fff; border: 1px solid #dde3ea; color: var(--pt-navy); font-weight: 600; text-align: center; }
+.portal-tile:hover { border-color: var(--pt-blue); background: #fbfdff; }
+.portal-panel { background: #fff; border: 1px solid #dde3ea; border-radius: 12px; padding: 18px; }
+.portal-panel h2 { margin: 0; font-size: 17px; line-height: 24px; }
+.portal-meds { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.portal-meds li { padding: 14px; border: 1px solid #dde3ea; border-radius: 10px; background: #fff; display: grid; gap: 10px; }
+.portal-meds li.off { color: #5b6676; background: #f8f9fb; }
+.portal-med-name strong { font-size: 16px; }
+.portal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.portal-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid #b9c9dc; color: var(--pt-navy); background: #fff; font-size: 13px; }
+.portal-btn.primary { background: var(--pt-blue); border-color: var(--pt-blue); color: #fff; }
+.portal-btn:hover { filter: brightness(.97); }
+.portal-msg { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+.portal-msg header { display: flex; align-items: center; gap: 8px; justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap; }
+.portal-msg.appt { border-inline-start: 4px solid #e0b43a; }
+.portal-msg p { margin: 0; }
+.portal-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde3ea; border-radius: 10px; overflow: hidden; }
+.portal-table th, .portal-table td { padding: 10px 14px; text-align: start; border-bottom: 1px solid #edf0f4; }
+.portal-table th { background: #f3f6fa; font-size: 12px; color: #5b6676; }
+.portal-powered { display: flex; align-items: center; gap: 6px; margin-top: 28px; font-size: 12px; color: #6b7685; }
+.portal-cards { display: grid; gap: 10px; margin-top: 16px; }
+.portal-card { display: block; padding: 14px 16px; background: #fff; border: 1px solid #dde3ea; border-radius: 10px; color: #14263d; }
+.portal-card:hover { border-color: var(--pt-blue); }
+.portal-backstage { max-width: 880px; margin: 0 auto 32px; padding: 0 20px; font-size: 12px; color: #5b6676; }
+.portal-backstage:empty { display: none; }
+/* The shared request form renders inside the portal: give it a white panel */
+.portal .portal-main > form, .portal .portal-main > .done, .portal .portal-main > .emergency { background: #fff; border: 1px solid #dde3ea; border-radius: 12px; padding: 18px; }
+.portal .portal-main > .med { margin: 12px 0; }
+
+@media (max-width: 760px) {
+  .portal-tiles { grid-template-columns: repeat(2, 1fr); }
+  .ehr-inbox, .ehr-chart { grid-template-columns: 1fr; }
+  .ehr-activities { flex-direction: row; overflow-x: auto; }
+  .ehr-facts { margin: 0; }
+  .demo-note { display: none; }
+}

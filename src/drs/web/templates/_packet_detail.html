@@ -1,0 +1,83 @@
+{# Shared by the Dr S inbox (packet.html) and the EHR-style view (ehr_packet.html). #}
+{% from "_bits.html" import words, dose, drug_pair, sev %}
+{% set rec = pkt.recommendation %}{% set chart = lab_chart(pkt) %}
+      <div>
+        <section class="card">
+          <h2 class="card-title">Patient's issue</h2>
+          <p class="pre">{{ pkt.issue_summary }}</p>
+        </section>
+
+        {% if chart %}{% set lab = chart.lab %}
+        <section class="card chart">
+          <div class="eyebrow">{{ lab.name }}, last {{ lab.history|length }} results</div>
+          <div class="figure"><strong>{{ '%g'|format(lab.latest.value) }}</strong><span class="secondary">{{ lab.latest.unit }}</span>
+            <span class="small muted">{{ lab.trend }} · last result {{ lab.latest.date }}, {{ lab.latest.days_ago }} days ago</span></div>
+          <svg viewBox="0 0 {{ chart.w }} {{ chart.h }}" role="img" aria-label="{{ lab.name }} over time: {% for pt in chart.points %}{{ pt.value }} in {{ pt.date }}{% if not loop.last %}, {% endif %}{% endfor %}">
+            {% for b in chart.bands %}
+              <rect class="band-{{ b.severity }}" x="{{ chart.left }}" y="{{ b.y }}" width="{{ chart.right - chart.left }}" height="{{ b.h }}"/>
+              <line class="edge edge-{{ b.severity }}" x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ b.edge }}" y2="{{ b.edge }}"/>
+              <text class="band-label {{ b.severity }}" x="{{ chart.right - 4 }}" y="{{ b.edge + 14 if b.label.startswith('below') else b.edge - 6 }}" text-anchor="end">{{ b.severity }} {{ b.label }}</text>
+            {% endfor %}
+            {% for g in chart.grid %}
+              <line class="gridline" x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ g.y }}" y2="{{ g.y }}"/>
+              <text class="axis" x="{{ chart.left - 10 }}" y="{{ g.y + 4 }}" text-anchor="end">{{ g.label }}</text>
+            {% endfor %}
+            {% if chart.as_of %}
+              <line class="asof" x1="{{ chart.as_of.x }}" x2="{{ chart.as_of.x }}" y1="{{ chart.top }}" y2="{{ chart.bottom }}"/>
+              <text class="axis" x="{{ chart.as_of.x }}" y="{{ chart.h - 6 }}" text-anchor="end">today, {{ chart.as_of.label }}</text>
+            {% endif %}
+            <polyline class="trend" points="{{ chart.line }}"/>
+            {% for pt in chart.points %}
+              <circle class="pt {{ pt.zone or '' }}" cx="{{ pt.x }}" cy="{{ pt.y }}" r="4"/>
+              <text class="val" x="{{ pt.x }}" y="{{ pt.y - 12 }}" text-anchor="{{ 'start' if loop.first else 'middle' }}">{{ pt.value }}</text>
+              <text class="axis" x="{{ pt.x }}" y="{{ chart.h - 6 }}" text-anchor="{{ 'start' if loop.first else 'middle' }}">{{ pt.date }}</text>
+            {% endfor %}
+          </svg>
+        </section>
+        {% endif %}
+
+        <section class="card" id="ehr-results">
+          <h2 class="card-title">Relevant labs</h2>
+          {% if pkt.relevant_labs %}
+          <table class="list" style="box-shadow:none">
+            <thead><tr><th>Test</th><th>Latest</th><th>Date</th><th>Earlier</th></tr></thead>
+            <tbody>
+            {% for lab in pkt.relevant_labs %}
+            <tr><td>{{ lab.name }}</td>
+              {% if lab.latest %}
+                <td><span class="mono">{{ '%g'|format(lab.latest.value) }}</span> <span class="small muted">{{ lab.latest.unit }}</span></td>
+                <td><span class="mono small">{{ lab.latest.date }}</span> <span class="small muted">{{ lab.latest.days_ago }} days ago</span></td>
+                <td><span class="small secondary">{{ lab.trend }}</span>{% if lab.history|length > 1 %} <span class="mono small muted">{% for h in lab.history[1:] %}{{ '%g'|format(h.value) }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</td>
+              {% else %}<td colspan="3">{{ sev('major') }} <span class="small">No result on record</span></td>{% endif %}</tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          {% else %}<p class="muted">No monitoring labs for this medicine</p>{% endif %}
+        </section>
+
+        <section class="card" id="ehr-meds">
+          <h2 class="card-title">Current medicines <span class="small muted" style="font-weight:400">reconciled with what the patient says</span></h2>
+          <ul class="meds">
+            {% for m in pkt.current_meds %}
+            <li>
+              {{ drug_pair(m, strong=True) }}
+              <div class="small muted">{{ 'On record' if m.on_record else 'Not on record' }} · {{ 'taking' if m.patient_taking else 'not taking' }}{% if m.last_dispensed %} · last dispensed <span class="mono">{{ m.last_dispensed }}</span>{% endif %}</div>
+              {% if m.discrepancies %}<div class="flags">{% for x in m.discrepancies %}<div>{{ sev(x.severity) }} <span class="small">{{ x.message }}</span></div>{% endfor %}</div>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Checks <span class="meta">{{ pkt.checks|length }}</span></h2>
+          <table class="list" style="box-shadow:none">
+            <tbody>
+            {% for c in pkt.checks %}
+            <tr><td class="tight">{{ sev(c.severity) }}</td><td>{{ c.message }}</td>
+                <td class="tight end"><span class="meta">{{ c.id }}{% if not c.signed_off %} · not signed off{% endif %}</span></td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </section>
+      </div>
+

@@ -1,0 +1,9 @@
+{% extends "portal_frame.html" %}
+{% block title %}Messages · portal{% endblock %}
+{% block screen %}
+<h1 class="portal-h1">{{ skin.text.messages[lang] }}</h1>
+{% for msg in messages %}
+  <article class="portal-msg"><header><strong>{{ skin.text.from_team[lang] }}</strong><span class="portal-sub mono" dir="ltr">{{ local_time(msg.at, with_date=True) }} · {{ msg.ref }}</span></header>
+    <p dir="auto">{{ msg.text }}</p></article>
+{% else %}<p class="portal-sub">{{ skin.text.none[lang] }}</p>{% endfor %}
+{% endblock %}

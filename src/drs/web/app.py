@@ -18,7 +18,7 @@ from .. import decide as decisions
 from ..models import LANGUAGES, PHYSICIAN_ACTIONS, SEVERITY_ORDER, PatientRequest
 from ..rules import RuleError
 from ..store import Store
-from . import forms, view
+from . import forms, integration, skins, view
 from .access import PasswordGate
 
 HERE = Path(__file__).parent
@@ -33,7 +33,7 @@ def _follow_up(code: str) -> str:
 
 
 TEMPLATES.env.globals.update(follow_up=_follow_up, icon=view.icon, strength=view.strength,
-                             dosage_form=view.dosage_form, lab_chart=view.lab_chart,
+                             dosage_form=view.dosage_form, lab_chart=view.lab_chart, lab_name=rules.lab_name,
                              local_time=view.local_time, waited=view.waited)
 PHYSICIAN_COOKIE = "drs_physician"  # remembers the name typed on the last decision (demo only, not auth)
 
@@ -64,12 +64,12 @@ def create_app(store: Store | None = None) -> FastAPI:
     def page(request: Request, name: str, status: int = 200, **ctx) -> HTMLResponse:
         return TEMPLATES.TemplateResponse(request, name, ctx, status_code=status)
 
-    def chat_ctx(patient_id: str, lang: str | None) -> dict:
+    def chat_ctx(patient_id: str, lang: str | None, skin: dict = skins.APP) -> dict:
         p = data.get_patient(patient_id)
         lang = lang if lang in LANGUAGES else p.language
         chat = rules.patient_chat()
         return {"p": p, "lang": lang, "chat": chat, "t": {k: v[lang] for k, v in chat["ui"].items()},
-                "drug": lambda m: rules.drug(m.drug)}
+                "drug": lambda m: rules.drug(m.drug), "skin": skin}
 
     @app.exception_handler(KeyError)
     async def not_found(request: Request, exc: KeyError):
@@ -111,18 +111,16 @@ def create_app(store: Store | None = None) -> FastAPI:
         messages = list(reversed(st.outbox(patient_id)))
         return page(request, "patient.html", messages=messages, **ctx)
 
-    @app.get("/patient/{patient_id}/med/{med_id}")
-    def request_form(request: Request, patient_id: str, med_id: str, lang: str | None = None, type: str = ""):
-        ctx = chat_ctx(patient_id, lang)
+    def request_form(request: Request, patient_id: str, med_id: str, lang: str | None, rtype: str, skin: dict):
+        ctx = chat_ctx(patient_id, lang, skin)
         med = ctx["p"].med(med_id)
         others = [d for d in rules.drugs().values() if d.otc and d.id not in {m.drug for m in ctx["p"].active_meds()}]
-        rtype = type if type in ctx["chat"]["request_types"] else ""
+        rtype = rtype if rtype in ctx["chat"]["request_types"] else ""
         return page(request, "request.html", med=med, rtype=rtype, others=others, f={}, **ctx)
 
-    @app.post("/patient/{patient_id}/med/{med_id}")
-    async def send_request(request: Request, patient_id: str, med_id: str):
+    async def send_request(request: Request, patient_id: str, med_id: str, skin: dict):
         form = await request.form()
-        ctx = chat_ctx(patient_id, str(form.get("lang", "")))
+        ctx = chat_ctx(patient_id, str(form.get("lang", "")), skin)
         rtype = str(form.get("type", ""))
         med = ctx["p"].med(med_id)
         if rtype not in ctx["chat"]["request_types"]:
@@ -142,6 +140,14 @@ def create_app(store: Store | None = None) -> FastAPI:
         out = pipeline.submit_request(req, st)
         return page(request, "sent.html", out=out, med=med, **ctx)
 
+    @app.get("/patient/{patient_id}/med/{med_id}")
+    def app_request_form(request: Request, patient_id: str, med_id: str, lang: str | None = None, type: str = ""):
+        return request_form(request, patient_id, med_id, lang, type, skins.APP)
+
+    @app.post("/patient/{patient_id}/med/{med_id}")
+    async def app_send_request(request: Request, patient_id: str, med_id: str):
+        return await send_request(request, patient_id, med_id, skins.APP)
+
     # ---- physician side ------------------------------------------------------------------
     def queues() -> dict:
         """Everything the inbox rail counts: open alerts, pending packets, open tickets per queue, decided."""
@@ -158,12 +164,13 @@ def create_app(store: Store | None = None) -> FastAPI:
     def inbox(request: Request):
         return page(request, "inbox.html", q=queues())
 
-    def packet_page(request: Request, packet_id: str, status: int = 200, **extra) -> HTMLResponse:
+    def packet_page(request: Request, packet_id: str, status: int = 200, template: str = "packet.html",
+                    **extra) -> HTMLResponse:
         pkt = st.get("packets", packet_id)
         reply = next((m["text"] for m in reversed(st.outbox(pkt["patient"]["id"])) if m["ref"] == packet_id), None)
         q = queues()
         next_pkt = next((p for p in q["pending"] if p["id"] != packet_id), None)  # same order as the inbox
-        return page(request, "packet.html", status, pkt=pkt, actions=PHYSICIAN_ACTIONS, reply=reply,
+        return page(request, template, status, pkt=pkt, actions=PHYSICIAN_ACTIONS, reply=reply,
                     decision_cfg=rules.decisions(), suggested_window=decisions.suggested_window(pkt),
                     issues_supply=decisions.issues_supply("approve", pkt["recommendation"]["action"]),
                     severity_order=SEVERITY_ORDER, q=q, next_pkt=next_pkt,
@@ -173,8 +180,7 @@ def create_app(store: Store | None = None) -> FastAPI:
     def show_packet(request: Request, packet_id: str):
         return packet_page(request, packet_id)
 
-    @app.post("/inbox/packet/{packet_id}")
-    async def decide(request: Request, packet_id: str):
+    async def decide(request: Request, packet_id: str, base: str = "/inbox", template: str = "packet.html"):
         form = await request.form()
         fields = {k: str(form.get(k, "")) for k in ("action", "physician", "note", "critical_ack", "supply_choice",
                                                     "supply_custom", "appointment_on", "appointment_window")}
@@ -187,12 +193,16 @@ def create_app(store: Store | None = None) -> FastAPI:
                                      quick_notes=form.getlist("quick_notes"))
         except ValueError as exc:  # missing note or acknowledgement: show it, keep what was typed
             fields["quick_notes"] = form.getlist("quick_notes")
-            return packet_page(request, packet_id, 400, error=str(exc), form=fields)
-        done = RedirectResponse(f"/inbox/packet/{packet_id}", status_code=303)
+            return packet_page(request, packet_id, 400, template=template, error=str(exc), form=fields)
+        done = RedirectResponse(f"{base}/packet/{packet_id}", status_code=303)
         if fields["physician"].strip():
             done.set_cookie(PHYSICIAN_COOKIE, fields["physician"].strip()[:80], max_age=30 * 86400,
                             httponly=True, samesite="lax")
         return done
+
+    @app.post("/inbox/packet/{packet_id}")
+    async def inbox_decide(request: Request, packet_id: str):
+        return await decide(request, packet_id)
 
     @app.post("/inbox/close/{item_id}")
     async def close(request: Request, item_id: str):
@@ -201,8 +211,11 @@ def create_app(store: Store | None = None) -> FastAPI:
             pipeline.close_item(item_id, str(form.get("staff", "")) or DEMO_PHYSICIAN, st, note=str(form.get("note", "")))
         except ValueError as exc:
             return page(request, "error.html", 400, message=str(exc))
-        return RedirectResponse("/inbox", status_code=303)
+        back = str(form.get("next", ""))
+        return RedirectResponse(back if back.startswith("/") and not back.startswith("//") else "/inbox", status_code=303)
 
+    integration.register(app, st, page=page, chat_ctx=chat_ctx, queues=queues, packet_page=packet_page,
+                         request_form=request_form, send_request=send_request, decide=decide)
     rules.patient_chat()  # fail at startup, not mid-demo, if the chat file doesn't match the rules
     return app
 

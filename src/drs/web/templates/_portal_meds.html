@@ -1,0 +1,15 @@
+{% set T = skin.text %}
+<ul class="portal-meds">
+{% for m in p.active_meds() %}{% set d = drug(m) %}
+  <li>
+    <div class="portal-med-name"><strong><bdi>{{ d.name_ar if lang == 'ar' else d.name_en }}</bdi></strong>
+      <span class="portal-sub"><bdi dir="ltr">{{ m.dose }}</bdi>{% if m.dispenses %} · {{ T.last_filled[lang] }} <bdi class="mono" dir="ltr">{{ m.dispenses[-1] }}</bdi>{% endif %}</span></div>
+    <div class="portal-actions">
+      {% for key, label in chat.request_types.items() %}
+      <a class="portal-btn{{ ' primary' if loop.first }}" href="/portal/{{ p.id }}/med/{{ m.id }}?type={{ key }}&lang={{ lang }}">{{ label[lang] }}</a>
+      {% endfor %}
+    </div>
+  </li>
+{% endfor %}
+{% for name in p.unrecognised_meds %}<li class="off"><div class="portal-med-name"><bdi dir="ltr">{{ name }}</bdi><span class="portal-sub">{{ t.not_covered }}</span></div></li>{% endfor %}
+</ul>

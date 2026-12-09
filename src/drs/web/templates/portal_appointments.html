@@ -1,0 +1,9 @@
+{% extends "portal_frame.html" %}
+{% block title %}Appointments · portal{% endblock %}
+{% block screen %}
+<h1 class="portal-h1">{{ skin.text.appointments[lang] }}</h1>
+{% for a in appointments %}
+  <article class="portal-msg appt"><header>{{ icon('calendar', 18) }}<strong>{{ skin.text.appt_requested[lang] }} {{ windows[a.answers.window][lang] }}</strong></header>
+    <p>{{ skin.text.team_will_call[lang] }}. <span class="portal-sub" dir="ltr">({{ a.medication }}, {{ a.status }}, {{ a.id }})</span></p></article>
+{% else %}<p class="portal-sub">{{ skin.text.none[lang] }}</p>{% endfor %}
+{% endblock %}

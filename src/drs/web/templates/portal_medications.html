@@ -1,0 +1,7 @@
+{% extends "portal_frame.html" %}
+{% block title %}Medications · portal{% endblock %}
+{% block screen %}
+<h1 class="portal-h1">{{ skin.text.medications[lang] }}</h1>
+<p class="portal-sub">{{ skin.text.med_help[lang] }}</p>
+{% include "_portal_meds.html" %}
+{% endblock %}
