@@ -23,10 +23,10 @@ Every figure below was checked against the source on 2026-12-08. Most discrepanc
 
 **The problem is common and harmful**
 
-- Medication discrepancies occur in **up to 70%** of patients at hospital admission or discharge, and almost a third of those could cause harm. [1]
+- Medication history errors occur in **up to 67%** of hospital admissions, and 11–59% of those errors were judged clinically important. [2]
 - **Over a quarter** of hospital prescribing errors come from incomplete medication histories at admission; **60–67%** of patients had at least one omission or commission error. [2]
 - **Saudi data, Eastern Province:** 1,091 discrepancies across 1,419 medicines in 328 patients; 491 (41.6%) were reconciliation errors, affecting **54% of patients**. [3]
-- **Saudi data, Riyadh:** inaccurate admission medication histories were common and could harm patients if undetected; the same patient may get prescriptions from physicians at different facilities. [4]
+- **Saudi data, Riyadh:** 37% of patients on 5+ medicines had at least one discrepancy; inaccurate admission medication histories were common and could harm patients if undetected; the same patient may get prescriptions from physicians at different facilities. [4]
 
 **Doing it by hand is slow, and the inbox keeps growing**
 
@@ -47,12 +47,12 @@ Every figure below was checked against the source on 2026-12-08. Most discrepanc
 
 ### References (Vancouver)
 
-1. Mueller SK, Sponsler KC, Kripalani S, Schnipper JL. Hospital-based medication reconciliation practices: a systematic review. Arch Intern Med. 2012;172(14):1057–69.
-2. Tam VC, Knowles SR, Cornish PL, et al. Frequency, type and clinical importance of medication history errors at admission to hospital: a systematic review. CMAJ. 2005;173(5):510–5.
-3. Mazhar F, Akram S, Al-Osaimi YA, Haider N. Medication reconciliation errors in a tertiary care hospital in Saudi Arabia: admission discrepancies and risk factors. Pharm Pract (Granada). 2017;15(1):864.
-4. Accuracy of the medication history at admission to hospital in Saudi Arabia. Saudi Pharm J. 2011;19(4):263–7. doi:10.1016/j.jsps.2011.04.006 *(add authors from the PDF)*
-5. DeAntonio JH, Nguyen T, Chenault G, et al. Medications and patient safety in the trauma setting: a systematic review. World J Emerg Surg. 2019. doi:10.1186/s13017-019-0225-6
-6. Arndt BG, Micek MA, Rule A, Shafer CM, Baltus JJ, Sinsky CA. More tethered to the EHR: EHR workload trends among academic primary care physicians, 2019–2023. Ann Fam Med. 2024;22(1):12–8.
+1. Mueller SK, Sponsler KC, Kripalani S, Schnipper JL. Hospital-based medication reconciliation practices: a systematic review. Arch Intern Med. 2012;172(14):1057–69. doi:10.1001/archinternmed.2012.2246 *(no longer cited for a figure: the earlier "up to 70%" claim is not in this paper; corrected 2026-12-10)*
+2. Tam VC, Knowles SR, Cornish PL, Fine N, Marchesano R, Etchells EE. Frequency, type and clinical importance of medication history errors at admission to hospital: a systematic review. CMAJ. 2005;173(5):510–5. doi:10.1503/cmaj.045311
+3. Mazhar F, Akram S, Al-Osaimi YA, Haider N. Medication reconciliation errors in a tertiary care hospital in Saudi Arabia: admission discrepancies and risk factors. Pharm Pract (Granada). 2017;15(1):864. doi:10.18549/PharmPract.2017.01.864
+4. Abuyassin BH, Aljadhey H, Al-Sultan M, Al-Rashed S, Adam M, Bates DW. Accuracy of the medication history at admission to hospital in Saudi Arabia. Saudi Pharm J. 2011;19(4):263–7. doi:10.1016/j.jsps.2011.04.006
+5. DeAntonio JH, Nguyen T, Chenault G, et al. Medications and patient safety in the trauma setting: a systematic review. World J Emerg Surg. 2019;14:5. doi:10.1186/s13017-019-0225-6
+6. Arndt BG, Micek MA, Rule A, Shafer CM, Baltus JJ, Sinsky CA. More tethered to the EHR: EHR workload trends among academic primary care physicians, 2019–2023. Ann Fam Med. 2024;22(1):12–8. doi:10.1370/afm.3047
 7. American Academy of Family Physicians. Techniques to reduce your EHR inbox burden (citing a 2024 AMA study). aafp.org.
 8. Mekonnen AB, Abebe TB, McLachlan AJ, Brien JE. Impact of electronic medication reconciliation interventions on medication discrepancies at hospital transitions: a systematic review and meta-analysis. BMC Med Inform Decis Mak. 2016;16:112. doi:10.1186/s12911-016-0353-9
 9. Ong et al. Large language model as clinical decision support system augments medication safety in 16 clinical specialties. Cell Rep Med. 2025;6(10):102323. doi:10.1016/j.xcrm.2025.102323 *(add full author list from the article)*
