@@ -9,13 +9,13 @@
     <a href="/ehr?folder={{ key }}" {% if key == folder %}aria-current="page"{% endif %} class="{{ 'urgent' if key == 'alerts' and n }}">
       {{ icon('folder') }}<span>{{ f[0] }}</span><span class="count">{{ n }}</span></a>
     {% endfor %}
-    <p class="ehr-hint">Dr S files its packets into the physician's normal in-tray, next to results and staff messages</p>
+    <p class="ehr-hint">Wasl files its packets into the physician's normal in-tray, next to results and staff messages</p>
   </aside>
   <section class="ehr-list">
     <div class="ehr-list-head"><h1>{{ folders[folder][0] }}</h1>{% set n = q[folders[folder][1]]|length %}<span class="ehr-dim">{{ n }} item{{ "s" if n != 1 }}</span></div>
     {% if folder == 'rx' %}
     <table class="ehr-table">
-      <thead><tr><th class="tight">Status</th><th>Patient</th><th>MRN</th><th>Age/Sex</th><th>Subject</th><th>Dr S recommends</th><th>Received</th></tr></thead>
+      <thead><tr><th class="tight">Status</th><th>Patient</th><th>MRN</th><th>Age/Sex</th><th>Subject</th><th>Wasl recommends</th><th>Received</th></tr></thead>
       <tbody>{% for p in q.pending %}{% set rec = p.recommendation %}
       <tr onclick="location.href='/ehr/packet/{{ p.id }}'">
         <td class="tight">{% if rec.has_critical %}<span class="pri pri-crit" title="Critical">!!</span>{% elif rec.one_click_approve %}<span class="pri pri-ok" title="All checks clear">✓</span>{% else %}<span class="pri pri-warn" title="Review">!</span>{% endif %}</td>
@@ -47,7 +47,7 @@
     </table>
     {% else %}
     <table class="ehr-table">
-      <thead><tr><th>Patient</th><th>Medicine</th><th>Dr S recommended</th><th>Decision</th><th>Supply</th><th>Appointment</th></tr></thead>
+      <thead><tr><th>Patient</th><th>Medicine</th><th>Wasl recommended</th><th>Decision</th><th>Supply</th><th>Appointment</th></tr></thead>
       <tbody>{% for p in q.decided %}{% set d = p.decision %}
       <tr onclick="location.href='/ehr/packet/{{ p.id }}'"><td><a href="/ehr/packet/{{ p.id }}">{{ p.patient.name_en }}</a></td><td>{{ p.medication.name_en }}</td>
         <td>{{ words(p.recommendation.action)|capitalize }}</td><td>{{ words(d.action)|capitalize }} <span class="ehr-dim">{{ d.physician }}</span></td>

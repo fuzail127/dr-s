@@ -103,7 +103,7 @@ def _eval(path: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")  # Arabic on Windows consoles
-    ap = argparse.ArgumentParser(prog="drs", description="Dr S demo tools (synthetic data only)")
+    ap = argparse.ArgumentParser(prog="drs", description="Wasl demo tools (synthetic data only)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("demo", help="run a scenario end to end (fresh state each run)")
     d.add_argument("scenario", help="S1..S5 or all")

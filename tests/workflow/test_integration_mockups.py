@@ -1,5 +1,5 @@
 """The integration mock-ups (D-29): the EHR-tethered patient portal (/portal) and the EHR-style physician
-workspace (/ehr) drive the same pipeline as the Dr S app. Synthetic scenario patients only."""
+workspace (/ehr) drive the same pipeline as the Wasl app. Synthetic scenario patients only."""
 import pytest
 from fastapi.testclient import TestClient
 

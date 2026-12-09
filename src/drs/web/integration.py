@@ -1,6 +1,6 @@
 """Integration mock-ups (D-29): the same engine shown inside an EHR-style physician workspace (/ehr) and
 an EHR-tethered patient portal (/portal). Illustrative only, not a real EHR or portal product.
-Every action goes through the same handlers as the Dr S app, so state, rules and audit are shared."""
+Every action goes through the same handlers as the Wasl app, so state, rules and audit are shared."""
 from __future__ import annotations
 
 from fastapi import FastAPI, Request
@@ -10,7 +10,7 @@ from ..store import Store
 from . import skins
 
 EHR_FOLDERS = {  # folder id -> (label, queue key in queues())
-    "rx": ("Rx requests (Dr S)", "pending"),
+    "rx": ("Rx requests (Wasl)", "pending"),
     "alerts": ("Urgent patient alerts", "alerts"),
     "pharmacy": ("Pharmacy pool", "pharmacy"),
     "scheduling": ("Care team and scheduling", "care_team"),

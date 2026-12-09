@@ -1,4 +1,4 @@
-"""The three faces of the same engine. The Dr S app (phone + inbox) is the product as built; the
+"""The three faces of the same engine. The Wasl app (phone + inbox) is the product as built; the
 patient portal and the EHR workspace are illustrative mock-ups of how it would look once integrated
 into a hospital's patient portal and EHR (SMART on FHIR). Same pipeline, same rules, same state."""
 
@@ -8,7 +8,7 @@ PORTAL = {"name": "portal", "frame": "portal_frame.html", "pbase": "/portal", "b
 EHR = {"name": "ehr", "ibase": "/ehr"}
 
 # Shown on every integration screen: a mock-up, not a real EHR or portal product.
-MOCKUP_NOTE = ("Illustrative integration mock-up: how Dr S would appear inside a hospital EHR and patient "
+MOCKUP_NOTE = ("Illustrative integration mock-up: how Wasl would appear inside a hospital EHR and patient "
                "portal (SMART on FHIR). Not a real EHR or portal product; synthetic patients only.")
 
 # Portal chrome text (menus and headings, not clinical content), English and Arabic.
@@ -32,7 +32,7 @@ PORTAL["text"] = {
     "date": {"en": "Date", "ar": "التاريخ"},
     "none": {"en": "Nothing here yet", "ar": "لا يوجد شيء بعد"},
     "from_team": {"en": "From your care team", "ar": "من فريق الرعاية"},
-    "powered": {"en": "Medication requests are handled by the Dr S assistant and reviewed by your doctor",
-                "ar": "يتولى مساعد Dr S طلبات الأدوية ويراجعها طبيبك"},
+    "powered": {"en": "Medication requests are handled by the Wasl assistant and reviewed by your doctor",
+                "ar": "يتولى مساعد وصل طلبات الأدوية ويراجعها طبيبك"},
     "within_days": {"en": "Requested", "ar": "مطلوب"},
 }

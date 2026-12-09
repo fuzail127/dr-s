@@ -83,7 +83,7 @@ def test_import_then_a_refill_request_end_to_end(bundle, tmp_path, monkeypatch, 
         out = pipeline.submit_request(PatientRequest(patient_id=p.id, medication_id="M2", type="ran_out"), store)
         assert out["route"] == "physician" and out["one_click_approve"] is False
         msgs = [c["message"] for c in store.get("packets", out["packet_id"])["checks"]]
-        assert any("hydrochlorothiazide is outside Dr S's rule set" in m for m in msgs)
+        assert any("hydrochlorothiazide is outside Wasl's rule set" in m for m in msgs)
         assert any("No dispensing record connected for Losartan" in m for m in msgs)
         assert any("No prescription expiry" in m for m in msgs)
     finally:

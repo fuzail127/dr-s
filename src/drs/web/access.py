@@ -21,8 +21,8 @@ class PasswordGate:
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] == "http" and scope["path"] not in OPEN_PATHS and not self._allowed(scope):
-            denied = PlainTextResponse("Dr S demo: password required", status_code=401,
-                                       headers={"WWW-Authenticate": 'Basic realm="Dr S demo", charset="UTF-8"'})
+            denied = PlainTextResponse("Wasl demo: password required", status_code=401,
+                                       headers={"WWW-Authenticate": 'Basic realm="Wasl demo", charset="UTF-8"'})
             await denied(scope, receive, send)
             return
         await self.app(scope, receive, send)

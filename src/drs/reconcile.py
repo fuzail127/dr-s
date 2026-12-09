@@ -34,7 +34,7 @@ def reconcile(patient: Patient, reported_other_meds: list[str] = (), reported_no
     for name in patient.unrecognised_meds:  # fails closed: an unknown medicine is never silently dropped
         items.append({"medication_id": None, "drug": None, "name_en": name, "name_ar": name, "dose": "(dose on record)",
                       "on_record": True, "patient_taking": True, "last_dispensed": None, "severity": "major",
-                      "discrepancies": [{"severity": "major", "message": f"{name} is outside Dr S's rule set: its "
+                      "discrepancies": [{"severity": "major", "message": f"{name} is outside Wasl's rule set: its "
                                          "interactions, monitoring and drug-specific red flags were NOT checked"}]})
     return items
 

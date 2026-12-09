@@ -55,7 +55,7 @@ def _packet_order(p: dict) -> tuple:
 
 
 def create_app(store: Store | None = None) -> FastAPI:
-    app = FastAPI(title="Dr S (synthetic demo)", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="Wasl (synthetic demo)", docs_url=None, redoc_url=None, openapi_url=None)
     st = store or Store()
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     if password := os.environ.get("DRS_DEMO_PASSWORD"):  # hosted copy: one shared password
