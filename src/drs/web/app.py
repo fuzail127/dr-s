@@ -12,14 +12,13 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from starlette.datastructures import FormData
 
 from .. import data, pipeline, rules
 from .. import decide as decisions
 from ..models import LANGUAGES, PHYSICIAN_ACTIONS, SEVERITY_ORDER, PatientRequest
 from ..rules import RuleError
 from ..store import Store
-from . import view
+from . import forms, view
 from .access import PasswordGate
 
 HERE = Path(__file__).parent
@@ -34,21 +33,9 @@ def _follow_up(code: str) -> str:
 
 
 TEMPLATES.env.globals.update(follow_up=_follow_up, icon=view.icon, strength=view.strength,
-                             dosage_form=view.dosage_form, lab_chart=view.lab_chart)
-
-
-def _answers(request_type: str, form: FormData) -> dict:
-    """Structured answers from the form, typed as rules/patient_chat.yaml says. Blank means unanswered."""
-    out = {}
-    for q in rules.patient_chat()["questions"].get(request_type) or []:
-        value = str(form.get(f"a_{q['id']}", "")).strip()
-        if q["type"] == "number" and value.isdigit():
-            out[q["id"]] = int(value)
-        elif q["type"] == "yesno" and value in ("yes", "no"):
-            out[q["id"]] = value == "yes"
-        elif q["type"] == "choice" and value in q.get("options", {}):
-            out[q["id"]] = value
-    return out
+                             dosage_form=view.dosage_form, lab_chart=view.lab_chart,
+                             local_time=view.local_time, waited=view.waited)
+PHYSICIAN_COOKIE = "drs_physician"  # remembers the name typed on the last decision (demo only, not auth)
 
 
 def _supply_days(fields: dict) -> int | None:
@@ -130,19 +117,30 @@ def create_app(store: Store | None = None) -> FastAPI:
         med = ctx["p"].med(med_id)
         others = [d for d in rules.drugs().values() if d.otc and d.id not in {m.drug for m in ctx["p"].active_meds()}]
         rtype = type if type in ctx["chat"]["request_types"] else ""
-        return page(request, "request.html", med=med, rtype=rtype, others=others, **ctx)
+        return page(request, "request.html", med=med, rtype=rtype, others=others, f={}, **ctx)
 
     @app.post("/patient/{patient_id}/med/{med_id}")
     async def send_request(request: Request, patient_id: str, med_id: str):
         form = await request.form()
         ctx = chat_ctx(patient_id, str(form.get("lang", "")))
         rtype = str(form.get("type", ""))
+        med = ctx["p"].med(med_id)
+        if rtype not in ctx["chat"]["request_types"]:
+            raise ValueError(f"Unknown request type {rtype!r}")
+        screened = forms.symptom_answer(ctx["p"], form)
+        if screened == "unanswered":  # FR-1.4: the patient answers the emergency question before sending
+            others = [d for d in rules.drugs().values() if d.otc and d.id not in {m.drug for m in ctx["p"].active_meds()}]
+            return page(request, "request.html", 400, med=med, rtype=rtype, others=others, f=forms.kept(form),
+                        error=ctx["t"]["answer_symptoms"], **ctx)
+        answers = forms.answers(rtype, form)
+        if screened == "none":
+            answers["emergency_symptoms"] = "none (patient ticked None of these)"
         req = PatientRequest(patient_id=patient_id, medication_id=med_id, type=rtype, language=ctx["lang"],
                              message=str(form.get("message", "")).strip(), symptoms=form.getlist("symptoms"),
-                             answers=_answers(rtype, form), reported_other_meds=form.getlist("other_meds"),
+                             answers=answers, reported_other_meds=form.getlist("other_meds"),
                              reported_not_taking=form.getlist("not_taking"))
         out = pipeline.submit_request(req, st)
-        return page(request, "sent.html", out=out, med=ctx["p"].med(med_id), **ctx)
+        return page(request, "sent.html", out=out, med=med, **ctx)
 
     # ---- physician side ------------------------------------------------------------------
     def queues() -> dict:
@@ -163,10 +161,13 @@ def create_app(store: Store | None = None) -> FastAPI:
     def packet_page(request: Request, packet_id: str, status: int = 200, **extra) -> HTMLResponse:
         pkt = st.get("packets", packet_id)
         reply = next((m["text"] for m in reversed(st.outbox(pkt["patient"]["id"])) if m["ref"] == packet_id), None)
+        q = queues()
+        next_pkt = next((p for p in q["pending"] if p["id"] != packet_id), None)  # same order as the inbox
         return page(request, "packet.html", status, pkt=pkt, actions=PHYSICIAN_ACTIONS, reply=reply,
                     decision_cfg=rules.decisions(), suggested_window=decisions.suggested_window(pkt),
                     issues_supply=decisions.issues_supply("approve", pkt["recommendation"]["action"]),
-                    severity_order=SEVERITY_ORDER, physician=DEMO_PHYSICIAN, q=queues(), **extra)
+                    severity_order=SEVERITY_ORDER, q=q, next_pkt=next_pkt,
+                    physician=request.cookies.get(PHYSICIAN_COOKIE) or DEMO_PHYSICIAN, **extra)
 
     @app.get("/inbox/packet/{packet_id}")
     def show_packet(request: Request, packet_id: str):
@@ -182,10 +183,16 @@ def create_app(store: Store | None = None) -> FastAPI:
                                      note=fields["note"], critical_ack=fields["critical_ack"],
                                      supply_days=_supply_days(fields) if decisions.issues_supply(
                                          fields["action"], st.get("packets", packet_id)["recommendation"]["action"]) else None,
-                                     appointment=fields["appointment_window"] if fields["appointment_on"] else None)
+                                     appointment=fields["appointment_window"] if fields["appointment_on"] else None,
+                                     quick_notes=form.getlist("quick_notes"))
         except ValueError as exc:  # missing note or acknowledgement: show it, keep what was typed
+            fields["quick_notes"] = form.getlist("quick_notes")
             return packet_page(request, packet_id, 400, error=str(exc), form=fields)
-        return RedirectResponse(f"/inbox/packet/{packet_id}", status_code=303)
+        done = RedirectResponse(f"/inbox/packet/{packet_id}", status_code=303)
+        if fields["physician"].strip():
+            done.set_cookie(PHYSICIAN_COOKIE, fields["physician"].strip()[:80], max_age=30 * 86400,
+                            httponly=True, samesite="lax")
+        return done
 
     @app.post("/inbox/close/{item_id}")
     async def close(request: Request, item_id: str):

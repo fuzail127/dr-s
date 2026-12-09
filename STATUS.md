@@ -4,11 +4,11 @@
 
 | | |
 |---|---|
-| **Last updated** | 2026-12-08, by the clinical lead (with an AI assistant) |
+| **Last updated** | 2026-12-09, by the clinical lead (with an AI assistant) |
 | **Phase** | **1: Working prototype.** The web UI (patient app and physician inbox), the MCP server, the terminal demo and the Synthea import all work end to end. The web UI has its stage design (D-23). |
 | **Deadline** | **2026-12-10** (4 days from 2026-12-06). Still to confirm: time, timezone, rubric and demo format (O-1) |
 | **Demo readiness** | 5 of 5 scenarios run end to end in the web UI (`uv run drs-web`), the terminal and MCP. Checked in a browser on 2026-12-06: S3 typed live in Arabic, S5 refused without an acknowledgement, then approved with one. |
-| **Tests** | 121 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
+| **Tests** | 130 passing (`uv run pytest`). The safety gate is 54 of 54 (`uv run pytest tests/safety -x`). |
 | **Repo** | Private GitHub repo `fuzail127/dr-s`, branch `main` |
 
 ## 1. At a glance
@@ -45,6 +45,8 @@
 | Side-effect rules | `rules/side_effects.yaml` | no |
 | Side-effect vocabulary (patient words EN/AR → label words) | `rules/symptom_terms.yaml` | no |
 | Refill lengths and appointment windows (and their Arabic) | `rules/decisions.yaml`, `rules/messages.yaml` | no |
+| Ready-made patient notes, English and Arabic (D-28) | `rules/decisions.yaml` (`quick_notes`) | no |
+| Number chips, "None of these" and its Arabic (D-28) | `rules/patient_chat.yaml` | no |
 | Demo scenarios S1–S5 | `scenarios/` | no |
 
 ## 2. What exists (file map)
@@ -55,7 +57,7 @@
 | `rules/` | Clinical content as YAML. Each rule has an `id`, a `source` and `signed_off` |
 | `scenarios/S1…S5_*.yaml` | Demo patients, their requests and the expected outcomes |
 | `src/drs/models.py, text.py, rules.py, data.py` | Types; English and Arabic normalisation; rule loading and validation; loading scenario and imported patients |
-| `src/drs/web/` | The web UI: `app.py` (routes), `view.py` (icons, the medicine-label strength, the lab chart), `templates/` and `static/` (`app.css`, bundled IBM Plex fonts with their OFL licence) |
+| `src/drs/web/` | The web UI: `app.py` (routes), `forms.py` (reading the patient form and the emergency question), `view.py` (icons, the medicine-label strength, the lab chart, clinic-local times), `templates/` and `static/` (`app.css`, bundled IBM Plex fonts with their OFL licence) |
 | `src/drs/fhir_import.py` | Synthea FHIR R4 → patient files: drugs by ingredient name, labs by LOINC (converted to SI), review date from med-rec procedures |
 | `src/drs/red_flags.py, checks.py, reconcile.py, routing.py, recommend.py` | The deterministic engine |
 | `src/drs/packet.py, store.py, pipeline.py, decide.py` | The packet and its text rendering; JSON state and audit log in `var/`; the end-to-end flow; the physician decision (refill length, appointment, reply) |
@@ -100,6 +102,7 @@ Status values: **agreed** (both leads OK'd it) · **proposed** (waiting on the o
 | D-25 | Reference data from public sources, chosen by the clinical lead: **RxNorm** (drug names and RxCUI), the **SFDA registered-drug list** (Saudi trade names) and **openFDA + DailyMed** labels (adverse reactions). Fetched only by `drs refdata` into committed snapshots in `sources/`; the engine reads them offline. Label evidence is a **minor, information-only** check: it never lowers a check, changes routing or clears a red flag, and "not in the label" never rules the drug out. Patient symptom words live in `rules/symptom_terms.yaml` (clinician-owned) | done (code), 2026-12-08; data not yet fetched | Recognised sources the judges can check; every packet cites the label version; offline demo; the clinician still owns the safety rules |
 | D-26 | Physician decisions carry a **refill length** (30/60/90 days or any whole number in the allowed range) and an optional **appointment** (within 1 week / 2 weeks / 1 month / 3 months) in the same step. Options live in `rules/decisions.yaml`. An appointment creates a booking task in the care-team queue; the patient gets one combined reply. Approving a "hold and book a visit" recommendation, and `book_appointment`, always book one. The appointment box is pre-ticked when the packet asks for a review | done, 2026-12-08 | The clinical lead's request: fewer clicks per patient, and the refill length is the physician's call |
 | D-27 | Removed benazepril, quinapril, lovastatin and pravastatin from `rules/drugs.yaml`: no single-ingredient product is registered in KSA. Synthea patients on them now show those medicines as "outside the rule set" (D-17, fails closed) | done, 2026-12-08 | The demo should reflect the Saudi formulary |
+| D-28 | Usability pass for both sides (2026-12-09). **Patient:** the emergency-symptom list ends with "None of these" and must be answered before sending; the form comes back with everything kept if it isn't, *unless* the typed message trips the red-flag screen, which is never held back. A ticked symptom always wins over "None of these". "None" is recorded in the packet's answers. Number questions are tappable chips plus "Other" (`chips` in `rules/patient_chat.yaml`). **Physician:** ready-made notes (`quick_notes` in `rules/decisions.yaml`) are sent in the patient's language and count as the required note; typed text is still sent as written, with a warning for Arabic-reading patients; the record keeps the English. Times show in clinic time (UTC+3, `DRS_UTC_OFFSET_HOURS`) with how long each item has waited. After a decision, a "Next packet" button opens the next one in inbox order. The physician's name is remembered in a cookie (demo convenience, not authentication). MCP `record_decision` takes `quick_notes` too | done, 2026-12-09 | Fewer taps for patients; the screen proves the emergency question was seen; replies no longer mix English into Arabic; faster physician throughput without bulk approval (FR-2.5) |
 | D-20 | What Synthea doesn't have stays unknown, never invented: no dispensing record ("not connected", minor), no prescription expiry or refills (minor, never "valid"), review date only from Synthea's medication-reconciliation procedures | done, 2026-12-06 | Honesty rule (README §6) |
 
 ## 4. Open questions and blockers

@@ -146,19 +146,39 @@
             </select>
             <span class="meta">A booking task goes to the care team, and the patient is told in their language</span>
           </fieldset>
-          <label class="field"><span>Note to the patient (required to modify or reject, sent with the reply)</span>
-            <textarea name="note">{{ form.note if form else '' }}</textarea></label>
+          {% set qn = decision_cfg.quick_notes or {} %}{% set ticked = form.quick_notes if form and form.quick_notes else [] %}
+          {% if qn %}
+          <fieldset class="field">
+            <legend>Note to the patient (required to modify or reject). Tick any that apply: each is sent in the patient's language</legend>
+            <div class="choices quick-notes">
+              {% for k, n in qn.items() %}<label class="choice"><input type="checkbox" name="quick_notes" value="{{ k }}"{% if k in ticked %} checked{% endif %}>
+                <span>{{ n.en }}{% if pkt.patient.language == 'ar' %}<span lang="ar" dir="rtl">{{ n.ar }}</span>{% endif %}</span></label>{% endfor %}
+            </div>
+          </fieldset>
+          {% endif %}
+          <label class="field"><span>{% if qn %}Anything else (optional){% else %}Note to the patient (required to modify or reject, sent with the reply){% endif %}</span>
+            <textarea name="note" dir="auto">{{ form.note if form else '' }}</textarea>
+            {% if pkt.patient.language == 'ar' %}<span class="meta">This patient reads Arabic. Typed text is sent exactly as you write it, so write it in Arabic or use the ticked notes</span>{% endif %}</label>
           <div class="actions">
             <button class="btn btn-primary" name="action" value="approve">{{ icon('check') }}{{ 'Approve, one click' if rec.one_click_approve else 'Approve the recommendation' }}</button>
             {% for a in actions if a != 'approve' %}<button class="btn btn-s" name="action" value="{{ a }}">{{ words(a)|capitalize }}</button>{% endfor %}
           </div>
         </form>
         {% else %}
+        <section class="card next-up">
+          {% if next_pkt %}
+          <span class="small secondary">Next waiting: <strong>{{ next_pkt.patient.name_en }}</strong>, {{ words(next_pkt.request.type) }}</span>
+          <a class="btn btn-primary" href="/inbox/packet/{{ next_pkt.id }}">Next packet{{ icon('chevron') }}</a>
+          {% else %}
+          <span class="small secondary">{{ icon('check') }} Nothing else waiting for your decision</span>
+          <a class="btn" href="/inbox">Back to the inbox</a>
+          {% endif %}
+        </section>
         <section class="card stack">
           <div>
             <div class="eyebrow">Decision</div>
             <h2 class="rec-action">{{ words(pkt.decision.action)|capitalize }}</h2>
-            <p class="small secondary">{{ pkt.decision.physician }} · <span class="mono">{{ pkt.decision.at[:16].replace('T', ' ') }} UTC</span>{% if pkt.decision.action != 'approve' %} · AI recommended {{ words(rec.action) }}{% endif %}</p>
+            <p class="small secondary">{{ pkt.decision.physician }} · <span class="mono">{{ local_time(pkt.decision.at, with_date=True) }}</span>{% if pkt.decision.action != 'approve' %} · AI recommended {{ words(rec.action) }}{% endif %}</p>
           </div>
           {% if pkt.decision.supply_days %}<div><div class="eyebrow">Refill length</div><p>{{ pkt.decision.supply_days }} days</p></div>{% endif %}
           {% if pkt.decision.appointment %}<div><div class="eyebrow">Appointment</div><p>{{ decision_cfg.appointment_windows[pkt.decision.appointment].en|capitalize }} · booking task <span class="mono">{{ pkt.decision.appointment_ticket }}</span> in the care-team queue</p></div>{% endif %}

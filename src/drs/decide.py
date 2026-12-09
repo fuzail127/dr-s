@@ -49,11 +49,22 @@ def _window(action: str, recommendation: str, appointment: str | None) -> str | 
     return appointment or None
 
 
+def quick_note_text(ids: list[str], lang: str) -> str:
+    """Ticked ready-made notes (rules/decisions.yaml quick_notes) in one language, in the order given."""
+    notes = rules.decisions().get("quick_notes") or {}
+    unknown = [i for i in ids if i not in notes]
+    if unknown:
+        raise ValueError(f"Unknown quick note(s) {unknown}; expected some of {list(notes)}")
+    return " ".join(notes[i][lang] for i in ids)
+
+
 def record_decision(packet_id: str, action: str, physician: str, store: Store, note: str = "", critical_ack: str = "",
-                    supply_days: int | None = None, appointment: str | None = None) -> dict:
+                    supply_days: int | None = None, appointment: str | None = None,
+                    quick_notes: list[str] | None = None) -> dict:
     """Approving a packet with critical checks needs a documented acknowledgement. Approving a refill
     issues `supply_days` of medicine (default from rules/decisions.yaml). `appointment` is a window id
-    from rules/decisions.yaml; it creates a booking task in the care-team queue."""
+    from rules/decisions.yaml; it creates a booking task in the care-team queue. `quick_notes` are ids
+    of ready-made notes: the patient gets them in their own language, ahead of any typed `note`."""
     if action not in PHYSICIAN_ACTIONS:
         raise ValueError(f"Unknown action {action!r}; expected one of {PHYSICIAN_ACTIONS}")
     pkt = store.get("packets", packet_id)
@@ -62,22 +73,27 @@ def record_decision(packet_id: str, action: str, physician: str, store: Store, n
     rec = pkt["recommendation"]
     if action == "approve" and rec["has_critical"] and not critical_ack.strip():
         raise ValueError("This packet has critical checks: approving needs a documented acknowledgement (critical_ack)")
+    quick = list(dict.fromkeys(quick_notes or []))
+    lang = pkt["patient"]["language"]
+    patient_note = " ".join(t for t in (quick_note_text(quick, lang), note.strip()) if t)
+    record_note = " ".join(t for t in (quick_note_text(quick, "en"), note.strip()) if t)
     changes_med = action == "approve" and rec["action"] in ("change_dose", "switch_drug")
-    if (action in _NEEDS_NOTE or changes_med) and not note.strip():
+    if (action in _NEEDS_NOTE or changes_med) and not patient_note:
         raise ValueError(f"'{action}' needs a note: it is sent to the patient as the explanation")
     days = _supply(action, rec["action"], supply_days)
     window = _window(action, rec["action"], appointment)
 
     ticket_id = _book(pkt, packet_id, action, physician, window, store) if window else None
-    key, text = _reply(pkt, action, physician, note, days, window)
+    key, text = _reply(pkt, action, physician, patient_note, days, window)
     pkt["status"] = "decided"
-    pkt["decision"] = {"action": action, "physician": physician, "note": note, "critical_ack": critical_ack,
+    pkt["decision"] = {"action": action, "physician": physician, "note": record_note, "quick_notes": quick,
+                       "critical_ack": critical_ack,
                        "supply_days": days, "appointment": window, "appointment_ticket": ticket_id,
                        "reply_key": key, "at": _now()}
     store.put("packets", packet_id, pkt)
     store.send_to_patient(pkt["patient"]["id"], text, packet_id)
     store.audit("physician_decision", packet_id=packet_id, action=action, physician=physician,
-                ai_recommendation=rec["action"], critical_ack=critical_ack, note=note,
+                ai_recommendation=rec["action"], critical_ack=critical_ack, note=record_note, quick_notes=quick,
                 supply_days=days, appointment=window, appointment_ticket=ticket_id)
     return {"packet_id": packet_id, "action": action, "reply_key": key, "patient_reply": text,
             "supply_days": days, "appointment": window, "appointment_ticket": ticket_id}

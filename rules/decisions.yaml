@@ -25,3 +25,30 @@ appointment_windows:
   2_weeks:  {days: 14, en: within 2 weeks,  ar: خلال أسبوعين}
   1_month:  {days: 30, en: within 1 month,  ar: خلال شهر}
   3_months: {days: 90, en: within 3 months, ar: خلال ثلاثة أشهر}
+
+# Ready-made notes the physician can tick instead of typing. Each is sent to the patient in the
+# patient's own language; free text is sent exactly as typed, so a note an English-typing physician
+# writes would reach an Arabic-reading patient untranslated. Ticked notes count as the note that
+# modify and reject require. PLACEHOLDER wording: the clinical lead reviews every string (O-10).
+quick_notes:
+  blood_test_first:
+    en: "Please have your blood test done before your next refill."
+    ar: "يرجى إجراء تحليل الدم قبل موعد صرف الدواء القادم."
+  dose_lowered_kidney:
+    en: "We have lowered your dose because of your kidney blood test."
+    ar: "قمنا بتخفيض الجرعة بسبب نتيجة تحليل وظائف الكلى."
+  switched_side_effect:
+    en: "We have changed your medicine because of the side effect you told us about."
+    ar: "قمنا بتغيير دوائك بسبب العرض الجانبي الذي أخبرتنا عنه."
+  stop_ibuprofen:
+    en: "Please stop taking ibuprofen (for example Brufen). Use paracetamol for pain instead."
+    ar: "يرجى التوقف عن تناول الإيبوبروفين (مثل بروفين)، واستخدام الباراسيتامول للألم بدلاً منه."
+  review_in_clinic:
+    en: "We need to review this medicine with you in clinic before continuing it."
+    ar: "نحتاج إلى مراجعة هذا الدواء معك في العيادة قبل الاستمرار فيه."
+  take_every_day:
+    en: "Please take it every day as prescribed and try not to miss doses."
+    ar: "يرجى تناوله يومياً كما هو موصوف ومحاولة عدم تفويت أي جرعة."
+  supply_enough:
+    en: "Your current supply should last until your next planned refill."
+    ar: "يُفترض أن تكفيك الكمية الحالية حتى موعد الصرف القادم."

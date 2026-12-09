@@ -92,3 +92,24 @@ def test_decision_options_file_is_consistent():
     assert cfg["default_window"] in cfg["appointment_windows"]
     for w in cfg["appointment_windows"].values():
         assert w["en"] and w["ar"] and w["days"] > 0
+
+
+def test_quick_notes_count_as_the_note_and_unknown_ids_are_refused(store):
+    from drs import data, pipeline
+    out = pipeline.submit_request(data.scenario_request("S1"), store)
+    with pytest.raises(ValueError, match="Unknown quick note"):
+        decide.record_decision(out["packet_id"], "reject", "Dr. T", store, quick_notes=["made_up"])
+    res = decide.record_decision(out["packet_id"], "modify", "Dr. T", store,
+                                 quick_notes=["take_every_day"], note="Extra words.")
+    lang = store.get("packets", out["packet_id"])["patient"]["language"]
+    assert rules.decisions()["quick_notes"]["take_every_day"][lang] in res["patient_reply"]
+    assert "Extra words." in res["patient_reply"]
+
+
+def test_clinic_time_and_waiting_labels():
+    from datetime import datetime, timezone
+    from drs.web import view
+    assert view.local_time("2026-12-09T13:05:00+00:00") == "16:05 Riyadh"
+    now = datetime(2026, 12, 9, 16, 5, tzinfo=timezone.utc)
+    assert view.waited("2026-12-09T13:05:00+00:00", now) == "3 h"
+    assert view.waited("2026-12-09T16:00:00+00:00", now) == "5 min"

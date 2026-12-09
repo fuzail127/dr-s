@@ -138,6 +138,8 @@ def decisions() -> dict:
         raise RuleError(f"decisions.yaml: default_window {data['default_window']!r} is not an appointment window")
     for key, w in data["appointment_windows"].items():
         _require({"id": key, **w}, "days", "en", "ar")
+    for key, n in (data.get("quick_notes") or {}).items():
+        _require({"id": key, **n}, "en", "ar")
     return data
 
 

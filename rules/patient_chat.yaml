@@ -23,11 +23,12 @@ symptoms:
   suicidal_thoughts:      {en: "Thoughts of harming myself", ar: "أفكار بإيذاء نفسي"}
 
 # type: number | yesno | choice. Ids match the answers used in scenarios/*.yaml.
+# chips: tappable numbers for a number question; "Other" lets the patient type any number.
 questions:
   ran_out:
-    - {id: doses_left, type: number, en: "How many days of medicine do you have left?", ar: "كم يوماً بقي لديك من الدواء؟"}
+    - {id: doses_left, type: number, chips: [0, 1, 2, 3, 5, 7], en: "How many days of medicine do you have left?", ar: "كم يوماً بقي لديك من الدواء؟"}
     - {id: still_taking, type: yesno, en: "Are you still taking it every day?", ar: "هل ما زلت تتناوله يومياً؟"}
-    - {id: missed_doses, type: number, en: "How many doses did you miss in the last week?", ar: "كم جرعة فاتتك في الأسبوع الماضي؟"}
+    - {id: missed_doses, type: number, chips: [0, 1, 2, 3], en: "How many doses did you miss in the last week?", ar: "كم جرعة فاتتك في الأسبوع الماضي؟"}
   side_effect:
     - id: started
       type: choice
@@ -47,7 +48,7 @@ questions:
         severe:   {en: "Severe", ar: "شديد"}
     - {id: still_taking, type: yesno, en: "Are you still taking the medicine?", ar: "هل ما زلت تتناول الدواء؟"}
   not_received:
-    - {id: days_without, type: number, en: "How many days have you been without it?", ar: "كم يوماً وأنت بدونه؟"}
+    - {id: days_without, type: number, chips: [1, 2, 3, 5, 7], en: "How many days have you been without it?", ar: "كم يوماً وأنت بدونه؟"}
     - id: pharmacy_said
       type: choice
       en: "What did the pharmacy or Wasfaty say?"
@@ -67,6 +68,9 @@ ui:
   not_covered:   {en: "Ask your care team about this one", ar: "اسأل فريقك الطبي عن هذا الدواء"}
   what_help:     {en: "What do you need help with?", ar: "بماذا تحتاج المساعدة؟"}
   symptoms_now:  {en: "First: do you have any of these right now?", ar: "أولاً: هل لديك أي من هذه الأعراض الآن؟"}
+  none_of_these: {en: "None of these", ar: "لا شيء من هذه"}
+  answer_symptoms: {en: "Please tick any symptom you have right now, or \"None of these\".", ar: "يرجى اختيار أي عرض لديك الآن، أو «لا شيء من هذه»."}
+  other_number:  {en: "Other", ar: "عدد آخر"}
   tell_more:     {en: "Tell us more (optional)", ar: "أخبرنا بالمزيد (اختياري)"}
   other_meds:    {en: "Are you also taking any of these? (including without a prescription)", ar: "هل تتناول أياً من هذه أيضاً؟ (بما فيها بدون وصفة)"}
   not_taking:    {en: "Have you stopped taking any of your medicines?", ar: "هل توقفت عن تناول أي من أدويتك؟"}

@@ -113,3 +113,33 @@ def lab_chart(pkt: dict) -> dict | None:
             "grid": [{"y": y(t), "label": f"{t:g}"} for t in ticks], "bands": bands, "points": points,
             "line": " ".join(f"{p['x']},{p['y']}" for p in points),
             "as_of": {"x": x(as_of), "label": as_of.strftime("%b %Y")} if as_of > hist[-1][0] else None}
+
+
+# ---- clinic-local times -------------------------------------------------------------------
+# The store keeps UTC. Screens show clinic time: Saudi Arabia is UTC+3 all year (no daylight saving),
+# so a fixed offset is enough. Set DRS_UTC_OFFSET_HOURS and DRS_TZ_LABEL for another site.
+def _clinic_tz():
+    import os
+    from datetime import timedelta, timezone
+    return timezone(timedelta(hours=float(os.environ.get("DRS_UTC_OFFSET_HOURS", "3"))))
+
+
+def local_time(iso: str, with_date: bool = False) -> str:
+    """'2026-12-09T13:05:00+00:00' -> '16:05 Riyadh' (or '2026-12-09 16:05 Riyadh')."""
+    import os
+    from datetime import datetime
+    t = datetime.fromisoformat(iso).astimezone(_clinic_tz())
+    return t.strftime("%Y-%m-%d %H:%M" if with_date else "%H:%M") + " " + os.environ.get("DRS_TZ_LABEL", "Riyadh")
+
+
+def waited(iso: str, now=None) -> str:
+    """How long an item has been waiting: 'just now', '12 min', '3 h', '2 days'."""
+    from datetime import datetime, timezone
+    mins = int(((now or datetime.now(timezone.utc)) - datetime.fromisoformat(iso)).total_seconds() // 60)
+    if mins < 1:
+        return "just now"
+    if mins < 60:
+        return f"{mins} min"
+    if mins < 48 * 60:
+        return f"{mins // 60} h"
+    return f"{mins // 1440} days"

@@ -123,14 +123,18 @@ def get_packet(packet_id: str) -> dict:
 
 @tool
 def record_decision(packet_id: str, action: str, physician: str, note: str = "", critical_ack: str = "",
-                    supply_days: int | None = None, appointment: str | None = None) -> dict:
+                    supply_days: int | None = None, appointment: str | None = None,
+                    quick_notes: list[str] | None = None) -> dict:
     """PHYSICIAN ONLY. action: approve | modify | order_labs | book_appointment | reject.
     Critical packets need critical_ack; modify and reject need a note (it is sent to the patient).
+    quick_notes: ids of ready-made notes from rules/decisions.yaml (blood_test_first, dose_lowered_kidney,
+    switched_side_effect, stop_ibuprofen, review_in_clinic, take_every_day, supply_enough). The patient gets
+    them in their own language; a typed note is sent exactly as written. Either satisfies "needs a note".
     supply_days: how many days of medicine an approved refill covers (default and allowed range in
     rules/decisions.yaml; only for decisions that issue medicine).
     appointment: also book a visit, as a window id: 1_week | 2_weeks | 1_month | 3_months."""
     return pipeline.record_decision(packet_id, action, physician, _store, note=note, critical_ack=critical_ack,
-                                    supply_days=supply_days, appointment=appointment)
+                                    supply_days=supply_days, appointment=appointment, quick_notes=quick_notes)
 
 
 @tool

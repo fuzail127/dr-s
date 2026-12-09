@@ -36,7 +36,7 @@
         <td>{{ a.patient_name }}<div class="small muted">{{ a.medication }}</div></td>
         <td>{% for f in a.red_flags %}<div><span class="sev sev-critical">{{ f.label }}</span> <span class="meta">{{ f.rule_id }}{% if not f.signed_off %} · not signed off{% endif %}</span></div>{% endfor %}</td>
         <td>{% if a.message %}<bdi>{{ a.message }}</bdi>{% else %}<span class="muted">Tapped a symptom</span>{% endif %}</td>
-        <td class="tight"><span class="meta">{{ a.created_at[11:16] }} UTC<br>{{ a.id }}</span></td>
+        <td class="tight"><span class="meta">{{ local_time(a.created_at) }}<br><span class="waited">waiting {{ waited(a.created_at) }}</span><br>{{ a.id }}</span></td>
         <td class="tight end"><form method="post" action="/inbox/close/{{ a.id }}"><input type="hidden" name="note" value="patient contacted"><button class="btn btn-s">{{ icon('check') }}Mark handled</button></form></td>
       </tr>
       {% endfor %}
@@ -57,7 +57,7 @@
           <div>{% if rec.has_critical %}<span class="sev sev-critical">Critical: needs acknowledgement</span>
                {% elif rec.one_click_approve %}<span class="sev sev-ok">{{ icon('check') }}All checks clear</span>
                {% else %}<span class="sev sev-major">Review the checks</span>{% endif %}</div></td>
-        <td class="tight"><span class="meta">{{ p.created_at[11:16] }} UTC<br>{{ p.id }}</span></td>
+        <td class="tight"><span class="meta">{{ local_time(p.created_at) }}<br><span class="waited">waiting {{ waited(p.created_at) }}</span><br>{{ p.id }}</span></td>
         <td class="tight end"><a class="btn btn-s{{ ' btn-primary' if loop.first }}" href="/inbox/packet/{{ p.id }}">Open</a></td>
       </tr>
       {% endfor %}
